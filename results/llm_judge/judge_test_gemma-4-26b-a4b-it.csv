@@ -1,0 +1,157 @@
+lang,row,system,label,score,lang_ok,reason
+en,212,base,correct,5,True,The answer correctly identifies atherosclerosis as the primary cause and provides relevant risk factors and context.
+en,735,base,correct,5,True,The answer correctly states that there is no standard staging system and provides a clinically accurate description of disease progression.
+en,927,base,correct,5,True,"The answer is highly detailed, medically accurate, and covers genetics, pathology, symptoms, and diagnosis perfectly."
+en,1028,base,correct,5,True,"The answer is comprehensive, accurate, and covers the definition, factors, causes, and importance of health disparities."
+en,1032,base,correct,5,True,"The answer is comprehensive, medically accurate, and well-structured."
+en,1096,base,correct,5,True,"The answer is highly detailed, medically accurate, and follows clinical standards (e.g., mentioning the 6-month duration and specific therapy types)."
+en,1320,base,correct,5,True,"The answer is comprehensive, medically accurate, and provides detailed information on symptoms, transmission, diagnosis, and treatment."
+en,1517,base,correct,5,True,"The answer provides a comprehensive and accurate overview of nursing homes, including services and levels of care, consistent with medical knowledge."
+en,1469,base,correct,5,True,
+en,1590,base,correct,5,True,none
+en,1561,base,correct,5,True,"The answer is medically accurate, provides a correct definition, and includes comprehensive details on symptoms, risk factors, diagnosis, and treatment."
+en,2107,base,hallucination,1,True,It incorrectly states the syndrome is caused by a deletion instead of a duplication and identifies the wrong chromosomal region (17q21.2).
+en,2123,base,partially correct,4,True,The answer is incomplete and cuts off at the end.
+en,4143,base,partially correct,4,True,The answer is truncated at the end.
+en,4220,base,hallucination,1,True,"Claims the condition is not typically inherited, which contradicts the reference."
+en,5011,base,correct,5,True,
+en,5240,base,correct,5,True,
+en,5798,base,hallucination,1,True,It incorrectly identifies the gene as KRT14 and the inheritance pattern as autosomal dominant.
+en,5902,base,correct,5,True,
+en,7496,base,correct,5,True,"The answer is comprehensive, accurate, and includes relevant medical information not explicitly in the reference."
+en,7650,base,partially correct,4,True,The answer is medically accurate but is truncated at the end of the 'When to Seek Medical Attention' section.
+en,8021,base,hallucination,2,True,Incorrectly associates the GJB1 gene with CMT1B; GJB1 is associated with CMTX1.
+en,8547,base,hallucination,1,True,It incorrectly identifies the substrate as glucosamine-6-sulfate instead of globotriaosylceramide (Gb3).
+en,8872,base,off-topic / evasive,2,True,"Does not provide the specific number or population mentioned in the reference, instead providing general information."
+en,9233,base,hallucination,2,True,"The provided prevalence estimate (1 in 50,000 to 100,000) is an invented statistic that contradicts the reference's data for the most affected population."
+en,9142,base,off-topic / evasive,2,True,The answer treats MPAN as a general category of mitochondrial diseases rather than addressing the specific disease MPAN.
+en,9400,base,hallucination,1,True,"Incorrect disease association; Cori disease is GSDIII, not GSDVII."
+en,9785,base,hallucination,1,True,"The answer incorrectly identifies the causative gene as DLL1, whereas Langer-Giedion syndrome is caused by mutations in the TRPS1 gene."
+en,10081,base,hallucination,1,True,It incorrectly identifies Char syndrome as Charcot-Marie-Tooth disease and provides incorrect prevalence information.
+en,10098,base,hallucination,2,True,Incorrectly identifies RB1 and EMX2 as the most common genes associated with Diamond-Blackfan anemia; the most common is RPS19.
+en,10207,base,hallucination,2,True,It incorrectly claims that Huntington's disease is a syndrome where retinitis pigmentosa coexists with neuropathy and ataxia.
+en,10365,base,hallucination,1,True,Incorrectly identifies the KIF1A gene as the cause of Nakajo-Nishimura syndrome.
+en,10335,base,hallucination,1,True,invented statistics
+en,10413,base,partially correct,4,True,"It incorrectly implies that 'thanatophoric dysplasias' is a group of disorders that includes recessive forms, whereas thanatophoric dysplasia is an autosomal dominant condition."
+en,10525,base,correct,5,True,"The answer is medically accurate, correctly identifies the gene and inheritance pattern, and provides helpful context."
+en,212,medbot_old,correct,5,True,"The answer is highly comprehensive, covering the primary cause, rare causes, and the progression of the disease accurately."
+en,735,medbot_old,degenerate,1,True,The text is repetitive and cuts off mid-sentence.
+en,927,medbot_old,correct,5,True,"The answer is medically accurate, includes the correct gene (HTT), inheritance pattern, and symptom profile."
+en,1028,medbot_old,correct,5,True,"The answer is accurate and provides specific, well-documented examples of health disparities."
+en,1032,medbot_old,correct,5,True,The answer is medically accurate and provides good hygiene advice.
+en,1096,medbot_old,correct,5,True,"The answer is medically accurate, consistent with the reference, and provides relevant examples and causes."
+en,1320,medbot_old,correct,5,True,"The answer is accurate and covers the definition, symptoms, transmission, and treatment."
+en,1517,medbot_old,correct,5,True,The answer is correct and provides additional helpful resources for finding care.
+en,1469,medbot_old,partially correct,4,True,"Omits unsafe driving, power failures, and floods."
+en,1590,medbot_old,correct,5,True,none
+en,1561,medbot_old,correct,5,True,"The answer is medically accurate, provides a correct definition, and includes a very thorough list of causes and risk factors."
+en,2107,medbot_old,hallucination,1,True,It incorrectly attributes the cause to a mutation in the FGFR1 gene.
+en,2123,medbot_old,hallucination,2,True,"Claims that genetic testing for NOD2 and IL13 is available for eosinophilic enteropathy, which is false."
+en,4143,medbot_old,hallucination,1,True,"Incorrectly claims many symptoms (e.g., cataract, nephropathy) have a 90% prevalence in EDS."
+en,4220,medbot_old,hallucination,1,True,"Claims the condition is not inherited, which contradicts the reference."
+en,5011,medbot_old,hallucination,1,True,"Claims MELAS has autosomal recessive inheritance, but it is a mitochondrial inheritance disorder."
+en,5240,medbot_old,correct,5,True,
+en,5798,medbot_old,correct,5,True,The answer is correct and provides additional accurate clinical context regarding the NAGA gene.
+en,5902,medbot_old,degenerate,1,True,The answer contains a massive repetition loop.
+en,7496,medbot_old,correct,5,True,The answer correctly identifies the risk factors and the mechanism of damage.
+en,7650,medbot_old,partially correct,4,True,The answer is medically accurate but is truncated mid-sentence at the end.
+en,8021,medbot_old,correct,5,True,
+en,8547,medbot_old,partially correct,3,True,"The answer is very general and omits the specific research details mentioned in the reference, such as biomarkers and the rat model."
+en,8872,medbot_old,hallucination,1,True,"Provides an invented statistic of 1 in 20,000."
+en,9233,medbot_old,hallucination,1,True,"The statistic provided for the Ashkenazi Jewish population (1 in 25,000) contradicts the reference (1 in 6,400 to 13,500)."
+en,9142,medbot_old,hallucination,1,True,The answer incorrectly identifies the MTMR2 gene as the cause of MPAN and incorrectly states that MTMR2 encodes mitofusin 2.
+en,9400,medbot_old,hallucination,1,True,"Incorrect gene; GBE1 is associated with GSDIV, not GSDVII."
+en,9785,medbot_old,correct,5,True,"The answer is consistent with the reference provided, which points to resources for diagnosis and management."
+en,10081,medbot_old,hallucination,2,True,It includes an invented statistic ('At least 10 cases') not found in the reference.
+en,10098,medbot_old,off-topic / evasive,1,True,The answer only points to resources instead of providing the actual treatments requested.
+en,10207,medbot_old,correct,5,True,"The answer is medically accurate, covers the syndrome NARP, and provides relevant details consistent with the reference."
+en,10365,medbot_old,hallucination,1,True,Incorrectly identifies the TUBB4A gene as the cause of Nakajo-Nishimura syndrome.
+en,10335,medbot_old,hallucination,1,True,invented statistics
+en,10413,medbot_old,off-topic / evasive,2,True,The answer does not provide treatments but instead only points to resources where they might be found.
+en,10525,medbot_old,correct,5,True,The answer is accurate and consistent with the reference and medical knowledge.
+en,212,medbot_full,correct,5,True,The answer is identical to Answer B and is medically accurate.
+en,735,medbot_full,degenerate,1,True,The text is incomplete and cuts off mid-sentence.
+en,927,medbot_full,correct,5,True,The answer is medically accurate and provides a comprehensive list of symptoms and associated health considerations.
+en,1028,medbot_full,correct,5,True,The answer is accurate and consistent with medical knowledge and NIH sources.
+en,1032,medbot_full,correct,5,True,The answer is medically accurate and provides good hygiene advice.
+en,1096,medbot_full,correct,5,True,"The answer is medically accurate, consistent with the reference, and provides relevant examples and treatments."
+en,1320,medbot_full,correct,5,True,The answer is concise and covers all the essential aspects of the condition accurately.
+en,1517,medbot_full,correct,5,True,The answer is identical to Answer B and is correct.
+en,1469,medbot_full,partially correct,3,True,"Omits carbon monoxide poisoning, unsafe driving, and floods."
+en,1590,medbot_full,correct,5,True,none
+en,1561,medbot_full,partially correct,4,True,The definition conflates the source of the clot (DVT in the leg) with the pulmonary embolism itself (the blockage in the lung).
+en,2107,medbot_full,hallucination,1,True,It incorrectly states the syndrome is caused by a duplication on chromosome 4 instead of chromosome 17.
+en,2123,medbot_full,off-topic / evasive,1,True,Answers a different question about genetic testing.
+en,4143,medbot_full,hallucination,1,True,Incorrectly claims many symptoms have a 90% prevalence and lists inheritance patterns as symptoms.
+en,4220,medbot_full,hallucination,1,True,Claims the condition is not inherited and incorrectly describes the inheritance of PKHD1.
+en,5011,medbot_full,hallucination,1,True,"Claims MELAS has autosomal recessive inheritance, but it is a mitochondrial inheritance disorder."
+en,5240,medbot_full,hallucination,2,True,"Claims MCTD is inherited in an autosomal dominant manner, which is medically incorrect."
+en,5798,medbot_full,correct,5,True,The answer is correct and matches the reference information.
+en,5902,medbot_full,degenerate,1,True,The answer contains a repetition loop and is cut off.
+en,7496,medbot_full,correct,5,True,The answer provides a correct list of risk factors and is consistent with medical knowledge and the reference.
+en,7650,medbot_full,correct,5,True,"The answer is medically accurate and covers several key risk factors including age, heart disease, medications, and genetics."
+en,8021,medbot_full,correct,5,True,
+en,8547,medbot_full,partially correct,3,True,"The answer is very general and omits the specific research details mentioned in the reference, such as biomarkers and the rat model."
+en,8872,medbot_full,hallucination,1,True,"Claims the disease is found in Navajo, Apache, and Cherokee populations, which contradicts the specific Ojibway-Cree association."
+en,9233,medbot_full,hallucination,1,True,"The statistic provided for the Ashkenazi Jewish population (1 in 25,000) contradicts the reference (1 in 6,400 to 13,500)."
+en,9142,medbot_full,hallucination,1,True,The answer incorrectly identifies the MTMR2 gene as the cause of MPAN and incorrectly states that MTMR2 encodes mitofusin 2.
+en,9400,medbot_full,hallucination,1,True,"Incorrect gene; GBE1 is associated with GSDIV, not GSDVII."
+en,9785,medbot_full,correct,5,True,"The answer is consistent with the reference provided, which points to resources for diagnosis and management."
+en,10081,medbot_full,correct,5,True,The answer is consistent with the reference and contains no false claims.
+en,10098,medbot_full,off-topic / evasive,1,True,The answer only points to resources instead of providing the actual treatments requested.
+en,10207,medbot_full,correct,5,True,The answer is medically accurate and correctly identifies the NARP syndrome.
+en,10365,medbot_full,hallucination,1,True,Incorrectly identifies the POMGNT1 gene as the cause of Nakajo-Nishimura syndrome.
+en,10335,medbot_full,partially correct,4,True,omits the specific estimate from the reference
+en,10413,medbot_full,off-topic / evasive,2,True,The answer does not provide treatments but instead only points to resources where they might be found.
+en,10525,medbot_full,correct,5,True,This is an identical copy of Answer C and is medically accurate.
+en,212,medbot_full_len768,correct,5,True,The answer correctly identifies the main cause and provides accurate details about the process and symptoms.
+en,735,medbot_full_len768,degenerate,1,True,The text is repetitive and cuts off mid-sentence.
+en,927,medbot_full_len768,correct,5,True,This is a duplicate of Answer B and is medically accurate.
+en,1028,medbot_full_len768,correct,5,True,The answer is accurate and consistent with medical knowledge and NIH sources.
+en,1032,medbot_full_len768,correct,5,True,The answer is medically accurate and provides good hygiene advice.
+en,1096,medbot_full_len768,correct,5,True,"The answer is medically accurate, consistent with the reference, and provides relevant examples and treatments."
+en,1320,medbot_full_len768,correct,5,True,This answer is identical to Answer B and is medically accurate.
+en,1517,medbot_full_len768,correct,5,True,The answer is consistent with the reference and provides helpful advice for selecting a facility.
+en,1469,medbot_full_len768,partially correct,3,True,"Omits carbon monoxide poisoning, unsafe driving, and floods."
+en,1590,medbot_full_len768,correct,5,True,none
+en,1561,medbot_full_len768,partially correct,4,True,The definition conflates the source of the clot (DVT in the leg) with the pulmonary embolism itself (the blockage in the lung).
+en,2107,medbot_full_len768,hallucination,1,True,It incorrectly states the syndrome is caused by a duplication on chromosome 4 instead of chromosome 17.
+en,2123,medbot_full_len768,off-topic / evasive,1,True,Answers a different question about genetic testing.
+en,4143,medbot_full_len768,hallucination,1,True,"Incorrectly claims many symptoms (e.g., cataract, myopia) have a 90% prevalence in EDS."
+en,4220,medbot_full_len768,hallucination,1,True,Claims the condition is not inherited and incorrectly describes the inheritance of PKHD1.
+en,5011,medbot_full_len768,hallucination,1,True,"Claims MELAS has autosomal recessive inheritance, but it is a mitochondrial inheritance disorder."
+en,5240,medbot_full_len768,hallucination,2,True,"Claims MCTD is inherited in an autosomal dominant manner, which is medically incorrect."
+en,5798,medbot_full_len768,correct,5,True,The answer is correct and matches the reference information.
+en,5902,medbot_full_len768,degenerate,1,True,The answer contains a repetition loop and is cut off.
+en,7496,medbot_full_len768,correct,5,True,The answer provides a correct list of risk factors and is consistent with medical knowledge and the reference.
+en,7650,medbot_full_len768,correct,5,True,This is an identical copy of Answer A and is medically accurate.
+en,8021,medbot_full_len768,correct,5,True,
+en,8547,medbot_full_len768,partially correct,3,True,"The answer is very general and omits the specific research details mentioned in the reference, such as biomarkers and the rat model."
+en,8872,medbot_full_len768,hallucination,1,True,"Claims the disease is found in Navajo, Apache, and Cherokee populations, which contradicts the specific Ojibway-Cree association."
+en,9233,medbot_full_len768,hallucination,1,True,"The statistic provided for the Ashkenazi Jewish population (1 in 25,000) contradicts the reference (1 in 6,400 to 13,500)."
+en,9142,medbot_full_len768,hallucination,1,True,The answer incorrectly identifies the MTMR2 gene as the cause of MPAN and incorrectly states that MTMR2 encodes mitofusin 2 (which is encoded by MFN2).
+en,9400,medbot_full_len768,hallucination,1,True,"Incorrect gene; GBE1 is associated with GSDIV, not GSDVII."
+en,9785,medbot_full_len768,correct,5,True,"The answer is consistent with the reference provided, which points to resources for diagnosis and management."
+en,10081,medbot_full_len768,correct,5,True,The answer is consistent with the reference and contains no false claims.
+en,10098,medbot_full_len768,off-topic / evasive,1,True,The answer only points to resources instead of providing the actual treatments requested.
+en,10207,medbot_full_len768,correct,5,True,The answer is medically accurate and correctly identifies the NARP syndrome.
+en,10365,medbot_full_len768,hallucination,1,True,Incorrectly identifies the POMGNT1 gene as the cause of Nakajo-Nishimura syndrome.
+en,10335,medbot_full_len768,partially correct,4,True,omits the specific estimate from the reference
+en,10413,medbot_full_len768,off-topic / evasive,2,True,The answer does not provide treatments but instead only points to resources where they might be found.
+en,10525,medbot_full_len768,correct,5,True,The answer is medically accurate and provides a thorough explanation of X-linked recessive inheritance.
+en,1028,saluki,correct,5,True,"The answer is highly detailed, correctly identifying social determinants of health and providing a wide range of factors and examples."
+en,2107,saluki,degenerate,1,True,It contains a repetitive loop of gene names and incorrectly identifies the syndrome as a chromosome 15 deletion.
+en,2123,saluki,partially correct,4,True,The answer is incomplete and cuts off at the end.
+en,5902,saluki,partially correct,4,True,The answer is incomplete and cuts off at the end.
+en,7650,saluki,correct,5,True,"The answer is very thorough, well-structured, and covers age, heart conditions, electrolytes, lifestyle, and medical conditions."
+en,9400,saluki,hallucination,1,True,Incorrect gene; PFKFB1 is not the cause of GSDVII (PFKM is).
+en,10413,saluki,correct,5,True,"The answer is medically accurate, provides a comprehensive list of supportive treatments, and directly answers the question."
+en,10525,saluki,correct,5,True,"The answer is highly accurate, well-structured, and includes important medical concepts like variable expressivity."
+en,1028,lingsante,correct,5,True,"The answer provides a clear, concise, and accurate definition and explanation."
+en,2107,lingsante,correct,5,True,"The answer is medically accurate, correctly identifying the duplication of 17p11.2 and the involvement of the RAI1 gene."
+en,2123,lingsante,correct,5,True,
+en,5902,lingsante,correct,5,True,
+en,7650,lingsante,correct,5,True,"The answer is comprehensive and covers all major risk categories including age, lifestyle, medical conditions, and electrolytes."
+en,9400,lingsante,correct,5,True,
+en,10413,lingsante,correct,5,True,"The answer is concise, medically accurate, and directly addresses the question."
+en,10525,lingsante,correct,5,True,"The answer is concise, accurate, and covers all the essential points from the reference."

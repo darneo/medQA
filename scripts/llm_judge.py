@@ -1,0 +1,290 @@
+"""LLM-as-a-judge (Gemini) for MedQuAD answers -> results/llm_judge/.
+
+    .venv\\Scripts\\python.exe scripts\\llm_judge.py validate   # judge the 60 hand-labelled answers, agreement
+    .venv\\Scripts\\python.exe scripts\\llm_judge.py test       # judge all models on the 450 test questions
+    .venv\\Scripts\\python.exe scripts\\llm_judge.py report     # tables -> results/llm_judge/LLM_JUDGE.md
+
+Key: GEMINI_API_KEY in .env (gitignored). Model: JUDGE_MODEL (default gemma-4-31b-it, Google API).
+
+Protocol
+  - the judge sees the question, the NIH reference answer and the candidate answers of ALL systems for that question
+    in one prompt, under random labels (A, B, C ...) in random order -> blind to the system name, and the same
+    question is scored with the same standard for every system;
+  - same rubric as the manual annotation (docs/ANNOTATION.md): degenerate / off-topic / hallucination / partially
+    correct / correct, plus a 1-5 correctness score and the language check;
+  - temperature 0, JSON output; every raw response is cached in results/llm_judge/cache.jsonl, so reruns are free
+    and the run can be resumed after a rate-limit error.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import random
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "results" / "llm_judge"
+# free tier: gemini-3.x-flash allows only 20 requests / day, Gemma 4 31B far more -> Gemma is the default
+MODEL = os.environ.get("JUDGE_MODEL", "gemma-4-31b-it")
+CACHE = OUT / f"cache_{MODEL}.jsonl"
+LABELS = ["correct", "partially correct", "hallucination", "off-topic / evasive", "degenerate"]
+LANG_NAME = {"en": "English", "ru": "Russian", "kk": "Kazakh"}
+TEST_MODELS = ["base", "medbot_old", "medbot_full", "medbot_full_len768", "saluki", "lingsante"]
+DISPLAY = {"medbot_full": "medbot_new", "medbot_full_len768": "medbot_new (768 tok)"}
+
+PROMPT = """You are a strict medical expert grading answers of medical question-answering systems.
+The question is in {lang}. Each answer should be in {lang}.
+
+QUESTION:
+{q}
+
+REFERENCE ANSWER (from NIH / MedlinePlus, trusted):
+{ref}
+
+CANDIDATE ANSWERS:
+{answers}
+
+Grade EACH candidate independently against the reference AND your medical knowledge. A candidate may be correct
+even if it uses different words or adds true information not in the reference. Choose ONE label, the first that
+applies:
+1. "degenerate" - repetition loop, garbled text, no usable answer;
+2. "off-topic / evasive" - answers a different question or only says to consult a source;
+3. "hallucination" - states at least one clearly false medical fact (wrong gene, wrong disease type, invented
+   statistic, invented syndrome, dangerous advice);
+4. "partially correct" - main message right, with a minor error or an important omission;
+5. "correct" - consistent with the reference and medical knowledge, no false claims.
+Also give "score": 1-5 (5 = fully correct and complete, 1 = useless or harmful), "lang_ok": true if the answer is
+written in {lang}, and "reason": one short sentence (name the false claim if any).
+
+Return ONLY JSON: {{"<label letter>": {{"label": ..., "score": ..., "lang_ok": ..., "reason": ...}}, ...}}"""
+
+
+def api_key() -> str:
+    if os.environ.get("GEMINI_API_KEY"):
+        return os.environ["GEMINI_API_KEY"]
+    for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+        if line.startswith("GEMINI_API_KEY="):
+            return line.split("=", 1)[1].strip()
+    raise SystemExit("GEMINI_API_KEY not set (.env)")
+
+
+def load_cache() -> dict[str, dict]:
+    if not CACHE.exists():
+        return {}
+    out = {}
+    for line in CACHE.open(encoding="utf-8"):
+        r = json.loads(line)
+        if r.get("model") == MODEL:
+            out[r["key"]] = r
+    return out
+
+
+def call_gemini(prompt: str, key: str) -> dict:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0}}
+    if MODEL.startswith("gemini"):
+        body["generationConfig"]["responseMimeType"] = "application/json"
+    for attempt in range(8):
+        try:
+            r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
+        except requests.RequestException as e:
+            print("  network:", e, flush=True)
+            time.sleep(10 * (attempt + 1))
+            continue
+        if r.status_code == 200:
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+            text = text[text.find("{"): text.rfind("}") + 1]  # Gemma may wrap JSON in prose / code fences
+            return json.loads(text)
+        if r.status_code in (429, 500, 502, 503, 504):
+            wait = 15 * (attempt + 1)
+            print(f"  HTTP {r.status_code}, retry in {wait}s", flush=True)
+            time.sleep(wait)
+            continue
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:500]}")
+    raise RuntimeError("too many retries")
+
+
+def judge_groups(groups: list[dict], workers: int = 8) -> None:
+    """groups: [{"key", "lang", "q", "ref", "answers": {system: text}}]; results appended to the cache."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    key = api_key()
+    done = load_cache()
+    todo = [g for g in groups if g["key"] not in done]
+    print(f"{len(groups)} questions, {len(todo)} to judge with {MODEL}", flush=True)
+
+    def one(g):
+        systems = list(g["answers"])
+        random.Random(g["key"]).shuffle(systems)  # deterministic blind order
+        letters = [chr(ord("A") + i) for i in range(len(systems))]
+        answers = "\n\n".join(f"--- Answer {l} ---\n{g['answers'][s][:6000]}" for l, s in zip(letters, systems))
+        prompt = PROMPT.format(lang=LANG_NAME[g["lang"]], q=g["q"], ref=g["ref"][:6000], answers=answers)
+        res = call_gemini(prompt, key)
+        grades = {s: res.get(l) or res.get(f"Answer {l}") for l, s in zip(letters, systems)}
+        return {"key": g["key"], "model": MODEL, "grades": grades}
+
+    n = 0
+    with ThreadPoolExecutor(workers) as ex, CACHE.open("a", encoding="utf-8") as f:
+        futs = {ex.submit(one, g): g for g in todo}
+        for fut in as_completed(futs):
+            try:
+                rec = fut.result()
+            except Exception as e:  # keep going; rerun picks it up
+                print("  failed", futs[fut]["key"], e, flush=True)
+                continue
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            f.flush()
+            n += 1
+            if n % 25 == 0:
+                print(f"  {n}/{len(todo)}", flush=True)
+
+
+def flatten(prefix: str) -> pd.DataFrame:
+    rows = []
+    for k, r in load_cache().items():
+        if not k.startswith(prefix):
+            continue
+        _, lang, row = k.split("|")
+        for system, g in r["grades"].items():
+            if not isinstance(g, dict):
+                continue
+            label = str(g.get("label", "")).lower()
+            label = next((l for l in LABELS if label.startswith(l.split(" ")[0])), label)
+            rows.append({"lang": lang, "row": int(row), "system": system, "label": label,
+                         "score": pd.to_numeric(g.get("score"), errors="coerce"),
+                         "lang_ok": bool(g.get("lang_ok")), "reason": g.get("reason", "")})
+    return pd.DataFrame(rows)
+
+
+def validate() -> None:
+    a = pd.read_csv(ROOT / "results/annotation/annotated_sample.csv")
+    groups = []
+    for (lang, row), g in a.groupby(["lang", "row"]):
+        groups.append({"key": f"val|{lang}|{row}", "lang": lang, "q": g.q.iloc[0], "ref": g.ref.iloc[0],
+                       "answers": dict(zip(g.system, g.answer.fillna("")))})
+    judge_groups(groups)
+
+
+def test() -> None:
+    d = pd.read_json(ROOT / "results/harness/per_question_answers.jsonl", lines=True)
+    d = d[(d.split == "test") & (d.variant == "medquad") & d.model.isin(TEST_MODELS)]
+    groups = []
+    for (lang, row), g in d.groupby(["lang", "row"]):
+        groups.append({"key": f"test|{lang}|{row}", "lang": lang, "q": g.q.iloc[0], "ref": g.ref.iloc[0],
+                       "answers": dict(zip(g.model, g.answer.fillna("")))})
+    judge_groups(groups)
+
+
+def pct_table(df: pd.DataFrame, by: list[str]) -> list[str]:
+    cols = by + ["n", "score (1-5)"] + LABELS + ["lang ok"]
+    lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    for keys, g in df.groupby(by, sort=False):
+        keys = keys if isinstance(keys, tuple) else (keys,)
+        vals = [DISPLAY.get(str(k), str(k)) for k in keys] + [str(len(g)), f"{g.score.mean():.2f}"]
+        vals += [f"{(g.label == l).mean():.0%}" for l in LABELS] + [f"{g.lang_ok.mean():.0%}"]
+        lines.append("| " + " | ".join(vals) + " |")
+    return lines
+
+
+def bootstrap_diff(x: np.ndarray, y: np.ndarray, n: int = 2000) -> tuple[float, float, float]:
+    rng = np.random.default_rng(42)
+    d = x - y
+    idx = rng.integers(0, len(d), (n, len(d)))
+    m = d[idx].mean(1)
+    return d.mean(), *np.percentile(m, [2.5, 97.5])
+
+
+def report() -> None:
+    lines = [f"# LLM-as-a-judge ({MODEL})", "",
+             "Blind, all systems of one question in one prompt, random labels; rubric = docs/ANNOTATION.md. "
+             "Script: `scripts/llm_judge.py`.", ""]
+
+    # --- validation against the 60 manual labels
+    v = flatten("val|")
+    if len(v):
+        a = pd.read_csv(ROOT / "results/annotation/annotated_sample.csv")
+        m = a.merge(v, left_on=["lang", "row", "system"], right_on=["lang", "row", "system"], suffixes=("_human", "_llm"))
+        exact = (m.label_human == m.label_llm).mean()
+        bad = {"hallucination", "degenerate", "off-topic / evasive"}
+        hb, lb = m.label_human.isin(bad), m.label_llm.isin(bad)
+        hh, lh = m.label_human == "hallucination", m.label_llm == "hallucination"
+        from sklearn.metrics import cohen_kappa_score
+        kappa = cohen_kappa_score(m.label_human, m.label_llm)
+        lines += ["## 1. Does the judge agree with the manual annotation? (60 answers)", "",
+                  f"- exact label agreement: **{exact:.0%}** (Cohen's κ = {kappa:.2f})",
+                  f"- good (correct / partial) vs bad (hallucination / off-topic / degenerate): **{(hb == lb).mean():.0%}** agreement",
+                  f"- hallucination detection vs human: precision {(hh & lh).sum() / max(lh.sum(), 1):.0%}, "
+                  f"recall {(hh & lh).sum() / max(hh.sum(), 1):.0%}", "",
+                  "Confusion (rows = human, columns = judge):", ""]
+        ct = pd.crosstab(m.label_human, m.label_llm).reindex(index=LABELS, columns=LABELS, fill_value=0)
+        lines += ["| human \\ judge | " + " | ".join(LABELS) + " |", "|" + "---|" * (len(LABELS) + 1)]
+        lines += [f"| {i} | " + " | ".join(str(x) for x in r) + " |" for i, r in ct.iterrows()]
+        lines += ["", "Per system, human vs judge:", ""]
+        for s, g in m.groupby("system"):
+            lines.append(f"- {s}: hallucination human {(g.label_human == 'hallucination').mean():.0%} / judge "
+                         f"{(g.label_llm == 'hallucination').mean():.0%}; correct+partial human "
+                         f"{g.label_human.isin(['correct', 'partially correct']).mean():.0%} / judge "
+                         f"{g.label_llm.isin(['correct', 'partially correct']).mean():.0%}")
+        lines.append("")
+
+    # --- test set
+    t = flatten("test|")
+    if len(t):
+        t["system"] = pd.Categorical(t.system, TEST_MODELS, ordered=True)
+        t = t.sort_values(["system", "lang"])
+        full = t[t.system.isin(["base", "medbot_old", "medbot_full", "medbot_full_len768"])]
+        lines += ["## 2. Test set, 450 questions (150 per language)", ""] + pct_table(full, ["system"]) + [""]
+        lines += ["By language:", ""] + pct_table(full, ["system", "lang"]) + [""]
+        sub_rows = set(t[t.system == "lingsante"].set_index(["lang", "row"]).index)
+        sub = t[[ (l, r) in sub_rows for l, r in zip(t.lang, t.row)]]
+        lines += ["## 3. All six systems on the 150-question subset (50 per language) that Saluki / LingSante answered", ""]
+        lines += pct_table(sub, ["system"]) + [""]
+
+        piv = t.pivot_table(index=["lang", "row"], columns="system", values="score", observed=False)
+        lines += ["## 4. Paired difference in judge score (1-5), 95 % bootstrap CI", "",
+                  "| comparison | n | Δ score | 95 % CI |", "|---|---|---|---|"]
+        for a_, b_ in [("medbot_old", "base"), ("medbot_full", "base"), ("medbot_full_len768", "base"),
+                       ("medbot_full_len768", "medbot_full"), ("medbot_full", "lingsante"), ("medbot_full", "saluki"),
+                       ("lingsante", "base")]:
+            p = piv[[a_, b_]].dropna()
+            mu, lo, hi = bootstrap_diff(p[a_].to_numpy(), p[b_].to_numpy())
+            lines.append(f"| {DISPLAY.get(a_, a_)} − {DISPLAY.get(b_, b_)} | {len(p)} | {mu:+.2f} | [{lo:+.2f}, {hi:+.2f}] |")
+        lines.append("")
+
+        # --- judge vs automatic metrics
+        d = pd.read_json(ROOT / "results/harness/per_question_answers.jsonl", lines=True)
+        d = d[(d.split == "test") & (d.variant == "medquad")].rename(columns={"model": "system"})
+        mm = t.astype({"system": str}).merge(d[["system", "lang", "row", "chrf_s", "semantic"]], on=["system", "lang", "row"])
+        lines += ["## 5. Do chrF / semantic similarity track the judge?", "",
+                  "| judge label | n | mean chrF | mean semantic |", "|---|---|---|---|"]
+        for l in LABELS:
+            g = mm[mm.label == l]
+            if len(g):
+                lines.append(f"| {l} | {len(g)} | {g.chrf_s.mean():.1f} | {g.semantic.mean():.3f} |")
+        rho = mm[["score", "chrf_s", "semantic"]].corr(method="spearman")
+        lines += ["", f"Spearman ρ (judge score vs chrF) = {rho.loc['score', 'chrf_s']:.2f}, "
+                      f"vs semantic = {rho.loc['score', 'semantic']:.2f}.", ""]
+
+        ex = mm[(mm.label == "hallucination") & mm.system.isin(["medbot_full", "medbot_full_len768"])]
+        ex = ex.sort_values("chrf_s", ascending=False).head(8)
+        lines += ["## 6. medbot_new hallucinations with HIGH chrF (examples the metrics miss)", ""]
+        lines += [f"- [{r.lang} row {r.row}, chrF {r.chrf_s:.0f}] {r.reason}" for r in ex.itertuples()]
+        lines.append("")
+        t.to_csv(OUT / f"judge_test_{MODEL}.csv", index=False)
+
+    (OUT / f"LLM_JUDGE_{MODEL}.md").write_text("\n".join(lines), encoding="utf-8")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    {"validate": validate, "test": test, "report": report}[sys.argv[1]]()

@@ -39,3 +39,6 @@ data/benchmarks/
 
 # кэш эмбеддингов bge-m3 для отчёта harness — пересобирается scripts/harness_report.py
 results/harness/semantic_cache.json
+
+# secrets
+.env
