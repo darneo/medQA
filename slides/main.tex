@@ -1,6 +1,6 @@
 % medQA — defense slides (10 minutes). Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX;
 % the latexmkrc file in this folder already selects it). Figures: slides/figures (scripts/make_slide_figures.py).
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,10pt]{beamer}
 \usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
 \usepackage{fontspec}
 % Fira Sans ships with TeX Live (package "fira") and covers Cyrillic incl. Kazakh letters
@@ -57,13 +57,13 @@ Users & patients, students — not doctors \\
 \end{column}
 \begin{column}{0.45\textwidth}
 \begin{block}{Real test example (medbot\_new, judged correct)}
-\small\textbf{Q:} Чар синдромымен қанша адам зардап шегеді?\\
+\footnotesize\textbf{Q:} Чар синдромымен қанша адам зардап шегеді?\\
 \textit{(How many people are affected by Char syndrome?)}\\[3pt]
 \textbf{A:} Чар синдромының нақты таралуы белгісіз, бірақ ол сирек кездесетін ауру деп саналады. Дүние жүзінде бірнеше ондаған жағдайлар тіркелген.
 \end{block}
 \textbf{Success criteria}
 \begin{itemize}\small
-\item closer to the reference than the base model on \emph{unseen} questions, in all 3 languages
+\item beats the base model on \emph{unseen} questions, all 3 languages
 \item fewer hallucinations, answer in the right language
 \item no loss of general medical knowledge
 \end{itemize}
@@ -94,7 +94,7 @@ duplicate answers & 0 \\
 \item EN: original NIH answers (9 websites)
 \item RU, KK: machine translations — noise in references
 \item \texttt{qtype} column empty $\Rightarrow$ type derived from the question template
-\item Cleaning: drop rows with an empty field, strip whitespace. No stemming / stop-words (subword LLM).
+\item Cleaning: drop incomplete rows; no stemming (subword LLM).
 \end{itemize}
 \end{column}
 \begin{column}{0.62\textwidth}
