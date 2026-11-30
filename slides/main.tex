@@ -420,34 +420,6 @@ medbot: "- сүйек ауыруы - сүйек қозғалысының шек�
 primary judge); but the skill is tied to MedQuAD \emph{wording} — unfamiliar phrasing can break the template into a loop.
 \end{frame}
 
-\begin{frame}{How RAG changes the answer — when it helps (Kazakh)}
-\scriptsize
-\textbf{Q:} Ересек Ходжкин лимфомасының белгілері қандай? \textit{(What are the symptoms of adult Hodgkin lymphoma?)}
-\quad \textbf{Reference:} swollen lymph nodes, fever, night sweats, weight loss.
-
-\textbf{Retrieved context [1]} (own answer hidden): \emph{Ересектерге арналған Ходжкин \textbf{емес} лимфоманың белгілері …}
-("symptoms of adult \textbf{non}-Hodgkin lymphoma: swollen lymph nodes, fever, night sweats, weight loss, fatigue") —
-a \textbf{neighbouring} disease with almost the same symptoms.
-
-\smallskip
-\begin{tabularx}{\textwidth}{@{}p{1.6cm}Xc@{}}
-\toprule
-system & answer (gloss) & $\Delta$ chrF \\
-\midrule
-base & "… лимфоциттердің патологиялық өзгерісіне әкелетін … \alert{лимфоциттердің патологиялық өзгерісіне әкелетін …}" — the same phrase repeats: \alert{loop} & \\
-\textbf{base + RAG} & "1. \textbf{Лимфа түйіндерінің ісінуі} – мойын, қолтық астындағы … 2. Дене қызуының көтерілуі – қызба, қайталанатын түнгі терлеу 3. Салмақ жоғалтуы" ("swollen lymph nodes in neck, armpit …; fever, night sweats; weight loss") — copied from context, \textcolor{good}{correct} & \up{+21.5} \\
-medbot & "негізгі белгілері – \alert{іштің ауыруы}, шаршау және салмақ жоғалту" ("abdominal pain, fatigue, weight loss") — misses lymph nodes, fever, sweats & \\
-medbot + RAG & "Адам фенотипінің онтологиясы … тізімін береді" ("The Human Phenotype Ontology provides the list …") — switched to a template, no symptoms & \down{−10.0} \\
-\bottomrule
-\end{tabularx}
-
-\medskip
-\footnotesize
-\textbf{Why:} the base model follows the instruction "use the reference if relevant" and copies facts from it — that
-removes both the loop and the knowledge gap. medbot was \emph{never trained with context in the prompt}; the extra text
-pushes it towards a memorised template. Average over 50 KK questions: base 22.7 $\to$ 27.3, medbot 36.1 $\to$ 34.0.
-\end{frame}
-
 \begin{frame}{How RAG helps the large model — LingSante 124B (Kazakh)}
 \scriptsize
 \textbf{Q:} Котс плюс синдромы қанша адам зардап шегеді? \textit{(How many people are affected by Coats plus syndrome?)}\\
@@ -466,7 +438,7 @@ medbot\_new (no RAG) & Котс плюс синдромының нақты та�
 \smallskip
 \textbf{Why:} LingSante knows medicine but has weak Kazakh and no facts on very rare diseases, so it invents a number and
 drifts; the context supplies the fact and the Kazakh wording. Over all 24 questions: chrF KK \textbf{21.1 → 33.8}, truncated
-21 \% → 12.5 \%. \textbf{Caveat:} the own answer was in the index (best case); with it hidden (slide 13) RAG helps only if
+21 \% → 12.5 \%. \textbf{Caveat:} the own answer was in the index (best case); with it hidden RAG helps only if
 retrieval finds the right disease.
 \end{frame}
 
@@ -734,12 +706,12 @@ architecture, parameters, loss & 5–6 & docs/TECHNICAL.md §1–2 \\
 optimizer, LR, batch, epochs, seed, hardware & 7 & models/*/train\_report.json \\
 loss curves, over/underfitting & 8 & docs/figures/ \\
 metrics defined, held-out test, baseline, CI & 9–11 & results/harness/SUMMARY.md \\
-Kazakh examples: fine-tuning, RAG, paraphrase & 12–14 & results/harness/per\_question\_answers.jsonl \\
-retrieval baseline (Hopfield-QA), ablation, examples & 15–16 & medqa/hopfield.py, results/hopfield/ \\
-LLM judges (base vs medbot) & 17 & docs/LLM\_JUDGE.md \\
-hallucination examples and causes & 18–19 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
-demo, latency & 20 & scripts/demo.py, results/latency.json \\
-limitations & 21 & docs/REPORT.md §7 \\
+Kazakh examples: fine-tuning, paraphrase, RAG & 12–13 & results/harness/per\_question\_answers.jsonl \\
+retrieval baseline (Hopfield-QA), ablation, examples & 14–15 & medqa/hopfield.py, results/hopfield/ \\
+LLM judges (base vs medbot) & 16 & docs/LLM\_JUDGE.md \\
+hallucination examples and causes & 17–18 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
+demo, latency & 19 & scripts/demo.py, results/latency.json \\
+limitations & 20 & docs/REPORT.md §7 \\
 \bottomrule
 \end{tabularx}
 \end{frame}
