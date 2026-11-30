@@ -565,11 +565,11 @@ Symptoms of Thyroid cancer, follicular? & What is Thyroid Cancer? & \alert{1.00}
 \end{column}
 \begin{column}{0.38\textwidth}
 \footnotesize
-\textbf{How:} 3 LLM judges (Gemini 3.5 / 3.1 Flash-Lite, Gemma 4 31B) see the question, the NIH reference and the
-answers under random letters — \textbf{blind} — and label each with our manual rubric; majority vote.
+\textbf{How:} 3 LLM judges, blind (random letters), our manual rubric, majority vote.
+
 
 \smallskip
-\textbf{Validation} on 60 hand-labelled answers: agreement 75 \%, Cohen's $\kappa$ = 0.66, good vs bad 92 \%.
+\textbf{Validation} (60 hand labels): 75 \% agreement, $\kappa$ = 0.66.
 
 \smallskip
 \textbf{All 450 test questions}, base $\to$ medbot\_new:\\
