@@ -1,5 +1,24 @@
 # Live demo script (1.5 minutes)
 
+## Option A: Telegram bot (the instructor can type questions on their own phone)
+
+1. Create a bot with @BotFather and put `TELEGRAM_BOT_TOKEN=...` into `.env` (git-ignored).
+2. On the GPU computer, run `.venv\Scripts\python.exe scripts\telegram_bot.py`. The model takes about 20 s to load,
+   then the bot answers. Each answer takes 10–80 s.
+3. Commands:
+   - a plain message is answered by medbot_new; the language is detected automatically;
+   - `/compare <question>` answers with the base model and medbot_new;
+   - `/examples` lists questions that were checked to work;
+   - `/lang en|ru|kk` fixes the answer language;
+   - `/about` shows the model and the evaluation numbers.
+4. Each answer ends with a confidence line (mean token probability, share of uncertain tokens, speed) and a
+   disclaimer.
+5. Known failure, worth showing honestly: «Демікпе дегеніміз не?» (asthma) is answered as a speech disorder, and
+   «Что такое глаукома?» names the lens instead of the optic nerve. These are common diseases whose machine-translated
+   names in MedQuAD differ from everyday words.
+
+## Option B: terminal
+
 ## Before the defense
 
 1. GPU free (close other models); adapter in `models/medbot_train_full/lora_adapter/`.
