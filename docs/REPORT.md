@@ -262,8 +262,8 @@ prompt and metrics through lm-eval `local-chat-completions`), on the same 50 tes
 | LingSante-3.1-air (MoE) | 124 B (5.5 B active) | 33.4 / 31.5 / 25.2 | 0.161 / 0.097 / 0.077 | 0.835 / 0.795 / 0.751 | 5 % | 84 % |
 | **medbot_new** (QLoRA 4B) | 4 B | **48.9 / 42.5 / 36.1** | **0.379 / 0.299 / 0.222** | **0.871 / 0.857 / 0.831** | 9 % | 31 % |
 
-The fine-tuned 4B model is far closer to the references than models 7–30× larger: domain and language adaptation
-matter more than size for this task. The large models are not "wrong" — LingSante has the highest semantic similarity
+The fine-tuned 4B model is far closer to the references than models 7–30× larger. **Closer to the reference is not
+the same as more correct:** the LLM judges (§6) rate LingSante and Saluki answers as correct more often than medbot's. The large models are not "wrong" — LingSante has the highest semantic similarity
 among the non-fine-tuned models, the fewest loops and advises a doctor most often — but they answer in their own
 style and length, which the overlap metrics penalise (see §6). Saluki answers often hit the 512-token limit.
 Saluki / LingSante numbers use the first 50 test questions per language (generation is 10–30× slower on 8 GB VRAM).
@@ -282,6 +282,14 @@ Details: [`docs/ERROR_ANALYSIS_EXAMPLES.md`](ERROR_ANALYSIS_EXAMPLES.md) (exampl
 - Typical failures: base invents genes and disease definitions; medbot_old copies MedQuAD templates (symptom tables
   with "90 %" frequencies) and fills them with wrong items when it does not know the disease; both fail on misleading
   names (mycosis fungoides is a lymphoma; Wagner syndrome is an eye disease).
+- **LLM-as-a-judge on the whole test set** ([`docs/LLM_JUDGE.md`](LLM_JUDGE.md)): three judges (Gemini 3.5 / 3.1
+  Flash-Lite, Gemma 4 31B), blind, all systems of a question in one prompt, same rubric; validated on the 60 manual
+  labels (best κ = 0.66, 92 % agreement on good vs bad). Majority vote on 450 test questions: base 21 % correct /
+  48 % hallucination / 19 % degenerate → medbot_new 26 % / 39 % / 10 %; judge score +0.62 [+0.45, +0.79] (1–5 scale).
+  **But on correctness the large models win:** on the 150-question subset LingSante 124B is correct in 65 % (score
+  3.76) and Saluki 27B in 40 % (2.93) vs medbot_new 25 % (2.53) — all three judges agree. LingSante's answers are
+  as long as medbot's (median 109 vs 104 words), so this is knowledge, not length. Only in **Kazakh** is the 4B
+  model on par with the 124B model (2.55 vs 2.44). chrF correlates weakly with correctness (Spearman 0.32).
 - Wording vs meaning: on the 24 questions of `scripts/test_all_models.py`, LingSante has the lowest chrF (21.8) but a
   semantic similarity close to medbot (0.767 vs 0.796) — it answers in its own words, which overlap metrics punish
   ([`docs/figures/phrasing_vs_meaning.png`](figures/phrasing_vs_meaning.png)).
@@ -289,7 +297,10 @@ Details: [`docs/ERROR_ANALYSIS_EXAMPLES.md`](ERROR_ANALYSIS_EXAMPLES.md) (exampl
 ## 7. Limitations
 
 - References for Russian and Kazakh are machine translations.
-- Similarity metrics are not correctness; the manual annotation is small (60 answers) and done by an LLM, not a doctor.
+- Similarity metrics are not correctness; the manual annotation is small (60 answers) and the LLM judges are not
+  doctors (validated against the manual labels, κ 0.58–0.66).
+- On correctness the fine-tuned 4B model is better than its base but worse than a 124B model (except in Kazakh);
+  its strengths are language, style and size (runs on 8 GB).
 - medbot_new was trained on all rows, so its MedQuAD scores measure fit, not generalisation; generalisation of the
   method is shown by medbot_old on held-out rows and by paraphrased questions.
 - After fine-tuning the model mentions a doctor less often in EN / RU (it imitates reference texts).

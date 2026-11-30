@@ -445,6 +445,9 @@ ru,14267,base,partially correct,4,True,"В целом верно, но клас�
 ru,14176,base,partially correct,3,True,"Confuses foodborne illness with unrelated conditions like IBS and food allergies, and contains minor terminology errors."
 ru,10013,base,hallucination,1,True,Invents a non-existent syndrome name (Wolff-von Reichenbach) and provides incorrect prevalence statistics.
 ru,9785,base,hallucination,1,True,"Ответ содержит вымышленные медицинские факты о синдроме Лангера-Гедиона, включая неверное описание симптомов и методов лечения."
+ru,9400,base,hallucination,1,True,"Неверно указан ген (GAA вместо PFKM), фермент (альфа-амилаза вместо фосфофруктокиназы) и название болезни."
+ru,9435,base,hallucination,2,True,"Указывает неверную частоту заболевания (1-2 случая на миллион), что значительно ниже реальных оценок."
+ru,14249,base,partially correct,4,True,"Provides good general advice, but includes some non-standard terminology and minor inaccuracies regarding specific drug names and dietary advice."
 en,212,medbot_old,correct,5,True,Provides a detailed and accurate explanation of atherosclerosis and mentions rare non-atherosclerotic causes.
 en,303,medbot_old,correct,5,True,Provides a comprehensive and accurate list of risk factors consistent with medical literature.
 en,653,medbot_old,correct,4,True,The answer is accurate but less comprehensive than others as it focuses primarily on the mechanism of monoclonal antibodies without naming specific agents.
@@ -891,6 +894,9 @@ ru,14267,medbot_old,partially correct,3,True,"Содержит ряд нетип
 ru,14176,medbot_old,degenerate,1,True,"Contains repetitive, nonsensical lists of 'loss of control' symptoms and ends abruptly."
 ru,10013,medbot_old,partially correct,4,True,"The estimate of 30 cases is outdated, but the overall assessment of rarity is correct."
 ru,9785,medbot_old,correct,5,True,"Ответ корректно ссылается на ресурсы, предоставляющие информацию о лечении, что соответствует справочным данным."
+ru,9400,medbot_old,hallucination,1,True,Неверно указан ген (GBE1 вместо PFKM) и фермент (бета-галактозидаза вместо фосфофруктокиназы).
+ru,9435,medbot_old,hallucination,1,True,"Утверждение, что описано всего около 100 случаев, является грубой фактической ошибкой."
+ru,14249,medbot_old,partially correct,3,True,"Correctly advises consulting a doctor, but is too brief and lacks the comprehensive information provided in the reference."
 en,212,medbot_full,correct,5,True,Identical to Answer B and is medically accurate.
 en,303,medbot_full,partially correct,4,True,Accurate but less comprehensive than other answers regarding known risk factors like chronic inflammation.
 en,653,medbot_full,correct,5,True,"The answer is identical to Answer A and provides accurate, relevant information regarding clinical trials and targeted therapies for Kaposi sarcoma."
@@ -1337,6 +1343,9 @@ ru,14267,medbot_full,partially correct,3,True,Ответ слишком крат
 ru,14176,medbot_full,hallucination,2,True,Includes irrelevant and medically inaccurate symptoms for foodborne illness such as depression and hearing loss.
 ru,10013,medbot_full,partially correct,4,True,"The estimate of 30 cases is outdated, but the overall assessment of rarity is correct."
 ru,9785,medbot_full,correct,5,True,"Ответ корректно ссылается на ресурсы, предоставляющие информацию о лечении, что соответствует справочным данным."
+ru,9400,medbot_full,hallucination,1,True,Неверно указан ген (GBE1 вместо PFKM) и фермент (бета-глюкозидаза вместо фосфофруктокиназы).
+ru,9435,medbot_full,hallucination,1,True,"Утверждение, что описано всего около 100 случаев, является грубой фактической ошибкой."
+ru,14249,medbot_full,hallucination,2,True,"Contains false medical claims, such as that EPO can be taken as a dietary supplement and that EPO injections are given into bones; also ends abruptly."
 en,212,medbot_full_len768,correct,5,True,Accurately identifies atherosclerosis as the cause and provides a comprehensive list of symptoms.
 en,303,medbot_full_len768,partially correct,4,True,Accurate but less comprehensive than other answers regarding known risk factors like chronic inflammation.
 en,653,medbot_full_len768,correct,5,True,"The answer provides accurate information about clinical trials and targeted therapies, including the mention of pembrolizumab which is currently being investigated for Kaposi sarcoma."
@@ -1783,6 +1792,9 @@ ru,14267,medbot_full_len768,partially correct,3,True,"Ответ слишком 
 ru,14176,medbot_full_len768,hallucination,2,True,"Includes irrelevant and medically inaccurate symptoms for foodborne illness such as depression, hearing loss, and shock as standard symptoms."
 ru,10013,medbot_full_len768,partially correct,4,True,"The estimate of 30 cases is outdated, but the overall assessment of rarity is correct."
 ru,9785,medbot_full_len768,correct,5,True,"Ответ корректно ссылается на ресурсы, предоставляющие информацию о лечении, что соответствует справочным данным."
+ru,9400,medbot_full_len768,hallucination,1,True,Неверно указан ген (GBE1 вместо PFKM) и фермент (бета-глюкозидаза вместо фосфофруктокиназы).
+ru,9435,medbot_full_len768,hallucination,1,True,"Утверждение, что описано всего около 100 случаев, является грубой фактической ошибкой."
+ru,14249,medbot_full_len768,hallucination,2,True,"Contains false medical claims, such as that EPO can be taken as a dietary supplement and that EPO injections are given into bones."
 en,303,saluki,correct,5,True,"Accurate and well-structured, though it cuts off at the end."
 en,304,saluki,correct,5,True,"The answer is thorough, accurate, and provides important context about the difficulty of early detection."
 en,636,saluki,correct,5,True,Provides accurate clinical information and correctly notes the modern terminology change for MFH.
@@ -1930,6 +1942,8 @@ ru,14021,saluki,correct,5,True,"Полный и профессиональный
 ru,14267,saluki,correct,5,True,"Ответ структурирован, профессионален и полностью соответствует клинической картине осложнений ГУС."
 ru,14176,saluki,correct,5,True,"Provides accurate, well-structured information consistent with medical guidelines and includes helpful advice on when to seek care."
 ru,10013,saluki,hallucination,2,True,Provides highly inflated and inaccurate prevalence statistics for this rare condition.
+ru,9400,saluki,hallucination,1,True,Неверно указан ген (GLB1 вместо PFKM) и фермент (глюкозо-1-фосфат-дегидрогеназа вместо фосфофруктокиназы).
+ru,9435,saluki,partially correct,4,True,Оценка распространенности (10-15 на 100 000) несколько завышена по сравнению с общепринятыми данными (около 6 на 100 000).
 en,303,lingsante,correct,5,True,Provides a concise and medically accurate summary of risk factors.
 en,304,lingsante,correct,5,True,"The answer is accurate, concise, and correctly identifies that symptoms are often vague and mimic other conditions."
 en,636,lingsante,correct,5,True,Accurately lists common symptoms and provides helpful context regarding tumor location and patient demographics.
@@ -2077,3 +2091,5 @@ ru,14021,lingsante,hallucination,2,True,Использует несуществ�
 ru,14267,lingsante,correct,5,True,"Ответ точен, охватывает основные осложнения и соответствует медицинской практике."
 ru,14176,lingsante,correct,5,True,"Accurate, concise, and provides relevant context regarding causes and warning signs."
 ru,10013,lingsante,correct,5,True,Provides a nuanced and medically accurate explanation regarding the difficulty of estimating prevalence.
+ru,9400,lingsante,hallucination,1,True,Неверно указан ген (ALDOC вместо PFKM) и фермент (альдолаза C вместо фосфофруктокиназы).
+ru,9435,lingsante,correct,5,True,Приведенные данные соответствуют современным эпидемиологическим оценкам и близки к эталонному ответу.

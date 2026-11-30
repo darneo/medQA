@@ -1,0 +1,576 @@
+% medQA — defense slides (10 minutes). Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX;
+% the latexmkrc file in this folder already selects it). Figures: slides/figures (scripts/make_slide_figures.py).
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
+\usepackage{fontspec}
+% Fira Sans ships with TeX Live (package "fira") and covers Cyrillic incl. Kazakh letters
+\setsansfont{FiraSans}[Extension=.otf, UprightFont=*-Book, BoldFont=*-SemiBold, ItalicFont=*-BookItalic,
+                       BoldItalicFont=*-SemiBoldItalic]
+\setmonofont{FiraMono}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold, Scale=0.9]
+\usepackage{booktabs,tabularx,graphicx,xcolor,tikz,array}
+\usetikzlibrary{arrows.meta,positioning,shapes.misc,fit}
+\metroset{sectionpage=none}
+\graphicspath{{figures/}}
+
+\definecolor{navy}{HTML}{1F4E9C}
+\definecolor{good}{HTML}{2E7D32}
+\definecolor{bad}{HTML}{D32F2F}
+\definecolor{soft}{HTML}{EEF3FB}
+\setbeamercolor{frametitle}{bg=navy}
+\setbeamercolor{progress bar}{fg=good}
+\setbeamercolor{alerted text}{fg=bad}
+\newcommand{\timing}[1]{\hfill{\footnotesize\color{white!80!navy}#1}}
+\newcommand{\src}[1]{\vfill{\scriptsize\color{gray}Source: \texttt{#1}}}
+\newcommand{\up}[1]{\textcolor{good}{\textbf{#1}}}
+\newcommand{\down}[1]{\textcolor{bad}{\textbf{#1}}}
+\setlength{\tabcolsep}{4pt}
+
+\title{medQA: Trilingual Medical Question Answering}
+\subtitle{Fine-tuning Qwen3-4B with QLoRA for English, Russian and Kazakh}
+\author{YOUR NAME \quad·\quad NLP Project Defense} % <- edit
+\date{github.com/darneo/medQA}
+
+\begin{document}
+
+\maketitle
+
+% =====================================================================================================
+\section{1 · Problem definition}
+
+\begin{frame}{The task: generative medical QA in three languages \timing{1 min}}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Problem.} Kazakh and Russian speakers have few reliable health resources; general LLMs are weak in Kazakh.
+
+\medskip
+\textbf{NLP task.} Open-ended (generative) question answering, consumer-health domain.
+
+\medskip
+\begin{tabular}{@{}ll@{}}
+\toprule
+Input & health question (EN / RU / KK) \\
+Output & answer in the \emph{same} language \\
+Target & NIH reference answer (MedQuAD) \\
+Users & patients, students — not doctors \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{block}{Real test example (medbot\_new, judged correct)}
+\small\textbf{Q:} Чар синдромымен қанша адам зардап шегеді?\
+\textit{(How many people are affected by Char syndrome?)}\[3pt]
+\textbf{A:} Чар синдромының нақты таралуы белгісіз, бірақ ол сирек кездесетін ауру деп саналады. Дүние жүзінде бірнеше ондаған жағдайлар тіркелген.
+\end{block}
+\textbf{Success criteria}
+\begin{itemize}\small
+\item closer to the reference than the base model on \emph{unseen} questions, in all 3 languages
+\item fewer hallucinations, answer in the right language
+\item no loss of general medical knowledge
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================
+\section{2 · Dataset \& preprocessing}
+
+\begin{frame}{Dataset: MedQuAD (NIH) + machine translation \timing{1.5 min}}
+\begin{columns}[T]
+\begin{column}{0.36\textwidth}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+rows in file & 14\,453 \\
+complete rows (3 langs) & \textbf{14\,368} \\
+examples (× 3 languages) & 43\,104 \\
+diseases / topics & 5\,114 \\
+duplicate questions (EN) & 594 \\
+duplicate answers & 0 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{itemize}\footnotesize
+\item EN: original NIH answers (9 websites)
+\item RU, KK: machine translations — noise in references
+\item \texttt{qtype} column empty $\Rightarrow$ type derived from the question template
+\item Cleaning: drop rows with an empty field, strip whitespace. No stemming / stop-words (subword LLM).
+\end{itemize}
+\end{column}
+\begin{column}{0.62\textwidth}
+\includegraphics[width=\textwidth]{dataset.pdf}
+\end{column}
+\end{columns}
+\src{docs/DATASET\_CARD.md, medqa/data.py}
+\end{frame}
+
+\begin{frame}{Splits and leakage prevention}
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[node distance=6mm, box/.style={draw=navy, rounded corners, fill=soft, align=center,
+  minimum height=9mm, font=\small}, arr/.style={-{Latex}, thick, navy}]
+\node[box] (all) {14\,368 rows\\(EN+RU+KK together)};
+\node[box, right=12mm of all, yshift=7mm] (tr) {\textbf{train} 12\,931 rows\\× 3 = 38\,793 examples};
+\node[box, right=12mm of all, yshift=-9mm] (ho) {\textbf{held-out} 1\,437 rows\\(10\,\%, seed 42)};
+\node[box, right=10mm of ho] (cl) {clean 1\,344\\(−93 questions\\also in train)};
+\node[box, right=10mm of cl, yshift=7mm, fill=good!15, draw=good] (te) {\textbf{test}: 150 rows × 3\\= 450 questions};
+\node[box, right=10mm of cl, yshift=-7mm, fill=orange!15, draw=orange] (dv) {\textbf{dev}: 100 rows × 3\\decoding choice only};
+\draw[arr] (all) -- (tr); \draw[arr] (all) -- (ho); \draw[arr] (ho) -- (cl); \draw[arr] (cl) -- (te); \draw[arr] (cl) -- (dv);
+\end{tikzpicture}}
+
+\vspace{4mm}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}\small
+\textbf{Leakage controls}
+\begin{itemize}\footnotesize
+\item split by \textbf{row before expanding to languages}: a test question's translations are never in train
+\item exact-duplicate questions removed from test; 0 shared answers
+\item 90 test questions about diseases \emph{never seen} in training — reported separately
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}\small
+\textbf{Use of each split}
+\begin{itemize}\footnotesize
+\item train → stage-1 model (\texttt{medbot\_old})
+\item held-out → validation loss; dev → generation settings
+\item test → touched once per final setting
+\item final model \texttt{medbot\_new}: + held-out rows (teacher-approved)
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Preprocessing \& tokenization}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\textbf{Qwen3 chat template} (thinking disabled)
+\begin{block}{}
+\scriptsize\ttfamily
+<|im\_start|>system\\
+Сен мұқият медициналық көмекшісің. Қазақ тілінде жалпы ақпарат бер. …<|im\_end|>\\
+<|im\_start|>user\\
+Демікпенің белгілері қандай?<|im\_end|>\\
+<|im\_start|>assistant\\
+<think>\textbackslash n\textbackslash n</think>\\
+\textcolor{good}{<reference answer>}<|im\_end|>
+\end{block}
+\footnotesize One fixed system prompt per language: careful assistant, general information, advise a doctor.
+\end{column}
+\begin{column}{0.42\textwidth}
+\small
+\begin{itemize}
+\item \textbf{Tokenizer}: byte-level BPE, 151\,k vocabulary — Kazakh words split into subwords
+\item text → token IDs + \textbf{attention mask} (1 = token, 0 = padding)
+\item \textbf{truncation} at 1\,024 tokens; padding with EOS
+\item \textbf{loss mask}: labels of system + question = $-100$ → loss on \textcolor{good}{answer tokens only}
+\item post-processing: strip \texttt{<think>}, 911 → 103 / 112 for RU/KK
+\end{itemize}
+\end{column}
+\end{columns}
+\src{medqa/prompts.py, medqa/medbot.py, medqa/text.py}
+\end{frame}
+
+% =====================================================================================================
+\section{3 · Model architecture}
+
+\begin{frame}{Qwen3-4B decoder + LoRA adapters (QLoRA) \timing{2 min}}
+\begin{columns}[c]
+\begin{column}{0.47\textwidth}
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=2.5mm,
+  b/.style={draw, rounded corners, minimum width=34mm, minimum height=6mm, fill=soft, draw=navy},
+  l/.style={draw=good, rounded corners, fill=good!15, minimum height=6mm, font=\scriptsize}]
+\node[b] (emb) {token IDs → embeddings};
+\node[b, above=of emb] (n1) {RMSNorm};
+\node[b, above=of n1] (att) {GQA self-attention + RoPE};
+\node[b, above=of att] (n2) {RMSNorm};
+\node[b, above=of n2] (mlp) {SwiGLU MLP};
+\node[b, above=6mm of mlp] (head) {LM head → softmax (151\,k)};
+\node[l, right=3mm of att] (la) {LoRA q,k,v,o};
+\node[l, right=3mm of mlp] (lm) {LoRA gate,up,down};
+\draw[-{Latex}] (emb)--(n1); \draw[-{Latex}] (n1)--(att); \draw[-{Latex}] (att)--(n2); \draw[-{Latex}] (n2)--(mlp);
+\draw[-{Latex}] (mlp)--(head);
+\draw[good, thick] (la)--(att); \draw[good, thick] (lm)--(mlp);
+\node[draw=gray, dashed, fit=(n1)(mlp)(lm), inner sep=2mm, label={[gray, font=\scriptsize]left:×36}] {};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.5\textwidth}\small
+\begin{itemize}
+\item decoder-only transformer, 36 layers, hidden 2\,560, 32 query / 8 KV heads
+\item base weights \textbf{frozen in 4-bit} (NF4) ≈ 3 GB VRAM
+\item LoRA on every projection:\\ $h = Wx + \frac{\alpha}{r}BAx$, \; $r = \alpha = 16$
+\item \textbf{33 M trainable} parameters = 0.8\,\% (adapter 132 MB)
+\item output: next-token distribution; loss = cross-entropy
+\end{itemize}
+\begin{block}{Why this design?}\footnotesize
+Output is free text in 3 languages → pretrained generative LM. Only GPU: RTX 5060 \textbf{8 GB} — full fine-tuning
+of 4B needs $\sim$60 GB, a 27B model 24 GB+ even with QLoRA.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Systems compared}
+\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+system & description & trained \\
+\midrule
+\textbf{base} (baseline) & Qwen3-4B 4-bit, same prompt and decoding, no adapter & — \\
+\textbf{medbot\_old} & + LoRA on 12\,931 train rows × 3 — \emph{used for the honest held-out test} & adapter \\
+\textbf{medbot\_new} (final) & medbot\_old + 1 more pass on the 1\,437 held-out rows & adapter \\
++ RAG & 3 most similar QA pairs (bge-m3, cosine) in the system prompt & — \\
+Saluki 27B / LingSante 124B-MoE & ready-made models, 2-bit GGUF via llama.cpp & — \\
+Hopfield-QA & modern Hopfield network over bge-m3: \emph{retrieves} a stored answer & $W_Q, W_K, \beta$ \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+\textbf{Baseline choice:} same weights, same prompt, same decoding $\Rightarrow$ the only difference is fine-tuning.
+\end{frame}
+
+% =====================================================================================================
+\section{4 · Training}
+
+\begin{frame}{Training configuration \timing{2 min}}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & stage 1 & stage 2 \\
+\midrule
+data & 38\,793 ex. & 4\,311 ex. \\
+epochs / steps & 1 / 4\,850 & 1 / 539 \\
+optimizer & \multicolumn{2}{l}{AdamW 8-bit, no weight decay} \\
+learning rate & 2e-4, cosine & 1e-4, linear \\
+warm-up & \multicolumn{2}{l}{3 \% of steps} \\
+batch & \multicolumn{2}{l}{2 × 4 grad. accumulation = 8} \\
+max length & \multicolumn{2}{l}{1\,024 tokens} \\
+loss & \multicolumn{2}{l}{CE on answer tokens} \\
+regularization & \multicolumn{2}{l}{1 epoch, LoRA (dropout 0)} \\
+seed & \multicolumn{2}{l}{42 everywhere} \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.47\textwidth}
+\small
+\textbf{Hardware \& framework}
+\begin{itemize}\footnotesize
+\item RTX 5060 8 GB, Core Ultra 7, 32 GB RAM
+\item PyTorch 2.11 + CUDA 12.8, Unsloth, TRL, PEFT
+\item gradient checkpointing (2\,048 tokens did not fit)
+\item stage 2: \textbf{48 min} (5.3 s/step) → stage 1 ≈ 7 h
+\end{itemize}
+\textbf{Hyperparameters}
+\begin{itemize}\footnotesize
+\item standard QLoRA values, not tuned on test
+\item no checkpoint selection: final step of 1 epoch
+\item decoding tuned on \textbf{dev} only (next section)
+\end{itemize}
+\end{column}
+\end{columns}
+\src{medqa/medbot.py (TrainOptions, train), models/medbot\_train\_full/train\_report.json}
+\end{frame}
+
+\begin{frame}{Learning curves: no strong overfitting}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{medbot_old_loss.png}
+\end{column}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{medbot_full_training.png}
+\end{column}
+\end{columns}
+\small
+\begin{itemize}
+\item stage 1: train loss \textbf{2.17 → 0.90} in 300 steps (format \& language), then → \textbf{0.58}
+\item \textbf{validation loss 0.627} on the 1\,437 held-out rows ≈ train loss → no strong overfitting after 1 epoch
+\item stage 2 on new rows: mean train loss 0.72 — close to stage-1 validation loss, as expected
+\end{itemize}
+\end{frame}
+
+% =====================================================================================================
+\section{5 · Evaluation \& error analysis}
+
+\begin{frame}{Evaluation protocol \timing{2 min}}
+\small
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Framework:} EleutherAI \textbf{lm-evaluation-harness} 0.4.13, custom tasks; every answer logged.
+
+\medskip
+\textbf{Decoding:} greedy, repetition penalty 1.1, 512 new tokens (768 chosen on dev).
+
+\medskip
+\textbf{Uncertainty:} paired bootstrap 95 \% CI (2\,000 resamples) of per-question differences.
+
+\medskip
+\textbf{Why these metrics}
+\begin{itemize}\footnotesize
+\item chrF works on characters → robust to RU / KK morphology
+\item similarity $\neq$ correctness → \textbf{manual labels} + \textbf{LLM judges}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+metric & definition \\
+\midrule
+chrF & F-score of char 6-grams, $\beta=2$ (sacrebleu, corpus) \\
+ROUGE-L & F1 of longest common word subsequence \\
+semantic & cosine of bge-m3 embeddings \\
+language & answer in the question's language \\
+repetition & share of repeated word 4-grams \\
+judge & 5-label rubric + 1–5 score, 3 LLMs, blind \\
+MC acc. & log-likelihood of option letter \\
+\bottomrule
+\end{tabularx}
+\end{column}
+\end{columns}
+\src{harness/tasks/medquad/utils.py, scripts/run\_harness.py, scripts/harness\_report.py}
+\end{frame}
+
+\begin{frame}{Main result: held-out test, 450 questions}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\includegraphics[width=\textwidth]{main_result.pdf}
+\end{column}
+\begin{column}{0.43\textwidth}
+\footnotesize
+\textbf{medbot\_old − base} (never saw test rows)\\[2pt]
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $\Delta$ chrF & 95 \% CI \\
+\midrule
+EN & \up{+11.7} & [+8.4, +15.0] \\
+RU & \up{+10.1} & [+6.9, +13.7] \\
+KK & \up{+14.2} & [+11.8, +16.8] \\
+all & \up{+12.0} & [+10.2, +13.9] \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{itemize}
+\item ROUGE-L 0.10 → 0.29, semantic 0.76 → 0.84
+\item unseen diseases: chrF 30.1 → \textbf{46.8}
+\item final model, 768 tokens: \textbf{+13.7} [+11.7, +15.7]
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Where does fine-tuning help? Robustness checks}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{question_type.pdf}
+\footnotesize Largest gains for templated answers (symptoms +29, treatment +26); none for "causes".
+\end{column}
+\begin{column}{0.48\textwidth}
+\footnotesize
+\textbf{Paraphrased questions} (60 hand-written, e.g. "What is the best way to treat …?")\\
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & original & paraphrase \\
+\midrule
+base & 31.1 & 30.3 \\
+medbot\_new & 40.2 & 36.2 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{Decoding on dev}: repetition penalty 1.0–1.3, n-gram blocking, 768 tokens → winner 768 tokens, then \textbf{once} on test: +1.4 [+1.0, +2.0].
+
+\medskip
+\textbf{RAG}: helps base (KK 22.7 → 27.3), hurts medbot (36.1 → 34.0) — not trained with context.
+
+\medskip
+\textbf{General knowledge} (MC benchmarks): MedQA 57.5 → 57.0; −2…−5 on RU/KK sets.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Is the answer \emph{correct}? Three blind LLM judges}
+\begin{columns}[c]
+\begin{column}{0.62\textwidth}
+\includegraphics[width=\textwidth]{judge.pdf}
+\end{column}
+\begin{column}{0.36\textwidth}
+\footnotesize
+\textbf{Judge validation} on 60 manual labels: agreement 75 \%, Cohen's $\kappa$ = 0.66; good-vs-bad 92 \%.
+
+\medskip
+\textbf{450 test questions:} medbot\_new vs base\\
+hallucination 48 \% → \up{39 \%}\\
+degenerate 19 \% → \up{10 \%}\\
+score $\Delta$ = \up{+0.62} [+0.45, +0.79]
+
+\medskip
+\alert{But: LingSante 124B is correct far more often} (65 \% vs 25 \%), although its chrF is at base level. In \textbf{Kazakh} medbot ≈ LingSante (2.55 vs 2.44).
+\end{column}
+\end{columns}
+\src{scripts/llm\_judge.py, docs/LLM\_JUDGE.md}
+\end{frame}
+
+\begin{frame}{Error analysis}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{chrf_vs_judge.pdf}
+\footnotesize Spearman($\text{judge}$, chrF) = 0.32: overlap metrics see broken answers, \textbf{not} hallucinations.
+\end{column}
+\begin{column}{0.48\textwidth}
+\footnotesize
+\textbf{Typical failure (medbot)}\\
+Q: \emph{How many people are affected by North American Indian childhood cirrhosis?}\\
+Ref: about 30 reported cases.\\
+medbot: "\alert{estimated to affect 1 in 20,000} children…" — invented statistic in MedQuAD style.
+
+\medskip
+\textbf{Failure types}
+\begin{itemize}
+\item MedQuAD templates (symptom tables) filled with wrong items for rare diseases
+\item misleading names: \emph{mycosis fungoides} is a lymphoma
+\item repetition loops, mostly Kazakh (base 67 \%, medbot 28 \%)
+\item fewer "see a doctor" phrases in EN/RU after fine-tuning
+\end{itemize}
+\textbf{Investigate:} seen disease? nearest training answers (RAG search), rubric label.
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================================================
+\section{6 · Demo \& conclusion}
+
+\begin{frame}[fragile]{Live demo \timing{1.5 min}}
+\small
+\begin{block}{}
+\ttfamily\footnotesize
+python scripts/demo.py "Қант диабетінің алғашқы белгілері қандай?" --lang kk --base
+\end{block}
+\begin{enumerate}
+\item \textbf{Input}: raw question + Kazakh system prompt
+\item \textbf{Tokenization}: chat template, number of tokens, token IDs, attention mask
+\item \textbf{Prediction}: medbot\_new answer (greedy, 768 tokens) — then base model on the same prompt
+\item \textbf{Confidence}: mean probability of generated tokens, share of tokens with $p<0.5$, tokens/s
+\end{enumerate}
+\medskip
+Then: a paraphrased English question and an \textbf{instructor question}.\\
+Inference: RTX 5060, batch 1, $\approx$19 tokens/s, $\approx$3.5 GB VRAM (\texttt{results/latency.json}).
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Main results}
+\begin{itemize}\small
+\item QLoRA on 0.8 \% of parameters: \up{+12 chrF} on unseen questions, every language, CI excludes 0
+\item fewer hallucinations (48 → 39 \%) and broken answers (19 → 10 \%) — judged blind
+\item runs on an 8 GB GPU; Kazakh quality on par with a 124B model
+\end{itemize}
+\textbf{Challenges}
+\begin{itemize}\small
+\item 8 GB VRAM; machine-translated references
+\item similarity metrics hide hallucinations
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Limitations}
+\begin{itemize}\small
+\item 39 \% hallucinations — \alert{not a medical tool}
+\item larger models know more medicine
+\item judges and annotator are not physicians
+\end{itemize}
+\textbf{Next steps}
+\begin{itemize}\small
+\item distil verified answers of the 124B model into the 4B model
+\item train with retrieved context (RAG-aware)
+\item teach refusal when uncertain
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[standout]
+Thank you!\\[4mm]
+{\normalsize github.com/darneo/medQA}
+\end{frame}
+
+% =====================================================================================================
+\appendix
+\section{Backup}
+
+\begin{frame}{Backup: multiple-choice benchmarks (never trained on)}
+\begin{columns}[c]
+\begin{column}{0.58\textwidth}
+\includegraphics[width=\textwidth]{benchmarks.pdf}
+\end{column}
+\begin{column}{0.4\textwidth}\footnotesize
+Zero-shot, accuracy of the option letter by log-likelihood. MMedBench-RU 256, KazMMLU 297–1\,065, EN tasks first 200
+items (± ≈ 3 points standard error). PubMedQA: \textbf{not measured} (loader unsupported).
+
+\medskip
+Fine-tuning keeps MedQA-USMLE (57.5 → 57.0); small drops on MedMCQA and RU/KK — the price of learning the
+open-answer style.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: decoding sweep on dev \& larger models on chrF}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{decoding_sweep.pdf}
+\end{column}
+\begin{column}{0.48\textwidth}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+model & chrF EN / RU / KK & sem. \\
+\midrule
+base 4B & 36.3 / 32.3 / 22.7 & 0.78 \\
+Saluki 27B & 36.1 / 33.7 / 24.4 & 0.79 \\
+LingSante 124B & 33.4 / 31.5 / 25.2 & 0.79 \\
+\textbf{medbot\_new 4B} & \textbf{48.9 / 42.5 / 36.1} & \textbf{0.85} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+Same 50 test questions per language. High chrF ≠ more correct: compare with the judge slide.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: wording vs meaning}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\includegraphics[width=\textwidth]{phrasing_vs_meaning.png}
+\end{column}
+\begin{column}{0.38\textwidth}\footnotesize
+LingSante has the lowest chrF but semantic similarity close to medbot: it answers correctly \emph{in its own words}.
+That is why we added the LLM judges.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Backup: defense checklist → where it is covered}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}XlX@{}}
+\toprule
+requirement & slide & repository \\
+\midrule
+task, input/output, success criteria & 2 & docs/REPORT.md §1 \\
+data source, size, cleaning, splits, leakage & 3–4 & docs/DATASET\_CARD.md, medqa/data.py \\
+tokenizer, IDs, mask, truncation & 5 & medqa/prompts.py, medqa/medbot.py \\
+architecture, parameters, loss & 6–7 & docs/TECHNICAL.md §1–2 \\
+optimizer, LR, batch, epochs, seed, hardware & 8 & models/*/train\_report.json \\
+loss curves, over/underfitting & 9 & docs/figures/ \\
+metrics defined, held-out test, baseline, CI & 10–12 & results/harness/SUMMARY.md \\
+error analysis, failure cases & 13–14 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
+human / judge evaluation & 13 & docs/LLM\_JUDGE.md \\
+demo, latency & 15 & scripts/demo.py, results/latency.json \\
+limitations, next steps & 16 & docs/REPORT.md §7 \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+\end{document}

@@ -286,5 +286,62 @@ def report() -> None:
     print("\n".join(lines))
 
 
+JUDGES = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemma-4-31b-it"]  # first = primary (best κ vs human)
+
+
+def combine() -> None:
+    """Cross-judge summary -> results/llm_judge/judges_combined.md: agreement with the manual labels and between
+    judges, and the majority-vote label per answer (≥ 2 of 3 judges; ties -> primary judge)."""
+    from sklearn.metrics import cohen_kappa_score
+
+    global MODEL, CACHE
+    frames, val = {}, {}
+    for j in JUDGES:
+        MODEL, CACHE = j, OUT / f"cache_{j}.jsonl"
+        frames[j] = flatten("test|").set_index(["lang", "row", "system"])
+        val[j] = flatten("val|")
+    a = pd.read_csv(ROOT / "results/annotation/annotated_sample.csv")
+    lines = ["| judge | test answers judged | exact agreement with human (60) | κ | good-vs-bad agreement | hallucination recall / precision |",
+             "|---|---|---|---|---|---|"]
+    bad = {"hallucination", "degenerate", "off-topic / evasive"}
+    for j in JUDGES:
+        m = a.merge(val[j], on=["lang", "row", "system"], suffixes=("_h", "_j"))
+        hh, jh = m.label_h == "hallucination", m.label_j == "hallucination"
+        lines.append(f"| {j} | {len(frames[j])} | {(m.label_h == m.label_j).mean():.0%} | "
+                     f"{cohen_kappa_score(m.label_h, m.label_j):.2f} | {(m.label_h.isin(bad) == m.label_j.isin(bad)).mean():.0%} | "
+                     f"{(hh & jh).sum() / hh.sum():.0%} / {(hh & jh).sum() / max(jh.sum(), 1):.0%} |")
+    lines += ["", "Agreement between judges on the test answers (same answers, Cohen's κ on the 5 labels):", "",
+              "| pair | n | exact | κ |", "|---|---|---|---|"]
+    for i, x in enumerate(JUDGES):
+        for y in JUDGES[i + 1:]:
+            jn = frames[x][["label"]].join(frames[y][["label"]], rsuffix="_y", how="inner")
+            lines.append(f"| {x} vs {y} | {len(jn)} | {(jn.label == jn.label_y).mean():.0%} | "
+                         f"{cohen_kappa_score(jn.label, jn.label_y):.2f} |")
+
+    # majority vote
+    allj = pd.concat({j: f[["label", "score"]] for j, f in frames.items()}, axis=1)
+    def vote(r):
+        labs = [r[(j, "label")] for j in JUDGES if isinstance(r[(j, "label")], str)]
+        best = pd.Series(labs).value_counts()
+        return best.index[0] if best.iloc[0] >= 2 else r[(JUDGES[0], "label")]
+    mv = pd.DataFrame({"label": allj.apply(vote, axis=1),
+                       "score": allj.xs("score", axis=1, level=1).mean(axis=1)}).reset_index()
+    mv.to_csv(OUT / "judge_majority_vote.csv", index=False)
+    mv["system"] = pd.Categorical(mv.system, TEST_MODELS, ordered=True)
+    lines += ["", "## Majority vote of the three judges", "", "All 450 test questions:", ""]
+    lines += pct_table(mv[mv.system.isin(TEST_MODELS[:4])].sort_values("system").assign(lang_ok=True), ["system"])[:-0 or None]
+    sub = set(mv[mv.system == "lingsante"].set_index(["lang", "row"]).index)
+    s = mv[[(l, r) in sub for l, r in zip(mv.lang, mv.row)]].sort_values("system").assign(lang_ok=True)
+    lines += ["", "Subset answered by all six systems (150 questions, 50 per language):", ""] + pct_table(s, ["system"])
+    lines += ["", "By language on that subset (score 1-5, mean of judges):", "",
+              "| system | EN | RU | KK |", "|---|---|---|---|"]
+    for sys_, g in s.groupby("system", observed=True):
+        sc = g.groupby("lang").score.mean()
+        lines.append(f"| {DISPLAY.get(sys_, sys_)} | {sc.get('en', np.nan):.2f} | {sc.get('ru', np.nan):.2f} | {sc.get('kk', np.nan):.2f} |")
+    text = "\n".join(l for l in lines if "lang ok" not in l or True)
+    (OUT / "judges_combined.md").write_text(text + "\n", encoding="utf-8")
+    print(text)
+
+
 if __name__ == "__main__":
-    {"validate": validate, "test": test, "report": report}[sys.argv[1]]()
+    {"validate": validate, "test": test, "report": report, "combine": combine}[sys.argv[1]]()
