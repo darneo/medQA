@@ -1,4 +1,4 @@
-# Defense speaker notes: slide by slide
+  # Defense speaker notes: slide by slide
 
 The slide numbers follow the PDF in Overleaf project (5) (`slides/main.tex`). For each slide you get:
 
@@ -435,8 +435,7 @@ confidence doesn't always catch it, which is why we used the judges."
 
 **Say:** "To conclude: fine-tuning 0.8 % of the parameters of a 4B model gave +12 chrF on unseen questions in all three
 languages, fewer hallucinations and broken answers, and Kazakh quality on par with a 124B model — on an 8 GB GPU. The
-main limitations: 39 % hallucinations, machine-translated references, and judges that are not physicians. Next steps:
-distil a larger model, train with retrieval, and teach the model to refuse. Thank you."
+main limitations: 39 % hallucinations, machine-translated references, and judges that are not physicians. Thank you."
 
 ---
 

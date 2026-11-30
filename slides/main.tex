@@ -746,12 +746,6 @@ Inference: RTX 5060, batch 1: medbot\_new 10.5 tokens/s, $\approx$42 s per answe
 \item larger models know more medicine
 \item judges and annotator are not physicians
 \end{itemize}
-\textbf{Next steps}
-\begin{itemize}\small
-\item distil verified answers of the 124B model into the 4B model
-\item train with retrieved context (RAG-aware)
-\item teach refusal when uncertain
-\end{itemize}
 \end{column}
 \end{columns}
 \end{frame}
@@ -835,7 +829,7 @@ retrieval baseline (Hopfield-QA), ablation, examples & 17–18 & medqa/hopfield.
 human / judge evaluation, large vs small model & 19–20 & docs/LLM\_JUDGE.md \\
 error analysis, hallucination examples and causes & 21–23 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
 demo, latency & 24 & scripts/demo.py, results/latency.json \\
-limitations, next steps & 25 & docs/REPORT.md §7 \\
+limitations & 25 & docs/REPORT.md §7 \\
 \bottomrule
 \end{tabularx}
 \end{frame}
