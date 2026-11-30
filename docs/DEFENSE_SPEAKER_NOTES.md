@@ -408,8 +408,7 @@ answers. The pattern: the answer template is perfect, and the slot is filled wit
 **Say:** "Hallucinations depend on the question type: 83 % for genetic changes and 59 % for inheritance, but only
 15 % for treatment. Specific slots — genes, chromosomes, numbers — are risky; generic answers became much better. The
 causes: the loss rewards the form, not the truth; a 4B model cannot store facts about 5 000 rare diseases; greedy
-decoding picks the most typical continuation. Fixes: train with retrieved context, refuse when uncertain, distil a
-larger model's checked answers."
+decoding picks the most typical continuation."
 
 ---
 
