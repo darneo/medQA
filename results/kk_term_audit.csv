@@ -1,0 +1,54 @@
+group,english,wrong_kk,suggested_kk,kk_questions,kk_answers,rows
+term,shingles,шингл,белдеулік теміреткі,10,3,11
+term,herpes zoster,зостер,белдеулік теміреткі,1,15,15
+term,varicella,варикелла,желшешек,2,10,11
+term,lupus,лупус,қызыл жегі,14,24,24
+term,diabetes insipidus,инсипид,қантсыз диабет,15,20,21
+term,angina (pectoris),ангина,стенокардия (in RU/KK «ангина» means tonsillitis),7,20,20
+term,urticaria,уртикария,есекжем,3,19,19
+term,hives,хивс,есекжем,1,0,1
+term,vertigo,вертиго,бас айналу,2,21,21
+term,spina bifida,бифида,омыртқа жарығы,6,38,38
+term,torticollis,тортиколлис,қисық мойын,3,10,10
+term,stiff person syndrome,стифф,ригидті адам синдромы,9,1,9
+term,muscle cramp,крамп,бұлшықет құрысуы,5,5,5
+term,scurvy,скурви,цинга,2,1,2
+term,shaken baby syndrome,шакен,сілкінген бала синдромы,3,0,3
+term,athlete's foot,атлет,табан микозы,1,1,2
+term,peeling skin,пилинг,терінің қабыршақтануы,4,4,5
+term,"absent (radius, ...)",абсент,болмауы / жоқтығы,4,1,4
+term,"herpes simplex, epidermolysis bullosa simplex",симплекс,қарапайым,9,14,17
+term,chondrodysplasia punctata,пунктта,нүктелі,13,15,19
+term,punctata / punctate,пунктат,нүктелі,8,15,16
+term,osteogenesis imperfecta,имперфект,жетілмеген остеогенез,3,10,10
+term,pemphigus / acne vulgaris,вульгарис,кәдімгі,2,5,5
+term,lichen planus,планус,жалпақ теміреткі,3,15,17
+term,acanthosis nigricans,нигрикан,қара акантоз,1,16,16
+term,pseudoxanthoma elasticum,эластикум,эластикалық псевдоксантома,9,6,10
+term,corpus callosum,каллосум,мидың сүйелді денесі,5,26,29
+term,situs inversus,инверсус,ағзалардың кері орналасуы,5,2,7
+term,situs inversus (variant),инверсис,ағзалардың кері орналасуы,5,10,11
+term,"multiplex (arthrogryposis, ...)",мультиплекс,көптік / көптеген,11,36,36
+term,dermatofibrosarcoma protuberans,протуберан,томпайған дерматофибросаркома,8,9,11
+term,osteochondritis dissecans,диссекан,кесуші остеохондрит,8,12,13
+term,kernicterus,керниктерус,ядролық сарғаю,1,7,7
+xlinked,X-linked,x-тәрізді,X-тіркесті,84,248,278
+xlinked,X-linked (Cyrillic Х),х-тәрізді,Х-тіркесті,51,192,224
+eponym,Huntington,хантингтон,Гентингтон,23,32,34
+eponym,Gilbert,гилберт,Жильбер,7,8,8
+eponym,Paget,пагет,Педжет,19,26,28
+eponym,Ehlers-Danlos,эхлерс,Элерс-Данлос,14,31,31
+eponym,Dandy-Walker,уолкер,Денди-Уокер,20,41,41
+eponym,Gaucher,гаучер,Гоше,3,5,7
+eponym,Guillain-Barre,гилейн,Гийен-Барре,5,4,9
+eponym,Hurler,хурлер,Гурлер,1,8,8
+eponym,Hirschsprung,хиршспрунг,Гиршпрунг,4,14,16
+eponym,Williams,уильямс,Вильямс,11,14,15
+eponym,Horner,хорнер,Горнер,3,9,9
+eponym,Sandhoff,сэндхофф,Сандхофф,6,6,8
+eponym,Fallot,фаллот,Фалло,1,2,2
+eponym,Chagas,чагас,Шагас,1,5,5
+eponym,Pelizaeus-Merzbacher,пелизаеус,Пелицеус-Мерцбахер,5,7,10
+eponym,Stargardt,старгардт,Штаргардт,11,11,11
+eponym,von Hippel-Lindau,хиппел,фон Гиппель-Линдау,16,14,19
+eponym,Erdheim-Chester,эрдхайм,Эрдгейм-Честер,7,6,7
