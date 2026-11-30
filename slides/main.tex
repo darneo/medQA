@@ -482,7 +482,7 @@ Modern Hopfield network (Ramsauer et al., 2020) over bge-m3 vectors: memory $K$ 
 $\xi \leftarrow \mathrm{norm}(K^\top \mathrm{softmax}(\beta K \xi))$; it \textbf{returns a stored NIH answer}, never generates.
 
 \smallskip
-\begin{tabularx}{\textwidth}{@{}lccccX@{}}
+{\scriptsize\begin{tabularx}{\textwidth}{@{}lccccX@{}}
 \toprule
 variant & exact@1 & focus@1 & chrF & & what changed $\Rightarrow$ effect \\
  & (own in memory) & (own hidden) & (hidden) & & \\
@@ -497,7 +497,7 @@ Hopfield, old objective & 0.20 & — & — & & target "same disease", own answer
 \end{tabularx}
 
 \smallskip
-\textbf{Result:} training lifts "right disease for a new wording" \textbf{0.66 → 0.82}, but chrF \emph{drops} (36.9 → 32.7): it
+}\textbf{Result:} training lifts "right disease for a new wording" \textbf{0.66 → 0.82}, but chrF \emph{drops} (36.9 → 32.7): it
 finds the disease, then returns another \emph{aspect} of it. Only $\sim$10 \% of questions have a second answer of the same
 disease \emph{and} type, so with the own answer hidden the right answer is simply not in memory (type@1 ≈ 0.10 for every
 method). Caveat: trained on all questions — optimistic numbers.
