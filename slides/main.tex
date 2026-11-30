@@ -480,9 +480,7 @@ first, then by question type; train medbot with retrieved context so it learns w
 \scriptsize
 \textbf{Q:} Котс плюс синдромы қанша адам зардап шегеді? \textit{(How many people are affected by Coats plus syndrome?)}\\
 \textbf{Reference:} Coats plus синдромы сирек кездесетін ауру сияқты. Оның таралуы белгісіз. \textit{("appears to be a rare disorder; its prevalence is unknown")}\\
-\textbf{Retrieved context:} the NIH answer itself (the question is in the knowledge base — 24-question comparison, \texttt{scripts/test\_all\_models.py})
-
-\smallskip
+\textbf{Retrieved context:} the NIH answer itself (question in the knowledge base; 24-question comparison)
 \begin{tabularx}{\textwidth}{@{}p{1.9cm}XXc@{}}
 \toprule
 system & answer (Kazakh, start) & English gloss & chrF \\
@@ -493,23 +491,11 @@ medbot\_new (no RAG) & Котс плюс синдромының нақты та�
 \bottomrule
 \end{tabularx}
 
-\medskip
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}\footnotesize
-\textbf{Why RAG helped here}
-\begin{itemize}
-\item LingSante has medical knowledge but weak Kazakh and no facts on very rare diseases — without context it invents a number and drifts
-\item the context gives the fact and the Kazakh wording; the model rephrases it, shorter and faster
-\end{itemize}
-\end{column}
-\begin{column}{0.48\textwidth}\footnotesize
-\textbf{Over all 24 questions} (LingSante → + RAG)\\
-chrF KK \textbf{21.1 → 33.8}, all languages 23.5 → 31.3; truncated answers 21 \% → 12.5 \%; repetition 0.16 → 0.
-
 \smallskip
-\textbf{Caveat:} here the own answer was in the index (best case). With it hidden (slides 14–15) RAG helps only when retrieval finds the right disease.
-\end{column}
-\end{columns}
+\textbf{Why:} LingSante knows medicine but has weak Kazakh and no facts on very rare diseases, so it invents a number and
+drifts; the context supplies the fact and the Kazakh wording. Over all 24 questions: chrF KK \textbf{21.1 → 33.8}, truncated
+21 \% → 12.5 \%. \textbf{Caveat:} the own answer was in the index (best case); with it hidden (slides 14–15) RAG helps only if
+retrieval finds the right disease.
 \end{frame}
 
 \begin{frame}{Retrieval baseline: Hopfield-QA — what each change did}
