@@ -558,6 +558,36 @@ Symptoms of Thyroid cancer, follicular? & What is Thyroid Cancer? & \alert{1.00}
 \src{results/hopfield/hopfield\_vs\_reference.csv, scripts/hybrid\_router.py}
 \end{frame}
 
+\begin{frame}{Is the answer \emph{correct}? Blind LLM judges: base vs fine-tuned}
+\begin{columns}[c]
+\begin{column}{0.6\textwidth}
+\includegraphics[width=\textwidth]{judge_base_medbot.pdf}
+\end{column}
+\begin{column}{0.38\textwidth}
+\footnotesize
+\textbf{How:} 3 LLM judges (Gemini 3.5 / 3.1 Flash-Lite, Gemma 4 31B) see the question, the NIH reference and the
+answers under random letters — \textbf{blind} — and label each with our manual rubric; majority vote.
+
+\smallskip
+\textbf{Validation} on 60 hand-labelled answers: agreement 75 \%, Cohen's $\kappa$ = 0.66, good vs bad 92 \%.
+
+\smallskip
+\textbf{All 450 test questions}, base $\to$ medbot\_new:\\
+correct + partially correct 29 \% $\to$ \up{48 \%}\\
+hallucination 48 \% $\to$ \up{39 \%}\\
+degenerate 19 \% $\to$ \up{10 \%}\\
+score $\Delta$ = \up{+0.44} [+0.30, +0.59]
+
+\smallskip
+\textbf{By language} ($\Delta$ score, 95 \% CI):\\
+EN −0.10 [−0.36, +0.15] — no change\\
+RU \up{+0.39} [+0.12, +0.65]\\
+KK \up{+1.04} [+0.83, +1.23]
+\end{column}
+\end{columns}
+\src{scripts/llm\_judge.py, results/llm\_judge/judge\_majority\_vote.csv}
+\end{frame}
+
 \begin{frame}{Kazakh examples: large model vs fine-tuned model (judged blind)}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}p{2.2cm}XX@{}}
@@ -798,10 +828,10 @@ loss curves, over/underfitting & 8 & docs/figures/ \\
 metrics defined, held-out test, baseline, CI & 9–11 & results/harness/SUMMARY.md \\
 Kazakh examples: fine-tuning, RAG helps / hurts, paraphrase & 12–15 & results/harness/per\_question\_answers.jsonl \\
 retrieval baseline (Hopfield-QA), ablation, examples & 16–17 & medqa/hopfield.py, results/hopfield/ \\
-Kazakh: large vs small model & 18 & docs/LLM\_JUDGE.md \\
-error analysis, hallucination examples and causes & 19–21 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
-demo, latency & 22 & scripts/demo.py, results/latency.json \\
-limitations & 23 & docs/REPORT.md §7 \\
+LLM judges (base vs medbot), Kazakh large vs small & 18–19 & docs/LLM\_JUDGE.md \\
+error analysis, hallucination examples and causes & 20–22 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
+demo, latency & 23 & scripts/demo.py, results/latency.json \\
+limitations & 24 & docs/REPORT.md §7 \\
 \bottomrule
 \end{tabularx}
 \end{frame}

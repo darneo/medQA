@@ -128,6 +128,47 @@ def fig_judge():
     save(fig, "judge")
 
 
+def fig_judge_base_medbot():
+    """Base vs medbot_new only, all 450 test questions, overall and per language (majority vote of 3 judges)."""
+    mv = pd.read_csv(ROOT / "results/llm_judge/judge_majority_vote.csv")
+    mv = mv[mv.system.isin(["base", "medbot_full"])]
+    groups = [("all", "All 450"), ("en", "English"), ("ru", "Russian"), ("kk", "Kazakh")]
+    rows = []
+    for key, gname in groups:
+        for s, sname in [("base", "base"), ("medbot_full", "medbot_new")]:
+            g = mv[mv.system == s] if key == "all" else mv[(mv.system == s) & (mv.lang == key)]
+            rows.append((f"{gname} · {sname}", g, s))
+    fig, ax = plt.subplots(figsize=(8.2, 5.0))
+    ypos, y = [], 0.0
+    for i, _ in enumerate(rows):
+        ypos.append(y)
+        y += 1.0 if i % 2 == 0 else 1.45  # gap between language groups
+    for (name, g, s), yy in zip(rows, ypos):
+        left = 0
+        for lab, col in LBL.items():
+            v = (g.label == lab).mean() * 100
+            ax.barh(yy, v, left=left, height=0.8, color=col, label=lab if yy == 0 else None,
+                    edgecolor="white", linewidth=0.5)
+            if v >= 7:
+                ax.text(left + v / 2, yy, f"{v:.0f}", ha="center", va="center", color="white", fontsize=12,
+                        fontweight="bold")
+            left += v
+        ax.text(102, yy, f"{g.score.mean():.2f}", va="center", fontsize=13,
+                fontweight="bold" if s == "medbot_full" else "normal")
+    ax.text(102, -0.95, "score\n1–5", fontsize=10, va="bottom")
+    ax.set_yticks(ypos, [r[0] for r in rows], fontsize=12)
+    for t, (_, _, s) in zip(ax.get_yticklabels(), rows):
+        if s == "medbot_full":
+            t.set_fontweight("bold")
+    ax.invert_yaxis()
+    ax.set_xlim(0, 112)
+    ax.tick_params(axis="x", labelsize=11)
+    ax.set_xlabel("% of answers · majority vote of 3 LLM judges · held-out test", fontsize=11)
+    ax.legend(frameon=False, ncol=3, fontsize=11, loc="lower center", bbox_to_anchor=(0.45, 1.0),
+              handlelength=1.2, columnspacing=1.0)
+    save(fig, "judge_base_medbot")
+
+
 def fig_metric_vs_judge():
     j = pd.read_csv(ROOT / "results/llm_judge/judge_test_gemini-3.5-flash-lite.csv")
     d = pd.read_json(ROOT / "results/harness/per_question_answers.jsonl", lines=True)
@@ -183,6 +224,7 @@ def main():
     fig_main(d)
     fig_qtype(d, ds)
     fig_judge()
+    fig_judge_base_medbot()
     fig_metric_vs_judge()
     fig_bench()
     fig_sweep()
