@@ -34,3 +34,9 @@
 - **06:29** — `scripts/train_more.py` (дообучение с кривой валидации), `scripts/llm_augment.py`
   (перефразы, перевод RU/KK). Коммит `0d71644`. Запущены: обучение `models/medbot_plus_A`, перевод Gemma.
 - **03:16–04:00** — правки слайдов (судья, удаление слайдов RAG и казахского анализа, титул).
+
+### Stage A finished (one more epoch over the original training rows, from medbot_old)
+- Validation loss on 600 held-out examples (the 150 test rows are excluded): 0.780 at step 0, 0.786 at steps 600–1200, then a steady fall to **0.766** at the end (step 4850, 7 h 09 min). The best checkpoint is the last one.
+- Output: `models/medbot_plus_A/best_adapter`. The full curve is in `train_report.json`; model weights are not committed.
+- `scripts/train_more.py --data aug` now reads `translations.jsonl` and `translations_checked.jsonl`. It uses only accepted RU/KK translations, and replaces the old `kk_answers_checked.jsonl` logic.
+- Gemma translations so far: 588 of 3000. Gemma's API is overloaded, so many requests fail with "too many retries".

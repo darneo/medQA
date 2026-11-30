@@ -3,7 +3,7 @@
     # stage A: one more pass over the original training rows, starting from medbot_old
     .venv\\Scripts\\python.exe scripts\\train_more.py --init models/medbot_qwen3_4b/lora_adapter ^
         --data orig --output models/medbot_plus_A --lr 1e-4
-    # stage B: paraphrased questions + re-translated Kazakh answers (data/augment/*.jsonl)
+    # stage B: paraphrased questions + re-translated RU / KK answers (data/augment/*.jsonl)
     .venv\\Scripts\\python.exe scripts\\train_more.py --init models/medbot_plus_A/best_adapter ^
         --data aug --output models/medbot_plus_B --lr 1e-4
 
@@ -52,8 +52,9 @@ def splits():
 
 
 def load_aug() -> tuple[dict, dict]:
-    """paraphrases[(row, lang)] -> [question, ...]; kk_answers[row] -> re-translated Kazakh answer (accepted only)."""
-    para, kk = {}, {}
+    """paraphrases[(row, lang)] -> [question, ...]; answers[(row, lang)] -> re-translated RU / KK answer
+    (only translations the checker accepted)."""
+    para, ans = {}, {}
     f = AUG / "paraphrases.jsonl"
     if f.exists():
         for line in f.open(encoding="utf-8"):
@@ -61,31 +62,39 @@ def load_aug() -> tuple[dict, dict]:
             for p in r.get("paraphrases", []):
                 if p and p.strip():
                     para.setdefault((r["row"], r["lang"]), []).append(p.strip())
-    f = AUG / "kk_answers_checked.jsonl"
+    ok = set()
+    f = AUG / "translations_checked.jsonl"
     if f.exists():
         for line in f.open(encoding="utf-8"):
             r = json.loads(line)
             if r.get("accept"):
-                kk[r["row"]] = r["answer_kk"]
-    return para, kk
+                ok.add((r["row"], r["lang"]))
+    f = AUG / "translations.jsonl"
+    if f.exists():
+        for line in f.open(encoding="utf-8"):
+            r = json.loads(line)
+            if (r["row"], r["lang"]) in ok:
+                ans[(r["row"], r["lang"])] = r["answer"]
+    return para, ans
 
 
 def build(df, rows, data: str) -> list[dict]:
     from medqa.data import col
 
-    para, kk = load_aug() if data == "aug" else ({}, {})
+    para, ans = load_aug() if data == "aug" else ({}, {})
     out = []
     for r in rows:
         for lang in ("en", "ru", "kk"):
             q, a = df[col("question", lang)][r], df[col("answer", lang)][r]
-            if lang == "kk" and r in kk:
-                a = kk[r]
+            new = ans.get((r, lang))
+            if new:
+                a = new
             if data == "orig":
                 out.append({"lang": lang, "question": q, "answer": a})
-            else:  # aug: paraphrased questions with the (improved) answer; Kazakh rows with a new answer also as-is
+            else:  # aug: paraphrased question with the (improved) answer; rows with a new answer also as-is
                 for p in para.get((r, lang), [])[:1]:
                     out.append({"lang": lang, "question": p, "answer": a})
-                if lang == "kk" and r in kk:
+                if new:
                     out.append({"lang": lang, "question": q, "answer": a})
     return out
 
