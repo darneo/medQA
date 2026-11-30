@@ -393,9 +393,7 @@ medbot\_new & 40.2 & 36.2 \\
 
 \begin{frame}{Kazakh examples: what fine-tuning changed}
 \scriptsize
-\textbf{Q (test, never seen in training):} Үлкен артериялардың транспозициясы дегеніміз не? \textit{(What is transposition of the great arteries?)}
-
-\smallskip
+\textbf{Q (test):} Үлкен артериялардың транспозициясы дегеніміз не? \textit{(What is transposition of the great arteries?)}
 \begin{tabularx}{\textwidth}{@{}p{1.6cm}XX@{}}
 \toprule
  & answer (Kazakh, start) & English gloss \& judge label \\
@@ -405,8 +403,8 @@ medbot\_new & Үлкен артериялардың транспозициясы
 \bottomrule
 \end{tabularx}
 
-\medskip
-\textbf{Robustness: the same question re-worded (paraphrase set)}\\[2pt]
+\smallskip
+\textbf{Robustness: the same question re-worded (paraphrase set)}\\
 \begin{tabularx}{\textwidth}{@{}XX@{}}
 \toprule
 original: \emph{Остеосаркоманың … белгілері қандай?} ("What are the symptoms of osteosarcoma …?") &
@@ -417,11 +415,9 @@ medbot: "- сүйек ауыруы - сүйек қозғалысының шек�
 \bottomrule
 \end{tabularx}
 
-\medskip
-\footnotesize
-\textbf{Why:} fine-tuning taught correct Kazakh medical vocabulary and the NIH answer structure (primary judge: 54 \% of base KK answers
-degenerate $\to$ medbot 11 \%). But part of the skill is tied to MedQuAD \emph{wording}: an unfamiliar phrasing
-leaves the template and can fall into a repetition loop.
+\smallskip
+\textbf{Why:} fine-tuning taught Kazakh medical vocabulary and the NIH answer structure (degenerate KK answers 54 \% $\to$ 11 \%,
+primary judge); but the skill is tied to MedQuAD \emph{wording} — unfamiliar phrasing can break the template into a loop.
 \end{frame}
 
 \begin{frame}{How RAG changes the answer — when it helps (Kazakh)}
@@ -501,12 +497,10 @@ Hopfield, old objective & 0.20 & — & — & & target "same disease", own answer
 \end{tabularx}
 
 \smallskip
-\begin{itemize}
-\item training lifts "find the right disease for a new wording" \textbf{0.66 → 0.82}, but chrF \emph{drops} (36.9 → 32.7): it finds the disease, then returns another \emph{aspect} of it
-\item only $\sim$10 \% of questions have a second answer of the same disease \emph{and} type $\Rightarrow$ type@1 with own answer hidden is 0.10 for every method: the right answer is simply not in memory
-\item caveat: the network was trained on all questions, so these numbers are optimistic
-\end{itemize}
-\src{medqa/hopfield.py, results/hopfield/eval\_summary.json}
+\textbf{Result:} training lifts "right disease for a new wording" \textbf{0.66 → 0.82}, but chrF \emph{drops} (36.9 → 32.7): it
+finds the disease, then returns another \emph{aspect} of it. Only $\sim$10 \% of questions have a second answer of the same
+disease \emph{and} type, so with the own answer hidden the right answer is simply not in memory (type@1 ≈ 0.10 for every
+method). Caveat: trained on all questions — optimistic numbers.
 \end{frame}
 
 \begin{frame}{Hopfield-QA: real retrievals (own answer hidden) and why it fails}
@@ -645,7 +639,6 @@ What is Potocki-Lupski syndrome? & "… duplication of genetic material on \aler
 \textbf{Pattern:} the answer \emph{template} is perfect ("Mutations in the X gene cause Y. The X gene provides
 instructions for …"), the \emph{slot} is filled with a fact from a \textbf{neighbouring disease} seen in training.
 The text is fluent and on-topic, so chrF is high (some reach chrF $\approx$ 90).
-\src{results/llm\_judge/judge\_test\_*.csv; facts traced with a search over the training answers}
 \end{frame}
 
 \begin{frame}{Where hallucinations come from — and what would reduce them}
