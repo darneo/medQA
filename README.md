@@ -16,6 +16,7 @@ retrieval-only Hopfield network.
 | [docs/LLM_JUDGE.md](docs/LLM_JUDGE.md) | LLM-as-a-judge evaluation (Gemini / Gemma), validated against the manual labels |
 | [docs/ERROR_ANALYSIS_EXAMPLES.md](docs/ERROR_ANALYSIS_EXAMPLES.md) | correct and incorrect answers, selected by rule |
 | [docs/DEFENSE_QA.md](docs/DEFENSE_QA.md) | answers to the expected defense questions |
+| [docs/DEFENSE_SPEAKER_NOTES.md](docs/DEFENSE_SPEAKER_NOTES.md) | slide-by-slide speaker notes (EN + RU) and metric glossary |
 | [docs/SLIDES_OUTLINE.md](docs/SLIDES_OUTLINE.md), [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | 10-minute talk and live demo |
 | [results/harness/SUMMARY.md](results/harness/SUMMARY.md) | all automatic metrics (lm-evaluation-harness) |
 
