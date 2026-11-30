@@ -80,7 +80,7 @@ def allowed(update: Update) -> bool:
 
 def generate(question: str, lang: str, base: bool = False) -> dict:
     """Blocking generation (runs in a worker thread). base=True disables the LoRA adapter."""
-    from demo import run  # scripts/demo.py: greedy decoding + token probabilities
+    from demo import LAST_LOOP_CUT, run  # scripts/demo.py: greedy decoding + token probabilities + loop stop
 
     from medqa import medbot
     from medqa.prompts import build_messages
@@ -92,12 +92,17 @@ def generate(question: str, lang: str, base: bool = False) -> dict:
             text, conf, low, n, dt = run(model, tok, prompt, lang, MAX_NEW_TOKENS)
     else:
         text, conf, low, n, dt = run(model, tok, prompt, lang, MAX_NEW_TOKENS)
-    return {"text": text.strip() or "…", "conf": conf, "low": low, "n": n, "dt": dt}
+    return {"text": text.strip() or "…", "conf": conf, "low": low, "n": n, "dt": dt, "loop": LAST_LOOP_CUT["value"]}
+
+
+LOOP_NOTE = {"en": "🔁 a repetition loop was detected and cut", "ru": "🔁 обнаружен и обрезан повтор",
+             "kk": "🔁 қайталану анықталып, қысқартылды"}
 
 
 def footer(r: dict, lang: str, name: str) -> str:
+    loop = f"\n{LOOP_NOTE[lang]}" if r.get("loop") else ""
     return (f"\n\n— <i>{name} · {LANG_NAME[lang]} · confidence {r['conf']:.2f} · uncertain tokens {r['low']:.0%} · "
-            f"{r['n']} tokens in {r['dt']:.0f} s</i>\n{DISCLAIMER[lang]}")
+            f"{r['n']} tokens in {r['dt']:.0f} s</i>{loop}\n{DISCLAIMER[lang]}")
 
 
 def escape(s: str) -> str:

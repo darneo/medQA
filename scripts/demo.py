@@ -24,21 +24,37 @@ sys.path.insert(0, str(ROOT))
 ADAPTER = ROOT / "models" / "medbot_train_full" / "lora_adapter"
 
 
-def run(model, tok, prompt: str, lang: str, max_new_tokens: int) -> tuple[str, float, float, int, float]:
-    import torch
+LAST_LOOP_CUT = {"value": False}  # set by run(): True if a repetition loop was stopped and trimmed
 
+
+def run(model, tok, prompt: str, lang: str, max_new_tokens: int,
+        stop_loops: bool = True) -> tuple[str, float, float, int, float]:
+    """Greedy answer + confidence. stop_loops: stop and trim repetition loops (medqa/antiloop.py)."""
+    import torch
+    from transformers import StoppingCriteriaList
+
+    from medqa.antiloop import loop_stopper, trim_loop
     from medqa.text import localize_emergency, strip_think
 
     enc = tok(prompt, return_tensors="pt", add_special_tokens=False).to(model.device)
+    plen = enc["input_ids"].shape[1]
+    extra = {"stopping_criteria": StoppingCriteriaList([loop_stopper(plen)])} if stop_loops else {}
     t = time.perf_counter()
     with torch.inference_mode():
         out = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, repetition_penalty=1.1,
                              output_scores=True, return_dict_in_generate=True,
-                             pad_token_id=tok.pad_token_id or tok.eos_token_id)
+                             pad_token_id=tok.pad_token_id or tok.eos_token_id, **extra)
     dt = time.perf_counter() - t
-    new = out.sequences[0][enc["input_ids"].shape[1]:]
+    new = out.sequences[0][plen:].tolist()
     probs = [torch.softmax(s[0].float(), -1)[i].item() for s, i in zip(out.scores, new)]
-    text = localize_emergency(strip_think(tok.decode(new, skip_special_tokens=True)), lang)
+    cut = False
+    if stop_loops:
+        new, cut = trim_loop(new)
+        probs = probs[:len(new)]
+    LAST_LOOP_CUT["value"] = cut
+    text = localize_emergency(strip_think(tok.decode(new, skip_special_tokens=True)), lang).rstrip(" ,;-–")
+    if cut:
+        text += " …"
     low = sum(p < 0.5 for p in probs) / max(len(probs), 1)
     return text, sum(probs) / max(len(probs), 1), low, len(new), dt
 
