@@ -143,28 +143,35 @@ def fig_judge_base_medbot():
     for i, _ in enumerate(rows):
         ypos.append(y)
         y += 1.0 if i % 2 == 0 else 1.45  # gap between language groups
+    # good answers in green; everything else (hallucination, off-topic, degenerate) as one neutral "other" bar,
+    # so the bars still add up to 100 %
+    parts = [("correct", LBL["correct"], "white"), ("partially correct", LBL["partially correct"], "#1b3d1d"),
+             ("other (errors)", "#d9dde2", "#555555")]
     for (name, g, s), yy in zip(rows, ypos):
+        vals = [(g.label == "correct").mean() * 100, (g.label == "partially correct").mean() * 100]
+        vals.append(100 - sum(vals))
         left = 0
-        for lab, col in LBL.items():
-            v = (g.label == lab).mean() * 100
+        for (lab, col, tc), v in zip(parts, vals):
             ax.barh(yy, v, left=left, height=0.8, color=col, label=lab if yy == 0 else None,
                     edgecolor="white", linewidth=0.5)
             if v >= 7:
-                ax.text(left + v / 2, yy, f"{v:.0f}", ha="center", va="center", color="white", fontsize=12,
+                ax.text(left + v / 2, yy, f"{v:.0f}", ha="center", va="center", color=tc, fontsize=12,
                         fontweight="bold")
             left += v
-        ax.text(102, yy, f"{g.score.mean():.2f}", va="center", fontsize=13,
-                fontweight="bold" if s == "medbot_full" else "normal")
-    ax.text(102, -0.95, "score\n1–5", fontsize=10, va="bottom")
+        good = vals[0] + vals[1]
+        ax.text(102, yy, f"{good:.0f} %", va="center", fontsize=13,
+                fontweight="bold" if s == "medbot_full" else "normal",
+                color=LBL["correct"] if s == "medbot_full" else "#333333")
+    ax.text(102, -0.95, "correct +\npartially", fontsize=9, va="bottom")
     ax.set_yticks(ypos, [r[0] for r in rows], fontsize=12)
     for t, (_, _, s) in zip(ax.get_yticklabels(), rows):
         if s == "medbot_full":
             t.set_fontweight("bold")
     ax.invert_yaxis()
-    ax.set_xlim(0, 112)
+    ax.set_xlim(0, 114)
     ax.tick_params(axis="x", labelsize=11)
     ax.set_xlabel("% of answers · majority vote of 3 LLM judges · held-out test", fontsize=11)
-    ax.legend(frameon=False, ncol=3, fontsize=11, loc="lower center", bbox_to_anchor=(0.45, 1.0),
+    ax.legend(frameon=False, ncol=3, fontsize=11, loc="lower center", bbox_to_anchor=(0.4, 1.0),
               handlelength=1.2, columnspacing=1.0)
     save(fig, "judge_base_medbot")
 

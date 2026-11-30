@@ -565,24 +565,22 @@ Symptoms of Thyroid cancer, follicular? & What is Thyroid Cancer? & \alert{1.00}
 \end{column}
 \begin{column}{0.38\textwidth}
 \footnotesize
-\textbf{How:} 3 LLM judges, blind (random letters), our manual rubric, majority vote.
+\textbf{Correct + partially correct}\\[1pt]
+{\LARGE 29 \% $\to$ \textcolor{good}{\textbf{47 \%}}}\\[1pt]
+{\scriptsize all 450 test questions, base $\to$ medbot\_new}
 
+\medskip
+Where base \textbf{hallucinated} (215 questions), medbot\_new was correct or partially correct in \up{45 \%}.
 
-\smallskip
-\textbf{Validation} (60 hand labels): 75 \% agreement, $\kappa$ = 0.66.
+\medskip
+\textbf{Kazakh:} correct 0 \% $\to$ \up{12 \%},\\ partially correct 5 \% $\to$ \up{25 \%}.
 
-\smallskip
-\textbf{All 450 test questions}, base $\to$ medbot\_new:\\
-correct + partially correct 29 \% $\to$ \up{48 \%}\\
-hallucination 48 \% $\to$ \up{39 \%}\\
-degenerate 19 \% $\to$ \up{10 \%}\\
-score $\Delta$ = \up{+0.44} [+0.30, +0.59]
+\medskip
+Hallucination 48 \% $\to$ 39 \%, broken 19 \% $\to$ 10 \%; score $\Delta$ \up{+0.44} [+0.30, +0.59].
 
-\smallskip
-\textbf{By language} ($\Delta$ score, 95 \% CI):\\
-EN −0.10 [−0.36, +0.15] — no change\\
-RU \up{+0.39} [+0.12, +0.65]\\
-KK \up{+1.04} [+0.83, +1.23]
+\medskip
+{\scriptsize\textbf{How:} 3 LLM judges, blind (random letters), our manual rubric, majority vote; validated on 60 hand
+labels (75 \% agreement, $\kappa$ = 0.66).}
 \end{column}
 \end{columns}
 \src{scripts/llm\_judge.py, results/llm\_judge/judge\_majority\_vote.csv}
