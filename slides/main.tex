@@ -586,68 +586,6 @@ labels (75 \% agreement, $\kappa$ = 0.66).}
 \src{scripts/llm\_judge.py, results/llm\_judge/judge\_majority\_vote.csv}
 \end{frame}
 
-\begin{frame}{Kazakh examples: large model vs fine-tuned model (judged blind)}
-\scriptsize
-\begin{tabularx}{\textwidth}{@{}p{2.2cm}XX@{}}
-\toprule
-question & medbot\_new 4B & LingSante 124B \\
-\midrule
-Денсаулықтың диспропорциясы дегеніміз не? \textit{(What are health disparities?)} &
-"дененің бір жағынан екіншісіне қарағанда \alert{симметриялық емес} болатын жағдай … Емдеу әдетте физиотерапия мен/немесе хирургиялық араласуды қамтиды" ("a condition where one side of the \alert{body is not symmetric} … treated with physiotherapy and surgery") — \alert{hallucination} &
-"әлеуметтік, экономикалық немесе экологиялық факторлардың әсерінен топтар арасындағы денсаулықтық \textbf{теңсіздік}" ("health \textbf{inequality} between groups caused by social, economic, environmental factors") — \textcolor{good}{\textbf{correct}} \\
-\midrule
-Эпилепсия дегеніміз не? \textit{(What is epilepsy?)} &
-"\alert{сирек}, қайталанатын эпизодтардың тобы … әдетте \alert{10–25 минутқа} созылады" ("a group of \alert{rare} recurring episodes … usually last \alert{10–25 minutes}") — \alert{hallucination} &
-"миыңыздың электр өзектерінің бұзылуынан пайда болатын … бірнеше ретке қайталанатын эпилептік жарылымдар … естен тану" ("caused by a disturbance of the brain's electrical currents … repeated epileptic discharges … loss of consciousness") — \textcolor{good}{\textbf{correct}} \\
-\bottomrule
-\end{tabularx}
-
-\medskip
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}\footnotesize
-\textbf{Why medbot fails here}
-\begin{itemize}
-\item "диспропорция" is a \textbf{machine-translated} term; medbot read it literally (body asymmetry) — a 4B model has
-weak world knowledge to recover the real meaning
-\item it writes confident numbers in the NIH style ("10–25 minutes") without knowing them
-\end{itemize}
-\end{column}
-\begin{column}{0.48\textwidth}\footnotesize
-\textbf{Why the large model wins on correctness}
-\begin{itemize}
-\item 30× more parameters $\Rightarrow$ more medical knowledge; it answers in its own words (chrF low, judge high)
-\item but its Kazakh is weaker (score KK 2.44 vs medbot 2.55) and it is 10–30× slower on 8 GB
-\end{itemize}
-\end{column}
-\end{columns}
-\end{frame}
-
-\begin{frame}{Error analysis}
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}
-\includegraphics[width=\textwidth]{chrf_vs_judge.pdf}
-\footnotesize Spearman($\text{judge}$, chrF) = 0.32: overlap metrics see broken answers, \textbf{not} hallucinations.
-\end{column}
-\begin{column}{0.48\textwidth}
-\footnotesize
-\textbf{Typical failure (medbot)}\\
-Q: \emph{How many people are affected by North American Indian childhood cirrhosis?}\\
-Ref: about 30 reported cases.\\
-medbot: "\alert{estimated to affect 1 in 20,000} children…" — invented statistic in MedQuAD style.
-
-\medskip
-\textbf{Failure types}
-\begin{itemize}
-\item MedQuAD templates (symptom tables) filled with wrong items for rare diseases
-\item misleading names: \emph{mycosis fungoides} is a lymphoma
-\item repetition loops, mostly Kazakh (base 67 \%, medbot 28 \%)
-\item fewer "see a doctor" phrases in EN/RU after fine-tuning
-\end{itemize}
-\textbf{Investigate:} seen disease? nearest training answers (RAG search), rubric label.
-\end{column}
-\end{columns}
-\end{frame}
-
 \begin{frame}{Why does medbot hallucinate? Real test answers}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}p{2.6cm}XXp{3.0cm}@{}}
@@ -826,10 +764,10 @@ loss curves, over/underfitting & 8 & docs/figures/ \\
 metrics defined, held-out test, baseline, CI & 9–11 & results/harness/SUMMARY.md \\
 Kazakh examples: fine-tuning, RAG helps / hurts, paraphrase & 12–15 & results/harness/per\_question\_answers.jsonl \\
 retrieval baseline (Hopfield-QA), ablation, examples & 16–17 & medqa/hopfield.py, results/hopfield/ \\
-LLM judges (base vs medbot), Kazakh large vs small & 18–19 & docs/LLM\_JUDGE.md \\
-error analysis, hallucination examples and causes & 20–22 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
-demo, latency & 23 & scripts/demo.py, results/latency.json \\
-limitations & 24 & docs/REPORT.md §7 \\
+LLM judges (base vs medbot) & 18 & docs/LLM\_JUDGE.md \\
+hallucination examples and causes & 19–20 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
+demo, latency & 21 & scripts/demo.py, results/latency.json \\
+limitations & 22 & docs/REPORT.md §7 \\
 \bottomrule
 \end{tabularx}
 \end{frame}
