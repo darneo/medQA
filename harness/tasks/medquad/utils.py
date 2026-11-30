@@ -101,16 +101,47 @@ def _with_rag(dataset, lang: str, hide_own: bool, heldout: bool = False):
     return dataset.add_column("system", systems)
 
 
-# process_docs_<вариант>_<язык> для YAML: medquad[_heldout][_rag|_raghidden]_{en,ru,kk}
+_RAG2 = None
+
+
+def _with_rag2(dataset, lang: str, heldout: bool = False):
+    """RAG v2 (medqa/rag2.py), свой ответ спрятан во всех языках. Настройки — переменные окружения:
+    MEDQUAD_RAG2_LANGS  где искать: "same" (по умолчанию) или список, напр. "en" / "en,ru,kk";
+    MEDQUAD_RAG2_RERANK 1 — reranker bge-reranker-v2-m3; MEDQUAD_RAG2_THRESHOLD — порог (пусто = без порога);
+    MEDQUAD_RAG2_HYBRID 0 — без BM25. Если ничего не прошло порог, справки нет (обычная подсказка medbot).
+    """
+    global _RAG2
+    from medqa.prompts import build_messages
+    from medqa.rag import format_context
+    from medqa.rag2 import RAG2Index
+
+    dataset = _process(dataset, lang, heldout)
+    dataset = dataset.select(range(min(RAG_ROWS, len(dataset))))
+    if _RAG2 is None:
+        _RAG2 = RAG2Index(device="cpu", reranker=os.environ.get("MEDQUAD_RAG2_RERANK", "0") == "1")
+    langs = os.environ.get("MEDQUAD_RAG2_LANGS", "same")
+    thr = os.environ.get("MEDQUAD_RAG2_THRESHOLD", "")
+    hits = _RAG2.search_many([(q, lang) for q in dataset["q"]], k=RAG_K,
+                             search_langs=None if langs == "same" else tuple(langs.split(",")),
+                             hybrid=os.environ.get("MEDQUAD_RAG2_HYBRID", "1") == "1",
+                             threshold=float(thr) if thr else None, hide_rows=list(dataset["row"]))
+    systems = [build_messages(q, lang, context=format_context(h) if h else None)[0]["content"]
+               for q, h in zip(dataset["q"], hits)]
+    return dataset.add_column("system", systems)
+
+
+# process_docs_<вариант>_<язык> для YAML: medquad[_heldout][_rag|_raghidden|_rag2hidden]_{en,ru,kk}
 def _make(lang: str, heldout: bool, rag: str | None):
     if rag is None:
         return lambda dataset: _process(dataset, lang, heldout)
+    if rag == "rag2hidden":
+        return lambda dataset: _with_rag2(dataset, lang, heldout=heldout)
     return lambda dataset: _with_rag(dataset, lang, hide_own=(rag == "raghidden"), heldout=heldout)
 
 
 for _lang in ("en", "ru", "kk"):
     for _held in (False, True):
-        for _rag in (None, "rag", "raghidden"):
+        for _rag in (None, "rag", "raghidden", "rag2hidden"):
             _name = "_".join(x for x in ("process_docs", "heldout" if _held else "", _rag or "", _lang) if x)
             globals()[_name] = _make(_lang, _held, _rag)
 

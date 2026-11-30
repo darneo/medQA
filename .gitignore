@@ -12,6 +12,7 @@ models/lingsante/
 tools/
 # индекс RAG (эмбеддинги) — пересобирается командой
 data/rag_index/
+data/rag2_index/
 # память Хопфилда (эмбеддинги) — пересобирается командой python -m medqa hopfield build
 data/hopfield_cache/
 .idea/
