@@ -35,8 +35,10 @@
   (перефразы, перевод RU/KK). Коммит `0d71644`. Запущены: обучение `models/medbot_plus_A`, перевод Gemma.
 - **03:16–04:00** — правки слайдов (судья, удаление слайдов RAG и казахского анализа, титул).
 
-### Stage A finished (one more epoch over the original training rows, from medbot_old)
-- Validation loss on 600 held-out examples (the 150 test rows are excluded): 0.780 at step 0, 0.786 at steps 600–1200, then a steady fall to **0.766** at the end (step 4850, 7 h 09 min). The best checkpoint is the last one.
-- Output: `models/medbot_plus_A/best_adapter`. The full curve is in `train_report.json`; model weights are not committed.
-- `scripts/train_more.py --data aug` now reads `translations.jsonl` and `translations_checked.jsonl`. It uses only accepted RU/KK translations, and replaces the old `kk_answers_checked.jsonl` logic.
-- Gemma translations so far: 588 of 3000. Gemma's API is overloaded, so many requests fail with "too many retries".
+### Этап A завершён (ещё одна эпоха по исходным обучающим строкам, старт от medbot_old)
+- Val loss на 600 отложенных примерах (тестовые 150 строк исключены): 0.780 на шаге 0, 0.786 на шагах 600–1200,
+  затем ровное снижение до **0.766** к концу (шаг 4850, 7 ч 09 мин). Лучший чекпойнт = последний.
+- Результат: `models/medbot_plus_A/best_adapter`, кривая в `train_report.json` (веса не коммитятся).
+- `scripts/train_more.py --data aug` теперь читает `translations.jsonl` + `translations_checked.jsonl`
+  (только принятые переводы RU/KK) вместо старого `kk_answers_checked.jsonl`.
+- Переводы Gemma: 588 из 3000 (API перегружен, много «too many retries»).
