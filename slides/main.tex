@@ -391,6 +391,68 @@ medbot\_new & 40.2 & 36.2 \\
 \end{columns}
 \end{frame}
 
+\begin{frame}{Retrieval baseline: Hopfield-QA — what each change did}
+\footnotesize
+Modern Hopfield network (Ramsauer et al., 2020) over bge-m3 vectors: memory $K$ = all 43\,104 QA pairs; query
+$\xi \leftarrow \mathrm{norm}(K^\top \mathrm{softmax}(\beta K \xi))$; it \textbf{returns a stored NIH answer}, never generates.
+
+\smallskip
+\begin{tabularx}{\textwidth}{@{}lccccX@{}}
+\toprule
+variant & exact@1 & focus@1 & chrF & & what changed $\Rightarrow$ effect \\
+ & (own in memory) & (own hidden) & (hidden) & & \\
+\midrule
+cosine on answers only & 0.61 & 0.61 & 34.0 & & question type invisible: "symptoms" and "treatment" look alike \\
+RAG index (Q + 600 chars) & 0.88 & 0.61 & 36.0 & & adding the question text fixes the type \\
+cosine on Q + A pairs & \textbf{0.96} & 0.66 & \textbf{36.9} & & full pair = best plain retrieval \\
+Hopfield, untrained ($\beta$ = 50) & 0.60 & 0.58 & 35.5 & & sharp softmax alone does not help \\
+Hopfield, old objective & 0.20 & — & — & & target "same disease", own answer always hidden $\Rightarrow$ learned to avoid the exact answer \\
+\textbf{Hopfield, trained} & \textbf{0.96} & \textbf{0.82} & 32.7 & & learned $W_Q, W_K, \beta$; target = same disease \emph{and} type; own answer hidden in 50 \% \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\begin{itemize}
+\item training lifts "find the right disease for a new wording" \textbf{0.66 → 0.82}, but chrF \emph{drops} (36.9 → 32.7): it finds the disease, then returns another \emph{aspect} of it
+\item only $\sim$10 \% of questions have a second answer of the same disease \emph{and} type $\Rightarrow$ type@1 with own answer hidden is 0.10 for every method: the right answer is simply not in memory
+\item caveat: the network was trained on all questions, so these numbers are optimistic
+\end{itemize}
+\src{medqa/hopfield.py, results/hopfield/eval\_summary.json}
+\end{frame}
+
+\begin{frame}{Hopfield-QA: real retrievals (own answer hidden) and why it fails}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}XXcX@{}}
+\toprule
+question & retrieved stored question & conf. & what happened \\
+\midrule
+What are the treatments for Coats disease? & What is Coats disease? & 0.88 & right disease, wrong type: no treatment answer in memory \\
+What are the treatments for Alport syndrome? & What is Alport syndrome? & 0.65 & same — describes the disease instead of treatment \\
+What is Bipolar Disorder? & What is Mood Disorders? & \alert{0.999} & wrong topic, broader neighbour \\
+Symptoms of Thyroid cancer, follicular? & What is Thyroid Cancer? & \alert{1.00} & wrong subtype and wrong type \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Why}
+\begin{itemize}
+\item memory can only return what exists; MedQuAD has 5–10 near-identical questions per disease
+\item softmax confidence saturates at $\approx$1 even for wrong topics (median 0.91 when the disease is wrong vs 0.87 when right)
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Effect on the system}
+\begin{itemize}
+\item hybrid router (memory if confident, else medbot): threshold $\tau$ = 0.946 chosen on dev routes only 3–6 \% of questions; gain only on paraphrases (EN 38.1 → 41.6) — \textbf{negative result}
+\item generation (medbot) is needed for new questions
+\end{itemize}
+\end{column}
+\end{columns}
+\src{results/hopfield/hopfield\_vs\_reference.csv, scripts/hybrid\_router.py}
+\end{frame}
+
 \begin{frame}{Is the answer \emph{correct}? Three blind LLM judges}
 \begin{columns}[c]
 \begin{column}{0.62\textwidth}
@@ -435,6 +497,69 @@ medbot: "\alert{estimated to affect 1 in 20,000} children…" — invented stati
 \item fewer "see a doctor" phrases in EN/RU after fine-tuning
 \end{itemize}
 \textbf{Investigate:} seen disease? nearest training answers (RAG search), rubric label.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why does medbot hallucinate? Real test answers}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}XXp{3.0cm}@{}}
+\toprule
+question (test) & medbot\_new says & reference (NIH) & where the wrong fact comes from \\
+\midrule
+genetic changes in glycogen storage disease type VII? & "Mutations in the \alert{GBE1} gene cause GSD VII … glycogen branching enzyme" & \textbf{PFKM} gene, phosphofructokinase & GBE1 is the gene of \textbf{GSD type IV} — 6 training answers \\
+genetic changes in MPAN (mitochondrial neurodegeneration)? & "Mutations in the \alert{MTMR2} gene cause MPMAN … makes \alert{mitofusin 2}" & \textbf{C19orf12} gene & MTMR2 = Charcot-Marie-Tooth type 4 (2 training answers) \\
+How many people are affected by North American Indian childhood cirrhosis? & "reported among the \alert{Navajo, Apache and Cherokee}" & only Ojibway-Cree children, Quebec; ≥ 30 cases & "Navajo" appears with another childhood liver disease (MPV17) in training \\
+How many people are affected by Canavan disease? & "\alert{1 in 60,000} newborns … 1 in 25,000 Ashkenazi" & 1 in 6\,400–13\,500 Ashkenazi & "1 in 60,000" is a stock phrase in 6 training answers \\
+What is Potocki-Lupski syndrome? & "… duplication of genetic material on \alert{chromosome 4} at position q28" & duplication of \textbf{17p11.2} & right template, wrong number \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\footnotesize
+\textbf{Pattern:} the answer \emph{template} is perfect ("Mutations in the X gene cause Y. The X gene provides
+instructions for …"), the \emph{slot} is filled with a fact from a \textbf{neighbouring disease} seen in training.
+The text is fluent and on-topic, so chrF is high (some reach chrF $\approx$ 90).
+\src{results/llm\_judge/judge\_test\_*.csv; facts traced with a search over the training answers}
+\end{frame}
+
+\begin{frame}{Where hallucinations come from — and what would reduce them}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\footnotesize
+\textbf{Hallucination rate by question type} (judges, majority vote, test)\\[2pt]
+\begin{tabular}{@{}lcc@{}}
+\toprule
+type & base & medbot\_new \\
+\midrule
+genetic changes & 73 \% & \alert{83 \%} \\
+inheritance & 44 \% & \alert{59 \%} \\
+"what is X" & 37 \% & 41 \% \\
+causes & 46 \% & 38 \% \\
+symptoms & 55 \% & 36 \% \\
+frequency & 57 \% & 33 \% \\
+treatment & 51 \% & \textbf{15 \%} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+Unseen diseases: 32 \% vs seen 40 \% — not a memory-lookup failure.
+\end{column}
+\begin{column}{0.56\textwidth}
+\footnotesize
+\textbf{Causes}
+\begin{enumerate}
+\item \textbf{Loss rewards form, not truth}: cross-entropy on 39 k NIH answers teaches the style and templates in 1 epoch; nothing checks the facts
+\item \textbf{4B model, 5\,114 rare diseases}: exact genes, chromosomes, prevalences are not stored — the nearest similar fact is used
+\item \textbf{Specific slots are risky}: gene / pattern / number questions get worse after fine-tuning; generic questions (treatment: "no cure, supportive care") get much better
+\item \textbf{Greedy decoding} always picks the most typical continuation
+\end{enumerate}
+\textbf{Fixes (next steps)}
+\begin{itemize}
+\item RAG-aware training: copy genes and numbers from retrieved text
+\item refuse / hedge when token confidence is low
+\item distil answers of the 124B model checked by the judge
+\end{itemize}
 \end{column}
 \end{columns}
 \end{frame}
@@ -565,10 +690,11 @@ architecture, parameters, loss & 6–7 & docs/TECHNICAL.md §1–2 \\
 optimizer, LR, batch, epochs, seed, hardware & 8 & models/*/train\_report.json \\
 loss curves, over/underfitting & 9 & docs/figures/ \\
 metrics defined, held-out test, baseline, CI & 10–12 & results/harness/SUMMARY.md \\
-error analysis, failure cases & 13–14 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
-human / judge evaluation & 13 & docs/LLM\_JUDGE.md \\
-demo, latency & 15 & scripts/demo.py, results/latency.json \\
-limitations, next steps & 16 & docs/REPORT.md §7 \\
+retrieval baseline (Hopfield-QA), ablation & 13–14 & medqa/hopfield.py, results/hopfield/ \\
+error analysis, failure cases, hallucination causes & 16–18 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
+human / judge evaluation & 15 & docs/LLM\_JUDGE.md \\
+demo, latency & 19 & scripts/demo.py, results/latency.json \\
+limitations, next steps & 20 & docs/REPORT.md §7 \\
 \bottomrule
 \end{tabularx}
 \end{frame}
