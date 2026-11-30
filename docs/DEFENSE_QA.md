@@ -122,7 +122,7 @@ never calls a hallucination correct.
 **On similarity to the reference, no — they score like the base model. On correctness, yes.** Three LLM judges agree
 that LingSante 124B is correct in 65 % of answers vs 25 % for medbot (score 3.76 vs 2.53 of 5); Saluki 27B 40 %.
 They answer correctly in their own words, which chrF punishes. Our contribution is a 4B model that runs on 8 GB at
-~19 tokens/s, writes in the right language and style, beats its own base on every measure, and in **Kazakh** matches
+~10 tokens/s, writes in the right language and style, beats its own base on every measure, and in **Kazakh** matches
 the 124B model (judge score 2.55 vs 2.44). Next step: distil the large model's answers into the small one.
 
 **Did RAG help?** It helps the base model (Kazakh chrF 22.7 → 27.3) but hurts medbot (36.1 → 34.0): medbot was never
@@ -160,7 +160,7 @@ LLM, not a doctor — I use it to compare systems, not to certify single answers
 | checkpoint | `models/medbot_train_full/lora_adapter/` (+ `train_report.json`) |
 | loss plots | `docs/figures/*.png` |
 
-**Inference latency?** See `results/latency.json` (measured by `scripts/measure_latency.py`): LATENCY_PLACEHOLDER
+**Inference latency?** See `results/latency.json` (measured by `scripts/measure_latency.py`): RTX 5060, batch 1, greedy, up to 768 tokens: **medbot_new 10.5 tokens/s, ≈ 42 s per answer (440 tokens), 3.6 GB peak VRAM, 17 s to load**; base 18.9 tokens/s, 3.5 GB. The adapter is applied unmerged (extra LoRA matmuls in every layer); merging it into the weights (`scripts/merge_adapter.py`) removes that overhead.
 
 ## 7. Tricky questions
 

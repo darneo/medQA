@@ -86,7 +86,7 @@ but for the wrong disease.
 
 1. Fine-tuning makes the 4B model clearly better than its base on correctness too, not only on similarity metrics.
 2. **The fine-tuned 4B model is not more correct than a 124B model.** Its advantage is the MedQuAD style, the
-   language (especially Kazakh) and its small size: it runs on 8 GB at about 20 tokens/s, while LingSante needs
+   language (especially Kazakh) and its small size: it runs on 8 GB at about 10 tokens/s, while LingSante needs
    RAM offloading and is 10–30× slower.
 3. A hallucination rate of 39 % means the model must not be used without a doctor.
 4. Next step: distill the knowledge of the large model, i.e. train the 4B model on answers checked by the judge,
