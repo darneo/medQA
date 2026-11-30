@@ -558,28 +558,6 @@ Symptoms of Thyroid cancer, follicular? & What is Thyroid Cancer? & \alert{1.00}
 \src{results/hopfield/hopfield\_vs\_reference.csv, scripts/hybrid\_router.py}
 \end{frame}
 
-\begin{frame}{Is the answer \emph{correct}? Three blind LLM judges}
-\begin{columns}[c]
-\begin{column}{0.62\textwidth}
-\includegraphics[width=\textwidth]{judge.pdf}
-\end{column}
-\begin{column}{0.36\textwidth}
-\footnotesize
-\textbf{Judge validation} on 60 manual labels: agreement 75 \%, Cohen's $\kappa$ = 0.66; good-vs-bad 92 \%.
-
-\medskip
-\textbf{450 test questions:} medbot\_new vs base\\
-hallucination 48 \% → \up{39 \%}\\
-degenerate 19 \% → \up{10 \%}\\
-score $\Delta$ = \up{+0.62} [+0.45, +0.79]
-
-\medskip
-\alert{But: LingSante 124B is correct far more often} (65 \% vs 25 \%), although its chrF is at base level. In \textbf{Kazakh} medbot ≈ LingSante (2.55 vs 2.44).
-\end{column}
-\end{columns}
-\src{scripts/llm\_judge.py, docs/LLM\_JUDGE.md}
-\end{frame}
-
 \begin{frame}{Kazakh examples: large model vs fine-tuned model (judged blind)}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}p{2.2cm}XX@{}}
@@ -788,7 +766,7 @@ LingSante 124B & 33.4 / 31.5 / 25.2 & 0.79 \\
 \end{tabular}
 
 \medskip
-Same 50 test questions per language. High chrF ≠ more correct: compare with the judge slide.
+Same 50 test questions per language. High chrF ≠ more correct.
 \end{column}
 \end{columns}
 \end{frame}
@@ -811,19 +789,19 @@ That is why we added the LLM judges.
 \toprule
 requirement & slide & repository \\
 \midrule
-task, input/output, success criteria & 2 & docs/REPORT.md §1 \\
-data source, size, cleaning, splits, leakage & 3–4 & docs/DATASET\_CARD.md, medqa/data.py \\
-tokenizer, IDs, mask, truncation & 5 & medqa/prompts.py, medqa/medbot.py \\
-architecture, parameters, loss & 6–7 & docs/TECHNICAL.md §1–2 \\
-optimizer, LR, batch, epochs, seed, hardware & 8 & models/*/train\_report.json \\
-loss curves, over/underfitting & 9 & docs/figures/ \\
-metrics defined, held-out test, baseline, CI & 10–12 & results/harness/SUMMARY.md \\
-Kazakh examples: fine-tuning, RAG helps / hurts, paraphrase & 13–16 & results/harness/per\_question\_answers.jsonl \\
-retrieval baseline (Hopfield-QA), ablation, examples & 17–18 & medqa/hopfield.py, results/hopfield/ \\
-human / judge evaluation, large vs small model & 19–20 & docs/LLM\_JUDGE.md \\
-error analysis, hallucination examples and causes & 21–23 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
-demo, latency & 24 & scripts/demo.py, results/latency.json \\
-limitations & 25 & docs/REPORT.md §7 \\
+task, input/output, success criteria & 1 & docs/REPORT.md §1 \\
+data source, size, cleaning, splits, leakage & 2–3 & docs/DATASET\_CARD.md, medqa/data.py \\
+tokenizer, IDs, mask, truncation & 4 & medqa/prompts.py, medqa/medbot.py \\
+architecture, parameters, loss & 5–6 & docs/TECHNICAL.md §1–2 \\
+optimizer, LR, batch, epochs, seed, hardware & 7 & models/*/train\_report.json \\
+loss curves, over/underfitting & 8 & docs/figures/ \\
+metrics defined, held-out test, baseline, CI & 9–11 & results/harness/SUMMARY.md \\
+Kazakh examples: fine-tuning, RAG helps / hurts, paraphrase & 12–15 & results/harness/per\_question\_answers.jsonl \\
+retrieval baseline (Hopfield-QA), ablation, examples & 16–17 & medqa/hopfield.py, results/hopfield/ \\
+Kazakh: large vs small model & 18 & docs/LLM\_JUDGE.md \\
+error analysis, hallucination examples and causes & 19–21 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
+demo, latency & 22 & scripts/demo.py, results/latency.json \\
+limitations & 23 & docs/REPORT.md §7 \\
 \bottomrule
 \end{tabularx}
 \end{frame}

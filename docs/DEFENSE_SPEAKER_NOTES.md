@@ -9,7 +9,7 @@ The slide numbers follow the PDF in Overleaf project (5) (`slides/main.tex`). Fo
 All 30 slides take about 18–20 minutes, but the defense is 10. Talk only about the **main path** (marked ★), and
 keep the other slides for questions.
 
-★ Main path, 10 min: 1 → 2 → 3 → 4 → 6 → 8 → 9 → 11 → 13 → 14 → 19 → 22 → 24 (demo) → 25.
+★ Main path, 10 min: 1 → 2 → 3 → 4 → 6 → 8 → 9 → 11 → 13 → 14 → 22 → 24 (demo) → 25.
 
 The metric glossary is at the end of the file (section «Словарь метрик»).
 
@@ -342,29 +342,6 @@ report."
 
 **Пояснение:** Вывод: память не может ответить на то, чего в ней нет, а её уверенность нельзя использовать как порог.
 Поэтому для новых вопросов нужна генерация. Отрицательные результаты показывать нормально: это плюс к честности.
-
----
-
-## Slide 19 ★ — LLM judges: is the answer correct?
-
-**Say:** "To measure correctness we used three LLM judges — Gemini 3.5 Flash-Lite, Gemini 3.1 Flash-Lite and Gemma 4
-31B. The judge sees the question, the NIH reference and all systems' answers under random letters, so it does not
-know which model wrote what, and labels each answer with our manual rubric. We validated the judges on 60 answers
-labelled by hand: the best agrees with us 75 % of the time, Cohen's kappa 0.66. Result: fine-tuning reduces
-hallucinations from 48 % to 39 % and broken answers from 19 % to 10 %. But the 124B LingSante is correct far more
-often — 65 % versus 25 % — although its chrF is at base level."
-
-**Пояснение:**
-- Рубрика (5 меток): **correct** / **partially correct** / **hallucination** (хотя бы один ложный медицинский факт) /
-  **off-topic** / **degenerate** (петли, мусор).
-- Итог = **голосование большинства** трёх судей.
-- **Главная честная мысль:** у нас лучший chrF (похожесть на эталон), но не лучшая правильность. Большая модель знает
-  больше. Наш вклад — маленькая модель на 8 ГБ, которая значительно лучше своей базы и на казахском не хуже 124B.
-
-**Q&A:**
-- *Can you trust an LLM judge?* — "We validated it against manual labels: κ = 0.66, 92 % agreement on good versus bad,
-  and three different judges give the same ranking. We use it to compare systems, not to certify single answers."
-- *Why not GPT-4 / a doctor?* — "Free-tier API limits; no physician available. Listed as a limitation."
 
 ---
 
