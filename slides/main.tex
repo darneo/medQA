@@ -448,34 +448,6 @@ removes both the loop and the knowledge gap. medbot was \emph{never trained with
 pushes it towards a memorised template. Average over 50 KK questions: base 22.7 $\to$ 27.3, medbot 36.1 $\to$ 34.0.
 \end{frame}
 
-\begin{frame}{How RAG changes the answer — when it hurts (wrong retrieval)}
-\scriptsize
-\textbf{Q:} Акталаземияны емдеудің қандай әдістері бар? \textit{(What are the treatments for acatalasemia?)}\\
-\textbf{Reference:} "These resources address the diagnosis or management of acatalasemia: Genetic Testing Registry …"
-
-\textbf{Retrieved context [1]:} \emph{\alert{Ахалазияны} емдеудің қандай әдістері бар?} ("treatments for \alert{achalasia}: lower the
-pressure of the lower \textbf{oesophageal} sphincter, botulinum toxin …") — a \textbf{different disease with a similar
-spelling} (акталаземия / ахалазия): bge-m3 matched the surface form and the question template.
-
-\smallskip
-\begin{tabularx}{\textwidth}{@{}p{1.6cm}Xc@{}}
-\toprule
-system & answer (gloss) & $\Delta$ chrF \\
-\midrule
-medbot & "Бұл ресурстар актальаземияны диагностикалауға немесе басқаруға бағытталған: Гендік шолу … Генетикалық тестілеу тізілімі" ("These resources address diagnosis or management … Genetic Testing Registry") — same as the reference & \\
-medbot + RAG & "емдеу әдетте қажет емес … \alert{өңеш} пен/немесе асқазанның қалыпты қозғалысына әсер ететін …" ("treatment is usually not needed … conditions affecting the movement of the \alert{oesophagus} and stomach") — achalasia facts leak in & \down{−55.4} \\
-base & "… гемолитик … гемоглобин …" ("a haemolytic condition of haemoglobin") — wrong disease & \\
-base + RAG & "каталаза ферменттің өте төмен деңгейімен сипатталатын жағдай …" ("a condition with very low \textbf{catalase} enzyme") — better & \up{+4.2} \\
-\bottomrule
-\end{tabularx}
-
-\medskip
-\footnotesize
-\textbf{Lesson:} RAG is only as good as retrieval. Rare-disease names that differ by one or two letters (common after
-machine translation into Kazakh) retrieve the wrong document, and the model trusts it. Fix: retrieve by disease name
-first, then by question type; train medbot with retrieved context so it learns when to ignore it.
-\end{frame}
-
 \begin{frame}{How RAG helps the large model — LingSante 124B (Kazakh)}
 \scriptsize
 \textbf{Q:} Котс плюс синдромы қанша адам зардап шегеді? \textit{(How many people are affected by Coats plus syndrome?)}\\
@@ -494,7 +466,7 @@ medbot\_new (no RAG) & Котс плюс синдромының нақты та�
 \smallskip
 \textbf{Why:} LingSante knows medicine but has weak Kazakh and no facts on very rare diseases, so it invents a number and
 drifts; the context supplies the fact and the Kazakh wording. Over all 24 questions: chrF KK \textbf{21.1 → 33.8}, truncated
-21 \% → 12.5 \%. \textbf{Caveat:} the own answer was in the index (best case); with it hidden (slides 14–15) RAG helps only if
+21 \% → 12.5 \%. \textbf{Caveat:} the own answer was in the index (best case); with it hidden (slide 13) RAG helps only if
 retrieval finds the right disease.
 \end{frame}
 
@@ -762,12 +734,12 @@ architecture, parameters, loss & 5–6 & docs/TECHNICAL.md §1–2 \\
 optimizer, LR, batch, epochs, seed, hardware & 7 & models/*/train\_report.json \\
 loss curves, over/underfitting & 8 & docs/figures/ \\
 metrics defined, held-out test, baseline, CI & 9–11 & results/harness/SUMMARY.md \\
-Kazakh examples: fine-tuning, RAG helps / hurts, paraphrase & 12–15 & results/harness/per\_question\_answers.jsonl \\
-retrieval baseline (Hopfield-QA), ablation, examples & 16–17 & medqa/hopfield.py, results/hopfield/ \\
-LLM judges (base vs medbot) & 18 & docs/LLM\_JUDGE.md \\
-hallucination examples and causes & 19–20 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
-demo, latency & 21 & scripts/demo.py, results/latency.json \\
-limitations & 22 & docs/REPORT.md §7 \\
+Kazakh examples: fine-tuning, RAG, paraphrase & 12–14 & results/harness/per\_question\_answers.jsonl \\
+retrieval baseline (Hopfield-QA), ablation, examples & 15–16 & medqa/hopfield.py, results/hopfield/ \\
+LLM judges (base vs medbot) & 17 & docs/LLM\_JUDGE.md \\
+hallucination examples and causes & 18–19 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
+demo, latency & 20 & scripts/demo.py, results/latency.json \\
+limitations & 21 & docs/REPORT.md §7 \\
 \bottomrule
 \end{tabularx}
 \end{frame}
