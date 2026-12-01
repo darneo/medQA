@@ -41,6 +41,8 @@ N_TRANSLATE = 1500          # training rows per language to re-translate
 MAX_ANSWER_CHARS = 1500     # skip very long answers (cost / truncation)
 _lock = threading.Lock()
 QUOTA = {"day": False}
+RPM = float(os.environ.get("RPM", "0"))  # client-side throttle, e.g. RPM=5 for gemini-4-hydrogen (free tier: 5 req / min)
+_next = [0.0]
 
 
 def key() -> str:
@@ -56,6 +58,12 @@ def call(model: str, prompt: str, json_mode: bool = False, temperature: float = 
     if json_mode and model.startswith("gemini"):
         body["generationConfig"]["responseMimeType"] = "application/json"
     for attempt in range(10):
+        if RPM:
+            with _lock:
+                wait = _next[0] - time.time()
+                _next[0] = max(_next[0], time.time()) + 60 / RPM
+            if wait > 0:
+                time.sleep(wait)
         try:
             r = requests.post(url, json=body, headers={"x-goog-api-key": key()}, timeout=300)
         except requests.RequestException:
@@ -64,7 +72,7 @@ def call(model: str, prompt: str, json_mode: bool = False, temperature: float = 
         if r.status_code == 200:
             parts = r.json()["candidates"][0]["content"].get("parts", [])
             return "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
-        if r.status_code == 429 and "PerDay" in r.text:
+        if r.status_code == 429 and "per day limit exceeded" in r.text:
             QUOTA["day"] = True  # daily quota of the free tier is used up: stop, rerun after the reset (resumable)
             raise RuntimeError("daily quota reached")
         if r.status_code in (429, 500, 502, 503, 504):
