@@ -343,5 +343,51 @@ def combine() -> None:
     print(text)
 
 
+
+PLUS_MODELS = ["medbot_old", "medbot_plus_A", "medbot_plus_B"]
+
+
+def plus() -> None:
+    """medbot_old vs its continued versions A (one more epoch) and B (+ paraphrases), same blind protocol."""
+    d = pd.read_json(ROOT / "results/harness/per_question_answers.jsonl", lines=True)
+    d = d[(d.split == "test") & (d.variant == "medquad") & d.model.isin(PLUS_MODELS)]
+    groups = []
+    for (lang, row), g in d.groupby(["lang", "row"]):
+        groups.append({"key": f"plus|{lang}|{row}", "lang": lang, "q": g.q.iloc[0], "ref": g.ref.iloc[0],
+                       "answers": dict(zip(g.model, g.answer.fillna("")))})
+    judge_groups(groups)
+
+
+def plus_report() -> None:
+    """results/llm_judge/plus_AB.md: per judge and majority vote, old vs A vs B, paired bootstrap of the score."""
+    global MODEL, CACHE
+    judges = [j for j in os.environ.get("PLUS_JUDGES", "gemma-4-31b-it,gemini-3.1-flash-lite").split(",")]
+    lines = ["# LLM judges: medbot_old vs medbot_plus_A vs medbot_plus_B (450 test questions)", "",
+             "Blind: the three answers of one question in one prompt under random letters. Judges: "
+             + ", ".join(judges) + ". Script: `scripts/llm_judge.py plus`.", ""]
+    frames = []
+    for j in judges:
+        MODEL, CACHE = j, OUT / f"cache_{j}.jsonl"
+        f = flatten("plus|")
+        if not len(f):
+            continue
+        f["judge"] = j
+        frames.append(f)
+        f["system"] = pd.Categorical(f.system, PLUS_MODELS, ordered=True)
+        lines += [f"## Judge {j} ({f[['lang', 'row']].drop_duplicates().shape[0]} questions)", ""]
+        lines += pct_table(f.sort_values("system"), ["system"]) + [""]
+        lines += pct_table(f.sort_values(["lang", "system"]), ["lang", "system"]) + [""]
+        p = f.pivot_table(index=["lang", "row"], columns="system", values="score", observed=True).dropna()
+        for m in PLUS_MODELS[1:]:
+            mean, lo, hi = bootstrap_diff(p[m].values, p["medbot_old"].values)
+            lines.append(f"- score {m} − medbot_old: **{mean:+.2f}** [{lo:+.2f}, {hi:+.2f}] (n = {len(p)})")
+        lines.append("")
+    (OUT / "plus_AB.md").write_text("
+".join(lines) + "
+", encoding="utf-8")
+    print("
+".join(lines))
+
 if __name__ == "__main__":
-    {"validate": validate, "test": test, "report": report, "combine": combine}[sys.argv[1]]()
+    {"validate": validate, "test": test, "report": report, "combine": combine, "plus": plus,
+     "plus_report": plus_report}[sys.argv[1]]()
