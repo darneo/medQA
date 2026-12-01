@@ -7,6 +7,8 @@
 
 ### Сессия 2 (вторая сессия, управляется пользователем напрямую)
 
+- **04:55** — по просьбе основной сессии старт RAFT изменён с `medbot_plus_B` на `medbot_plus_A` (B значимо хуже на EN: chrF −2.8 [−5.3, −0.5]; A чуть лучше medbot_old). Цепочка остановлена через 3 мин (шла сборка индекса) и перезапущена с `--init models/medbot_plus_A/best_adapter`. Обновлены `docs/RAG_V2.md`, пример в `scripts/raft.py`.
+
 - **04:48** — по команде пользователя («начинай») запущена цепочка на GPU: полный индекс RAG v2 (`python -m medqa.rag2 build --device cuda`, лог `results/rag2_build.log`) → данные RAFT (`scripts/raft.py data`, `results/raft_data.log`) → обучение RAFT от `medbot_plus_B` в `models/medbot_raft` (`results/train_raft.log`, ~10–14 ч). Основная сессия предупреждена, что GPU занята.
 
 - **04:40** — проверка статуса: оценка medbot_plus_A готова (основная сессия, `aca21f4`): chrF EN 46.68, RU 39.20, KK 30.60 (old 46.10 / 38.73 / 30.61; B 45.00 / 38.73 / 31.25). Судья Flash-Lite для A/B 450/450, Gemma 4 31B идёт (503). Переводы KK 1 357, RU 959; проверено KK 1 182 (принято 973). GPU свободна (10 %). Файлы не менялись.

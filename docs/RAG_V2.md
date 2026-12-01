@@ -49,7 +49,7 @@
   куска в случайном порядке, 40 % — только 3 чужих куска (как в тесте `heldout_rag2hidden`), 20 % — без справки.
 - Утечки нет: чужие куски берутся только из обучающих строк; валидация — только чужие куски (настройка теста).
   Проверено на CPU на маленьком индексе (250 строк): 0 кусков из тестовых / валидационных строк.
-- Обучение (`raft.py train --init models/medbot_plus_B/best_adapter --output models/medbot_raft`): как
+- Обучение (`raft.py train --init models/medbot_plus_A/best_adapter --output models/medbot_raft`; старт от A, а не B: B на тесте значимо хуже medbot_old на EN (chrF −2.8 [−5.3, −0.5], парный bootstrap)): как
   `train_more.py` (кривая val loss, лучший чекпойнт), длина 2048 токенов, batch 1 × 8.
 - Оценка: `run_harness.py --models medbot_raft --suite heldout_rag2hidden` и `--suite heldout` (не стало ли хуже
   без RAG). Ожидаемое время на 8 ГБ: данные ~20 мин, обучение ~10–14 ч (подсказки втрое длиннее).

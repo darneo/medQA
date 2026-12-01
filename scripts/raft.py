@@ -12,7 +12,7 @@ The target is always the reference answer of the row.
     # 1) contexts with RAG v2 (needs data/rag2_index: python -m medqa.rag2 build) → data/raft/{train,val}.jsonl
     .venv\\Scripts\\python.exe scripts\\raft.py data [--device cuda] [--max-rows N]
     # 2) training from an adapter, validation curve + best checkpoint (as scripts/train_more.py)
-    .venv\\Scripts\\python.exe scripts\\raft.py train --init models/medbot_plus_B/best_adapter --output models/medbot_raft
+    .venv\\Scripts\\python.exe scripts\\raft.py train --init models/medbot_plus_A/best_adapter --output models/medbot_raft
     # 3) evaluation: run_harness.py --models medbot_raft --suite heldout_rag2hidden (and --suite heldout without RAG)
 
 No test leakage: training and validation rows come from scripts/train_more.splits(); distractors are taken only
