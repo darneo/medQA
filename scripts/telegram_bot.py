@@ -92,7 +92,13 @@ def generate(question: str, lang: str, base: bool = False) -> dict:
             text, conf, low, n, dt = run(model, tok, prompt, lang, MAX_NEW_TOKENS)
     else:
         text, conf, low, n, dt = run(model, tok, prompt, lang, MAX_NEW_TOKENS)
-    return {"text": text.strip() or "…", "conf": conf, "low": low, "n": n, "dt": dt, "loop": LAST_LOOP_CUT["value"]}
+    fixed = []
+    if not base:  # medqa/names.py: rare names garbled by the model -> spelling from the question
+        from medqa.names import fix_names
+
+        text, fixed = fix_names(question, text, lang)
+    return {"text": text.strip() or "…", "conf": conf, "low": low, "n": n, "dt": dt, "loop": LAST_LOOP_CUT["value"],
+            "fixed": fixed}
 
 
 LOOP_NOTE = {"en": "🔁 a repetition loop was detected and cut", "ru": "🔁 обнаружен и обрезан повтор",
@@ -101,6 +107,8 @@ LOOP_NOTE = {"en": "🔁 a repetition loop was detected and cut", "ru": "🔁 о
 
 def footer(r: dict, lang: str, name: str) -> str:
     loop = f"\n{LOOP_NOTE[lang]}" if r.get("loop") else ""
+    if r.get("fixed"):  # names corrected by medqa/names.py
+        loop += "\n✏️ " + ", ".join(f"{escape(a)} → {escape(b)}" for a, b in dict(r["fixed"]).items())
     return (f"\n\n— <i>{name} · {LANG_NAME[lang]} · confidence {r['conf']:.2f} · uncertain tokens {r['low']:.0%} · "
             f"{r['n']} tokens in {r['dt']:.0f} s</i>{loop}\n{DISCLAIMER[lang]}")
 
