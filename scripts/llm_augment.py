@@ -37,7 +37,7 @@ PARA_MODEL = os.environ.get("PARA_MODEL", WRITER)  # free tier: 500 requests / d
 PARA_BATCH = int(os.environ.get("PARA_BATCH", "20"))
 JUDGE = os.environ.get("CHECK_MODEL", "gemini-3.5-flash-lite")  # checks translations (free tier: Flash allows only 5 requests / min)
 LANG = {"en": "English", "ru": "Russian", "kk": "Kazakh"}
-N_TRANSLATE = 1500          # training rows per language to re-translate
+N_TRANSLATE = int(os.environ.get("N_TRANSLATE", "1500"))  # training rows per language to re-translate
 MAX_ANSWER_CHARS = 1500     # skip very long answers (cost / truncation)
 _lock = threading.Lock()
 QUOTA = {"day": False}
@@ -172,7 +172,8 @@ def paraphrase() -> None:
 TR_PROMPT = """Translate this medical text from English into {lang}. It is an answer from the US National Institutes of
 Health for patients. Requirements: faithful and complete (do not add, drop or change any fact, number, gene or disease
 name); natural, correct {lang} medical language as a native-speaking doctor would write; keep lists and line breaks;
-keep gene names and abbreviations in Latin letters. Output ONLY the translation.
+keep gene and protein names (e.g. BRCA1, FBN1) in Latin letters; write other medical terms and their
+abbreviations the way {lang} medical texts do. Output ONLY the translation.
 
 Text:
 {text}"""
@@ -203,7 +204,7 @@ def translate() -> None:
             raise ValueError("translation too short")
         append(path, [{"row": int(r), "lang": lang, "answer": txt, "model": TRANSLATOR}])
 
-    run_parallel(jobs, fn, workers=8, label="translate")
+    run_parallel(jobs, fn, workers=int(os.environ.get("WORKERS", "8")), label="translate")
 
 
 CHECK_PROMPT = """You are a strict bilingual medical reviewer. For each item compare the {lang} translation with the
