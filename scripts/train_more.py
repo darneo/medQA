@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -29,6 +30,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "harness" / "tasks" / "medquad"))
 
 AUG = ROOT / "data" / "augment"
+# English paraphrases are not used (user's decision, 2026-12-01: stage B was worse on English)
+PARA_LANGS = os.environ.get("PARA_LANGS", "ru,kk").split(",")
 
 
 def splits():
@@ -92,7 +95,7 @@ def build(df, rows, data: str) -> list[dict]:
             if data == "orig":
                 out.append({"lang": lang, "question": q, "answer": a})
             else:  # aug: paraphrased question with the (improved) answer; rows with a new answer also as-is
-                for p in para.get((r, lang), [])[:1]:
+                for p in (para.get((r, lang), [])[:1] if lang in PARA_LANGS else []):
                     out.append({"lang": lang, "question": p, "answer": a})
                 if new:
                     out.append({"lang": lang, "question": q, "answer": a})
