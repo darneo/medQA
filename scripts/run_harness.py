@@ -42,6 +42,9 @@ MODELS = {
     "base": {"pretrained": BASE},
     "medbot_old": {"pretrained": BASE, "peft": "models/medbot_qwen3_4b/lora_adapter"},
     "medbot_full": {"pretrained": BASE, "peft": "models/medbot_train_full/lora_adapter"},
+    # medbot_old + ещё эпоха (A) и + перефразы (B), см. scripts/train_more.py; отложенные строки не видели
+    "medbot_plus_A": {"pretrained": BASE, "peft": "models/medbot_plus_A/best_adapter"},
+    "medbot_plus_B": {"pretrained": BASE, "peft": "models/medbot_plus_B/best_adapter"},
     # готовые модели GGUF через llama-server (OpenAI-совместимый API); только задачи с генерацией
     "saluki": {"gguf": "saluki"},
     "lingsante": {"gguf": "lingsante"},
