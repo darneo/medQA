@@ -42,3 +42,9 @@
 - `scripts/train_more.py --data aug` теперь читает `translations.jsonl` + `translations_checked.jsonl`
   (только принятые переводы RU/KK) вместо старого `kk_answers_checked.jsonl`.
 - Переводы Gemma: 588 из 3000 (API перегружен, много «too many retries»).
+
+### Этап B завершён (перефразы вопросов, старт от medbot_plus_A/best_adapter)
+- 29 612 примеров (KK 12 931, RU 12 931, EN 3 750), 3702 шага, 5 ч 59 мин.
+- Val loss: 0.7664 (старт) → 0.776 (шаг 600) → 0.767 → **0.7618** (шаг 3000, лучший) → 0.7618 в конце.
+- Итого по val loss: medbot_old 0.780 → A 0.766 → B 0.762. Результат: `models/medbot_plus_B/best_adapter`.
+- Переводы Gemma: 1170 из 3000; запущена проверка (Gemini 3.5 Flash-Lite).
