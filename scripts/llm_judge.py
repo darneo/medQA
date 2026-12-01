@@ -382,11 +382,10 @@ def plus_report() -> None:
             mean, lo, hi = bootstrap_diff(p[m].values, p["medbot_old"].values)
             lines.append(f"- score {m} − medbot_old: **{mean:+.2f}** [{lo:+.2f}, {hi:+.2f}] (n = {len(p)})")
         lines.append("")
-    (OUT / "plus_AB.md").write_text("
-".join(lines) + "
-", encoding="utf-8")
-    print("
-".join(lines))
+    text = "\n".join(lines) + "\n"
+    (OUT / "plus_AB.md").write_text(text, encoding="utf-8")
+    print(text)
+
 
 if __name__ == "__main__":
     {"validate": validate, "test": test, "report": report, "combine": combine, "plus": plus,
