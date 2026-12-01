@@ -48,26 +48,26 @@ Blind: the three answers of one question in one prompt under random letters. Jud
 - score medbot_plus_A − medbot_old: **-0.01** [-0.12, +0.11] (n = 450)
 - score medbot_plus_B − medbot_old: **+0.07** [-0.06, +0.21] (n = 450)
 
-## Judge gemma-4-31b-it (404 questions)
+## Judge gemma-4-31b-it (417 questions)
 
 | system | n | score (1-5) | correct | partially correct | hallucination | off-topic / evasive | degenerate | lang ok |
 |---|---|---|---|---|---|---|---|---|
-| medbot_old | 404 | 2.15 | 18% | 13% | 55% | 3% | 11% | 100% |
-| medbot_plus_A | 404 | 2.18 | 19% | 11% | 59% | 3% | 8% | 100% |
-| medbot_plus_B | 404 | 2.21 | 21% | 11% | 59% | 3% | 7% | 100% |
+| medbot_old | 417 | 2.14 | 18% | 13% | 55% | 3% | 11% | 100% |
+| medbot_plus_A | 417 | 2.17 | 19% | 11% | 59% | 3% | 8% | 100% |
+| medbot_plus_B | 417 | 2.21 | 21% | 10% | 59% | 3% | 7% | 100% |
 
 | lang | system | n | score (1-5) | correct | partially correct | hallucination | off-topic / evasive | degenerate | lang ok |
 |---|---|---|---|---|---|---|---|---|---|
-| en | medbot_old | 122 | 2.77 | 32% | 13% | 49% | 3% | 2% | 100% |
-| en | medbot_plus_A | 122 | 2.71 | 30% | 15% | 51% | 4% | 1% | 100% |
-| en | medbot_plus_B | 122 | 2.73 | 33% | 13% | 50% | 2% | 2% | 100% |
-| kk | medbot_old | 139 | 1.73 | 9% | 14% | 53% | 4% | 20% | 100% |
-| kk | medbot_plus_A | 139 | 1.84 | 12% | 13% | 54% | 3% | 19% | 100% |
-| kk | medbot_plus_B | 139 | 1.87 | 14% | 9% | 58% | 4% | 15% | 100% |
-| ru | medbot_old | 143 | 2.01 | 14% | 13% | 62% | 2% | 8% | 100% |
-| ru | medbot_plus_A | 143 | 2.06 | 17% | 6% | 70% | 2% | 5% | 100% |
-| ru | medbot_plus_B | 143 | 2.09 | 17% | 10% | 69% | 2% | 3% | 100% |
+| en | medbot_old | 123 | 2.76 | 32% | 13% | 50% | 3% | 2% | 100% |
+| en | medbot_plus_A | 123 | 2.71 | 29% | 15% | 51% | 4% | 1% | 100% |
+| en | medbot_plus_B | 123 | 2.73 | 33% | 13% | 50% | 2% | 2% | 100% |
+| kk | medbot_old | 147 | 1.73 | 10% | 14% | 53% | 3% | 20% | 100% |
+| kk | medbot_plus_A | 147 | 1.84 | 12% | 12% | 55% | 3% | 18% | 100% |
+| kk | medbot_plus_B | 147 | 1.88 | 14% | 9% | 58% | 4% | 15% | 100% |
+| ru | medbot_old | 147 | 2.04 | 14% | 14% | 62% | 2% | 8% | 100% |
+| ru | medbot_plus_A | 147 | 2.05 | 17% | 6% | 70% | 2% | 5% | 100% |
+| ru | medbot_plus_B | 147 | 2.10 | 17% | 10% | 69% | 2% | 3% | 100% |
 
-- score medbot_plus_A − medbot_old: **+0.04** [-0.08, +0.16] (n = 404)
-- score medbot_plus_B − medbot_old: **+0.06** [-0.08, +0.20] (n = 404)
+- score medbot_plus_A − medbot_old: **+0.03** [-0.10, +0.16] (n = 417)
+- score medbot_plus_B − medbot_old: **+0.06** [-0.08, +0.20] (n = 417)
 
