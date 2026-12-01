@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 OUT = ROOT / "data" / "augment"
 WRITER = "gemini-3.5-flash-lite"  # Gemma 4 API was overloaded (503); Flash-Lite is fast and free (user chose Gemini)
-TRANSLATOR = "gemma-4-31b-it"  # better Kazakh than Flash-Lite in our check; slow when its API is overloaded
+TRANSLATOR = os.environ.get("TRANSLATOR", "gemma-4-31b-it")  # better Kazakh than Flash-Lite in our check; slow when its API is overloaded
 PARA_MODEL = os.environ.get("PARA_MODEL", WRITER)  # free tier: 500 requests / day per model
 PARA_BATCH = int(os.environ.get("PARA_BATCH", "20"))
 JUDGE = os.environ.get("CHECK_MODEL", "gemini-3.5-flash-lite")  # checks translations (free tier: Flash allows only 5 requests / min)
@@ -47,7 +47,7 @@ _next = [0.0]
 
 def key() -> str:
     for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
-        if line.startswith("GEMINI_API_KEY="):
+        if line.startswith(os.environ.get("KEY_NAME", "GEMINI_API_KEY") + "="):  # KEY_NAME=GEMINI_API_KEY_2: second key
             return line.split("=", 1)[1].strip()
     raise SystemExit("GEMINI_API_KEY missing in .env")
 
@@ -190,7 +190,10 @@ def translate() -> None:
     sel = translate_rows(df, rows)
     path = OUT / "translations.jsonl"
     done = done_keys(path, ("row", "lang"))
-    jobs = [(r, lang) for lang in ("kk", "ru") for r in sel if (r, lang) not in done]
+    langs = os.environ.get("TR_LANGS", "kk,ru").split(",")
+    jobs = [(r, lang) for lang in langs for r in sel if (r, lang) not in done]
+    if os.environ.get("TR_REVERSE"):  # a second worker starts from the end, so it does not repeat the first one's rows
+        jobs.reverse()
     print(f"translate: {len(jobs)} answers", flush=True)
 
     def fn(job):
