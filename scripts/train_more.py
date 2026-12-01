@@ -32,6 +32,8 @@ sys.path.insert(0, str(ROOT / "harness" / "tasks" / "medquad"))
 AUG = ROOT / "data" / "augment"
 # English paraphrases are not used (user's decision, 2026-12-01: stage B was worse on English)
 PARA_LANGS = os.environ.get("PARA_LANGS", "ru,kk").split(",")
+# re-translated answers: Kazakh only (the old Russian translations are already good; user, 2026-12-01)
+TR_LANGS = os.environ.get("TR_LANGS", "kk").split(",")
 
 
 def splits():
@@ -76,7 +78,7 @@ def load_aug() -> tuple[dict, dict]:
     if f.exists():
         for line in f.open(encoding="utf-8"):
             r = json.loads(line)
-            if (r["row"], r["lang"]) in ok:
+            if (r["row"], r["lang"]) in ok and r["lang"] in TR_LANGS:
                 ans[(r["row"], r["lang"])] = r["answer"]
     return para, ans
 

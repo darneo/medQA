@@ -224,7 +224,7 @@ def check() -> None:
     done = done_keys(path, ("row", "lang"))
     todo = [t for t in tr if (t["row"], t["lang"]) not in done]
     jobs = []
-    for lang in ("kk", "ru"):
+    for lang in os.environ.get("CHECK_LANGS", "kk").split(","):  # RU translations are not used (user, 2026-12-01)
         lt = [t for t in todo if t["lang"] == lang]
         for i in range(0, len(lt), 5):
             jobs.append((lang, lt[i:i + 5]))
