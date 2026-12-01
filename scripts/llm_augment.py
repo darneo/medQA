@@ -234,7 +234,7 @@ def check() -> None:
         recs = []
         for k, t in enumerate(batch):
             g = res.get(str(k)) or res.get(f"id {k}") or {}
-            recs.append({"row": t["row"], "lang": lang, "accept": bool(g.get("accept")), "reason": g.get("reason", "")})
+            recs.append({"row": t["row"], "lang": lang, "accept": bool(g.get("accept")), "reason": g.get("reason", ""), "model": JUDGE})
         append(path, recs)
 
     run_parallel(jobs, fn, workers=6, label="check")
