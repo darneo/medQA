@@ -7,7 +7,9 @@ with a mix of contexts (Zhang et al., 2024, "RAFT: Adapting Language Model to Do
   distractors — 3 retrieved passages of OTHER rows only (learn to ignore near-misses; this is exactly the
                 heldout_rag2hidden test setting, where the own answer is always hidden);
   none        — no context (keep the plain medbot behaviour).
-The target is always the reference answer of the row.
+The target is always the reference answer of the row; in training, RU / KK answers that were re-translated and
+accepted by the checker (data/augment/, same as stage B) replace the old machine translation. Validation keeps the
+original answers (the test references are original too). Distractor passages come from the RAG v2 index (original).
 
     # 1) contexts with RAG v2 (needs data/rag2_index: python -m medqa.rag2 build) → data/raft/{train,val}.jsonl
     .venv\\Scripts\\python.exe scripts\\raft.py data [--device cuda] [--max-rows N]
@@ -44,9 +46,10 @@ def build_data(device: str | None, max_rows: int, index_dir: str | None) -> None
     from medqa.config import SEED
     from medqa.data import col
     from medqa.rag2 import RAG2_INDEX_DIR, RAG2Index
-    from train_more import splits  # read-only import: same split as stages A / B
+    from train_more import load_aug, splits  # read-only import: same split and checked translations as A / B
 
     df, train_rows, val_rows, test_rows = splits()
+    _, fixed = load_aug()  # re-translated RU / KK answers the checker accepted (data/augment/)
     pool = set(train_rows)  # distractors: training rows only (never test / validation answers)
     rng = random.Random(SEED)
     if max_rows:
@@ -60,6 +63,8 @@ def build_data(device: str | None, max_rows: int, index_dir: str | None) -> None
         for r in rows:
             for lang in LANGS:
                 q, a = str(df[col("question", lang)][r]).strip(), str(df[col("answer", lang)][r]).strip()
+                if split == "train" and (r, lang) in fixed:  # validation keeps the original answers, like the test
+                    a = fixed[(r, lang)].strip()
                 kind = rng.choices(list(kinds), weights=list(kinds.values()))[0]
                 meta.append({"row": int(r), "lang": lang, "kind": kind, "question": q, "answer": a})
                 queries.append((q, lang))
@@ -79,6 +84,8 @@ def build_data(device: str | None, max_rows: int, index_dir: str | None) -> None
                     passages = []
                 n_ctx += bool(passages)
                 f.write(json.dumps({**m, "context": passages}, ensure_ascii=False) + "\n")
+        n_fixed = sum(1 for m in meta if split == "train" and (m["row"], m["lang"]) in fixed)
+        print(f"{split}: corrected RU / KK answers used {n_fixed}", flush=True)
         print(f"{split}: {len(meta)} examples ({len(rows)} rows × 3 languages), with context {n_ctx}", flush=True)
 
 
