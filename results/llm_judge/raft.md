@@ -48,23 +48,26 @@ RAG v2: same-language hybrid search (BM25 + bge-m3), the question's own answer r
 - score medbot_plus_A − medbot_plus_A+rag2: **-0.16** [-0.32, -0.01] (n = 450)
 - score medbot_raft+rag2 − medbot_plus_A+rag2: **+0.05** [-0.09, +0.20] (n = 450)
 
-## Judge gemma-4-31b-it (121 questions)
+## Judge gemma-4-31b-it (324 questions)
 
 | system | n | score (1-5) | correct | partially correct | hallucination | off-topic / evasive | degenerate | lang ok |
 |---|---|---|---|---|---|---|---|---|
-| medbot_plus_A | 121 | 2.75 | 33% | 15% | 42% | 2% | 8% | 100% |
-| medbot_plus_A+rag2 | 121 | 2.54 | 24% | 17% | 50% | 3% | 7% | 100% |
-| medbot_raft+rag2 | 121 | 2.54 | 27% | 15% | 45% | 2% | 11% | 100% |
+| medbot_plus_A | 324 | 2.27 | 21% | 12% | 55% | 2% | 9% | 100% |
+| medbot_plus_A+rag2 | 324 | 2.47 | 24% | 15% | 48% | 4% | 9% | 100% |
+| medbot_raft+rag2 | 324 | 2.36 | 22% | 16% | 48% | 2% | 12% | 100% |
 
 | lang | system | n | score (1-5) | correct | partially correct | hallucination | off-topic / evasive | degenerate | lang ok |
 |---|---|---|---|---|---|---|---|---|---|
 | en | medbot_plus_A | 99 | 2.99 | 39% | 13% | 45% | 2% | 0% | 100% |
 | en | medbot_plus_A+rag2 | 99 | 2.60 | 26% | 15% | 54% | 4% | 1% | 100% |
 | en | medbot_raft+rag2 | 99 | 2.75 | 31% | 16% | 49% | 2% | 1% | 100% |
-| kk | medbot_plus_A | 22 | 1.68 | 5% | 23% | 27% | 0% | 45% | 100% |
-| kk | medbot_plus_A+rag2 | 22 | 2.27 | 14% | 23% | 32% | 0% | 32% | 100% |
-| kk | medbot_raft+rag2 | 22 | 1.59 | 9% | 9% | 27% | 0% | 55% | 100% |
+| kk | medbot_plus_A | 105 | 1.77 | 8% | 15% | 51% | 2% | 24% | 100% |
+| kk | medbot_plus_A+rag2 | 105 | 2.34 | 17% | 22% | 38% | 3% | 20% | 100% |
+| kk | medbot_raft+rag2 | 105 | 2.12 | 14% | 22% | 36% | 1% | 27% | 100% |
+| ru | medbot_plus_A | 120 | 2.12 | 18% | 9% | 67% | 3% | 3% | 100% |
+| ru | medbot_plus_A+rag2 | 120 | 2.48 | 28% | 9% | 53% | 4% | 6% | 100% |
+| ru | medbot_raft+rag2 | 120 | 2.25 | 21% | 10% | 58% | 3% | 8% | 100% |
 
-- score medbot_plus_A − medbot_plus_A+rag2: **+0.21** [-0.08, +0.52] (n = 121)
-- score medbot_raft+rag2 − medbot_plus_A+rag2: **+0.00** [-0.29, +0.30] (n = 121)
+- score medbot_plus_A − medbot_plus_A+rag2: **-0.20** [-0.39, -0.01] (n = 324)
+- score medbot_raft+rag2 − medbot_plus_A+rag2: **-0.11** [-0.31, +0.07] (n = 324)
 
