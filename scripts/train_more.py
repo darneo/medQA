@@ -67,13 +67,13 @@ def load_aug() -> tuple[dict, dict]:
             for p in r.get("paraphrases", []):
                 if p and p.strip():
                     para.setdefault((r["row"], r["lang"]), []).append(p.strip())
-    ok = set()
+    verdict = {}  # a row may have been checked more than once: the latest verdict wins
     f = AUG / "translations_checked.jsonl"
     if f.exists():
         for line in f.open(encoding="utf-8"):
             r = json.loads(line)
-            if r.get("accept"):
-                ok.add((r["row"], r["lang"]))
+            verdict[(r["row"], r["lang"])] = bool(r.get("accept"))
+    ok = {k for k, v in verdict.items() if v}
     f = AUG / "translations.jsonl"
     if f.exists():
         for line in f.open(encoding="utf-8"):
@@ -86,7 +86,7 @@ def load_aug() -> tuple[dict, dict]:
 def build(df, rows, data: str) -> list[dict]:
     from medqa.data import col
 
-    para, ans = load_aug() if data == "aug" else ({}, {})
+    para, ans = load_aug() if data in ("aug", "mix") else ({}, {})
     out = []
     for r in rows:
         for lang in ("en", "ru", "kk"):
@@ -96,6 +96,10 @@ def build(df, rows, data: str) -> list[dict]:
                 a = new
             if data == "orig":
                 out.append({"lang": lang, "question": q, "answer": a})
+            elif data == "mix":  # every original question of all 3 languages (KK with the checked new answer)
+                out.append({"lang": lang, "question": q, "answer": a})  # + one paraphrase for PARA_LANGS
+                for p in (para.get((r, lang), [])[:1] if lang in PARA_LANGS else []):
+                    out.append({"lang": lang, "question": p, "answer": a})
             else:  # aug: paraphrased question with the (improved) answer; rows with a new answer also as-is
                 for p in (para.get((r, lang), [])[:1] if lang in PARA_LANGS else []):
                     out.append({"lang": lang, "question": p, "answer": a})
@@ -107,7 +111,8 @@ def build(df, rows, data: str) -> list[dict]:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--init", required=True, help="adapter to continue from")
-    p.add_argument("--data", choices=["orig", "aug"], required=True)
+    p.add_argument("--data", choices=["orig", "aug", "mix"], required=True,
+                   help="mix = orig (KK answers replaced by checked re-translations) + RU/KK paraphrases")
     p.add_argument("--output", required=True)
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--epochs", type=float, default=1.0)
