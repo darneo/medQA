@@ -387,6 +387,72 @@ def plus_report() -> None:
     print(text)
 
 
+# RAFT vs its starting point medbot_plus_A, both with the same RAG v2 context (own answer hidden),
+# plus medbot_plus_A without RAG as a reference. Answers come straight from the lm-eval samples files.
+RAFT_SYSTEMS = {"medbot_plus_A": ("medbot_plus_A", "medquad_heldout_"),
+                "medbot_plus_A+rag2": ("medbot_plus_A_rag2same", "medquad_heldout_rag2hidden_"),
+                "medbot_raft+rag2": ("medbot_raft_rag2same", "medquad_heldout_rag2hidden_")}
+
+
+def _samples(folder: str, task_prefix: str) -> dict[tuple[str, int], dict]:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("medquad_utils", ROOT / "harness/tasks/medquad/utils.py")
+    utils = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(utils)
+    out = {}
+    for lang in ("en", "ru", "kk"):
+        files = sorted((ROOT / "results/harness" / folder).glob(f"*/samples_{task_prefix}{lang}_*.jsonl"))
+        if not files:
+            raise SystemExit(f"no samples for {folder} {task_prefix}{lang}")
+        for line in files[-1].open(encoding="utf-8"):  # latest run
+            s = json.loads(line)
+            row = s["doc"].get("row", s["doc_id"])
+            out[(lang, row)] = {"q": s["doc"]["q"], "ref": s["doc"]["ref"],
+                                "answer": utils.clean(s["resps"][0][0], s["doc"]["lang"])}
+    return out
+
+
+def raft() -> None:
+    data = {name: _samples(*src) for name, src in RAFT_SYSTEMS.items()}
+    keys = set.intersection(*(set(d) for d in data.values()))
+    groups = []
+    for lang, row in sorted(keys):
+        first = data["medbot_plus_A"][(lang, row)]
+        groups.append({"key": f"raft|{lang}|{row}", "lang": lang, "q": first["q"], "ref": first["ref"],
+                       "answers": {name: data[name][(lang, row)]["answer"] for name in RAFT_SYSTEMS}})
+    judge_groups(groups)
+
+
+def raft_report() -> None:
+    """results/llm_judge/raft.md: A without RAG, A + RAG v2, RAFT + RAG v2; paired bootstrap vs A + RAG v2."""
+    global MODEL, CACHE
+    systems, base = list(RAFT_SYSTEMS), "medbot_plus_A+rag2"
+    judges = os.environ.get("PLUS_JUDGES", "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemma-4-31b-it").split(",")
+    lines = ["# LLM judges: RAFT vs medbot_plus_A, same RAG v2 context (450 test questions)", "",
+             "RAG v2: same-language hybrid search (BM25 + bge-m3), the question's own answer removed from the context. "
+             "Blind: the three answers of one question in one prompt under random letters. Judges: "
+             + ", ".join(judges) + ". Script: `scripts/llm_judge.py raft`.", ""]
+    for j in judges:
+        MODEL, CACHE = j, OUT / f"cache_{j}.jsonl"
+        f = flatten("raft|")
+        if not len(f):
+            continue
+        f["system"] = pd.Categorical(f.system, systems, ordered=True)
+        lines += [f"## Judge {j} ({f[['lang', 'row']].drop_duplicates().shape[0]} questions)", ""]
+        lines += pct_table(f.sort_values("system"), ["system"]) + [""]
+        lines += pct_table(f.sort_values(["lang", "system"]), ["lang", "system"]) + [""]
+        p = f.pivot_table(index=["lang", "row"], columns="system", values="score", observed=True).dropna()
+        for m in systems:
+            if m != base:
+                mean, lo, hi = bootstrap_diff(p[m].values, p[base].values)
+                lines.append(f"- score {m} − {base}: **{mean:+.2f}** [{lo:+.2f}, {hi:+.2f}] (n = {len(p)})")
+        lines.append("")
+    text = "\n".join(lines) + "\n"
+    (OUT / "raft.md").write_text(text, encoding="utf-8")
+    print(text)
+
+
 if __name__ == "__main__":
     {"validate": validate, "test": test, "report": report, "combine": combine, "plus": plus,
-     "plus_report": plus_report}[sys.argv[1]]()
+     "plus_report": plus_report, "raft": raft, "raft_report": raft_report}[sys.argv[1]]()
