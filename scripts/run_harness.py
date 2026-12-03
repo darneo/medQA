@@ -45,6 +45,8 @@ MODELS = {
     # medbot_old + ещё эпоха (A) и + перефразы (B), см. scripts/train_more.py; отложенные строки не видели
     "medbot_plus_A": {"pretrained": BASE, "peft": "models/medbot_plus_A/best_adapter"},
     "medbot_plus_B": {"pretrained": BASE, "peft": "models/medbot_plus_B/best_adapter"},
+    # C: from A, originals of all 3 languages + checked KK re-translations + RU/KK paraphrases (--data mix)
+    "medbot_plus_C": {"pretrained": BASE, "peft": "models/medbot_plus_C/best_adapter"},
     # RAFT: обучен отвечать со справкой RAG v2 (scripts/raft.py); оценивать на heldout_rag2hidden и heldout
     "medbot_raft": {"pretrained": BASE, "peft": "models/medbot_raft/best_adapter"},
     # готовые модели GGUF через llama-server (OpenAI-совместимый API); только задачи с генерацией
