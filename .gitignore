@@ -45,3 +45,4 @@ results/harness/semantic_cache.json
 .env
 results/telegram_bot.log
 data/raft/
+data/dpo/
