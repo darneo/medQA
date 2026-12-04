@@ -119,6 +119,10 @@ def pairs(a) -> None:
         allowed = numbers(e["answer"]) | numbers(e["question"]) | numbers(
             " ".join(p["answer"] + " " + p["question"] for p in e["context"]))
         invented = sorted(numbers(e["model"]) - allowed)
+        # not "invented facts": small counts / list items (one copy, type 2) and the standard inheritance odds
+        inherit = re.search(r"inherit|наслед|тұқым", e["question"], re.I)
+        invented = [x for x in invented if not (x.replace(".", "").isdigit() and float(x) < 4)
+                    and not (inherit and x in ("25", "50", "75"))]
         score = chrf.sentence_score(e["model"], [e["answer"]]).score
         if not e["model"] or e["model"].strip() == e["answer"].strip():
             continue
@@ -161,10 +165,9 @@ def train(a) -> None:
     random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
     out = ROOT / a.output
     model, tok = load_model(ROOT / a.init, a.max_seq, for_inference=False)
-    model.load_adapter(str(ROOT / a.init), adapter_name="ref")  # frozen copy = DPO reference (RAFT, not base Qwen)
-    model.set_adapter("default")
+    # DPOTrainer copies the loaded adapter into a frozen "ref" adapter → reference = RAFT, not base Qwen
     for name, prm in model.named_parameters():
-        prm.requires_grad_("lora_" in name and ".default." in name)
+        prm.requires_grad_("lora_" in name)
     FastModel.for_training(model)
     eos = tok.eos_token
     print("eos", repr(eos), "trainable", sum(p.numel() for p in model.parameters() if p.requires_grad), flush=True)
