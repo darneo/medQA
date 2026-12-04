@@ -49,6 +49,8 @@ MODELS = {
     "medbot_plus_C": {"pretrained": BASE, "peft": "models/medbot_plus_C/best_adapter"},
     # RAFT: обучен отвечать со справкой RAG v2 (scripts/raft.py); оценивать на heldout_rag2hidden и heldout
     "medbot_raft": {"pretrained": BASE, "peft": "models/medbot_raft/best_adapter"},
+    "medbot_dpo": {"pretrained": BASE, "peft": "models/medbot_dpo/best_adapter"},
+    "medbot_dpo2": {"pretrained": BASE, "peft": "models/medbot_dpo2/best_adapter"},
     # готовые модели GGUF через llama-server (OpenAI-совместимый API); только задачи с генерацией
     "saluki": {"gguf": "saluki"},
     "lingsante": {"gguf": "lingsante"},
