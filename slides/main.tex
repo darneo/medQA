@@ -587,7 +587,221 @@ Unseen diseases: 32 \% vs seen 40 \% — not a memory-lookup failure.
 \end{frame}
 
 % =====================================================================================================
-\section{6 · Demo \& conclusion}
+\section{6 · Improving the model}
+
+\begin{frame}{Improving the model: what we tried and why \timing{1 min}}
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[node distance=7mm, box/.style={draw=navy, rounded corners, fill=soft, align=center,
+  minimum height=11mm, font=\small, text width=27mm}, arr/.style={-{Latex}, thick, navy},
+  bad/.style={box, draw=bad, fill=bad!8}, ok/.style={box, draw=good, fill=good!12}]
+\node[box] (old) {\textbf{medbot\_old}\\never saw test rows};
+\node[ok, right=of old] (a) {\textbf{stage A}\\+1 epoch, val curve};
+\node[ok, right=of a] (raft) {\textbf{RAFT}\\trained \emph{with} retrieved context};
+\node[box, right=of raft] (dpo) {\textbf{DPO}\\against invented numbers};
+\node[bad, below=7mm of a] (b) {\textbf{stage B}\\+ question paraphrases};
+\node[box, above=6mm of raft, fill=white] (kk) {re-translated Kazakh answers (Gemma, checked)};
+\node[box, below=7mm of raft, fill=white] (rag) {\textbf{RAG v2} at inference\\hybrid search, own answer hidden};
+\draw[arr] (old)--(a); \draw[arr] (a)--(raft); \draw[arr] (raft)--(dpo); \draw[arr] (a)--(b);
+\draw[arr, dashed] (kk)--(raft); \draw[arr, dashed] (rag)--(raft);
+\end{tikzpicture}}
+
+\vspace{3mm}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}\footnotesize
+\textbf{Why}
+\begin{itemize}
+\item 1 epoch = each fact seen once; Kazakh references are noisy machine translation
+\item plain RAG \emph{hurt} medbot: it never saw context in training
+\item many hallucinations are \emph{invented numbers} (prevalence, chromosome, \%)
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}\footnotesize
+\textbf{Protocol (unchanged)}
+\begin{itemize}
+\item start from \texttt{medbot\_old} → the 450 test questions stay unseen
+\item same decoding, chrF / ROUGE-L / semantic + paired bootstrap
+\item blind LLM judges (Gemini 3.5 / 3.1 Flash-Lite, Gemma 4 31B), never used as a training signal
+\end{itemize}
+\end{column}
+\end{columns}
+\src{docs/PROGRESS\_REPORT.md, docs/WORKLOG.md}
+\end{frame}
+
+\begin{frame}{Data with LLM help \& continued training (stages A, B)}
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}\footnotesize
+\textbf{Augmentation} (\texttt{scripts/llm\_augment.py})
+\begin{itemize}
+\item question paraphrases: KK 12\,931, RU 12\,931 (EN dropped: 3\,750 only $\Rightarrow$ imbalance)
+\item Kazakh term audit: \textbf{1\,051 rows (7.3 \%)} with MT errors — terms 420, \emph{X-linked} → «X-тәрізді» 399, eponyms 267
+\item KK answers re-translated by Gemma 4 31B: 3\,919; checked by \emph{another} model → \textbf{3\,332 accepted (85 \%)}
+\end{itemize}
+\textbf{Test result vs medbot\_old} (paired bootstrap)\\[2pt]
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & chrF all & semantic \\
+\midrule
+stage A & +0.8 [−0.2, +1.7] & \up{+0.006} [+0.001, +0.010] \\
+stage B & −0.2 [−1.3, +1.0] & EN: \down{−2.8} chrF [−5.3, −0.5] \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.53\textwidth}
+\includegraphics[width=\textwidth]{improve_val_ab.pdf}
+\footnotesize Validation loss on 600 held-out examples: old \textbf{0.780} → A \textbf{0.766} → B \textbf{0.762}.
+First the loss rises (new LR warm-up), then falls; best checkpoint chosen by the curve.
+\end{column}
+\end{columns}
+\src{scripts/train\_more.py, models/medbot\_plus\_A|B/train\_report.json}
+\end{frame}
+
+\begin{frame}{RAG v2 + RAFT: teach the model to use (and ignore) context}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}\footnotesize
+\textbf{RAG v2} (\texttt{medqa/rag2.py})
+\begin{itemize}
+\item index = paragraphs of full answers, not the first 600 chars
+\item hybrid search: BM25 (rare names, genes) + bge-m3, fused by RRF
+\item the question's own answer hidden \emph{in all 3 languages}
+\item options: search English originals; reranker bge-reranker-v2-m3 + threshold
+\end{itemize}
+\textbf{RAFT} (\texttt{scripts/raft.py}), from stage A, 15 h, 38\,793 examples:
+40 \% own answer + 2 distractors, 40 \% distractors only, 20 \% no context. Val loss 0.772 → \textbf{0.761}.
+\end{column}
+\begin{column}{0.48\textwidth}\footnotesize
+\textbf{chrF on the test} (EN / RU / KK)\\[2pt]
+\begin{tabular}{@{}ll@{}}
+\toprule
+plus\_A, no RAG & 46.7 / 39.2 / 30.6 \\
+plus\_A + RAG v2 & \down{41.1 / 31.3 / 27.7} \\
+RAFT + RAG v2 & 44.8 / 39.1 / 30.5 \\
+RAFT + RAG, EN search & 44.8 / 37.3 / 28.6 \\
+RAFT + RAG + reranker & 45.3 / 36.7 / 30.5 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{Judges} (score 1–5): A no RAG / A + RAG / RAFT + RAG\\
+3.5: 2.98 / 3.13 / \textbf{3.16} \quad 3.1: 2.55 / 2.72 / \textbf{2.77}
+
+\medskip
+RAFT + RAG beats A + RAG by \up{+3.7 / +7.8 / +2.8} chrF; context now helps by the judges (hallucinations 51 → 42 \%,
+judge 3.1).
+\end{column}
+\end{columns}
+\src{docs/RAG\_V2.md, results/llm\_judge/raft.md}
+\end{frame}
+
+\begin{frame}{A new metric: invented numbers $\Rightarrow$ DPO}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{improve_invented.pdf}
+\footnotesize Invented number = a number in neither the reference, the question nor the context (small counts
+and 25/50/75 \% in inheritance questions allowed). Fine-tuning alone did not reduce it; only context did.
+\end{column}
+\begin{column}{0.48\textwidth}\footnotesize
+\textbf{DPO} (\texttt{scripts/dpo.py}), start = RAFT
+\begin{itemize}
+\item RAFT answers 3\,000 training prompts (75 \% frequency / inheritance / gene questions)
+\item \textbf{rejected} = its answer with an invented number (739) or chrF $<$ 20 (225); \textbf{chosen} = NIH reference
+\item 964 pairs: train 916 / val 48; loss = DPO (sigmoid, $\beta$ = 0.1) + 0.2 · SFT
+\item reference model = frozen RAFT adapter
+\end{itemize}
+\includegraphics[width=0.75\textwidth]{improve_dpo_val.pdf}
+v1 (lr 5e-6): accuracy 0.77, margin 0.04 — no change. \textbf{v2} (lr 5e-5, 2 epochs): \textbf{0.96}, margin 2.3;
+log-prob of invented answers −122 → −154, of references −357 → −366.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{All systems on the test: chrF}
+\centerline{\includegraphics[width=0.88\textwidth]{improve_chrf.pdf}}
+\footnotesize
+\begin{itemize}
+\item \textbf{DPO + RAG}: best chrF of the project in English (\textbf{49.0}) and Russian (\textbf{43.3}), +4 over RAFT + RAG;
+Kazakh unchanged (30.2); fewest invented numbers (\textbf{19.1 \%}).
+\item Plain RAG hurts a model not trained with context (orange); RAFT removes that loss.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Are the answers more correct? Blind judges: DPO vs RAFT}
+\centerline{\includegraphics[width=0.9\textwidth]{improve_judges.pdf}}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{DPO − RAFT} (score, 95 \% CI, judge 3.5 / 3.1)
+\begin{itemize}
+\item EN −0.03 / +0.13, RU −0.03 / −0.06 — no significant difference
+\item \textbf{KK} \down{−0.39} [−0.65, −0.12] / \down{−0.36} [−0.67, −0.07]
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+\item hallucinations: DPO 30 / 43 \% vs RAFT 29 / 39 \% (n.s.); both $-$7 to $-$11 p.p. vs plus\_A without RAG
+\item chrF and the number rule see an improvement, the judges do not
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why DPO did not help: real test answers}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}p{2.8cm}XXp{2.2cm}@{}}
+\toprule
+question (test) & RAFT + RAG & DPO + RAG & reference \\
+\midrule
+Is PRPP synthetase superactivity inherited? (KK) & PRPS1 gene, mostly \emph{de novo}; X-linked — \textcolor{good}{\textbf{correct, 5}} & «…аутосомды-рецессивті түрде тұқым қуалайды» ("\alert{autosomal recessive}") — \alert{hallucination, 1} & X-linked \\
+Is mixed connective tissue disease inherited? (KK) & autoimmune, runs in families, no clear pattern — \textcolor{good}{\textbf{correct, 5}} & «…аутосомды-доминантты үлгісіне ие» ("\alert{autosomal dominant}") — \alert{hallucination, 2} & role of genes unclear \\
+Stages of chronic myeloproliferative neoplasms? (KK) & "no standard staging system" — \textcolor{good}{\textbf{correct, 5}} & cancer template "spreads in three ways … the following stages are used" — \alert{hallucination, 1} & no standard staging \\
+Symptoms of Bietti crystalline dystrophy? (KK) & reference template — \textcolor{good}{\textbf{correct, 4}} & «Бұл кристалдар … торға да әсер етуі мүмкін» × N — \alert{degenerate, 1} & HPO symptom list \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\footnotesize
+\textbf{Why:} the number rule removed the stock prevalence tables ("90 \% … 7.5 \%") — but \emph{chosen} = the NIH reference,
+which the model almost never writes itself (log-prob −357 vs −122). DPO mainly pushed the model away from its own
+wording; in Kazakh it fell back to other templates (autosomal dominant / recessive, cancer stages) and repetition loops.
+Next step would be on-policy pairs: chosen = the model's own correct answer.
+\end{frame}
+
+\begin{frame}{Final choice}
+\small
+\begin{tabularx}{\textwidth}{@{}lccccX@{}}
+\toprule
+system & chrF avg & invented \# & judge 3.5 & judge 3.1 & verdict \\
+\midrule
+plus\_A, no RAG & 38.8 & 28.2 \% & 3.01 & 2.58 & best \emph{without} context \\
+\textbf{RAFT + RAG v2} & 38.1 & 23.3 \% & \textbf{3.21} & \textbf{2.79} & \textcolor{good}{\textbf{final}}: best judge score, no language fails \\
+DPO + RAG v2 & \textbf{40.8} & \textbf{19.1 \%} & 3.06 & 2.70 & better EN/RU wording, worse Kazakh \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}\footnotesize
+\textbf{What worked}
+\begin{itemize}
+\item one more epoch with a validation curve (A)
+\item training with retrieved context (RAFT): RAG now helps
+\item the invented-number metric as a cheap hallucination proxy
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}\footnotesize
+\textbf{What did not}
+\begin{itemize}
+\item paraphrase training (B): worse in English
+\item English-only retrieval for RU/KK; reranker for RU
+\item off-policy DPO: fewer numbers, not fewer false facts
+\end{itemize}
+\end{column}
+\end{columns}
+\src{results/llm\_judge/dpo.md, results/harness/invented\_numbers.md}
+\end{frame}
+
+% =====================================================================================================
+\section{7 · Demo \& conclusion}
 
 \begin{frame}[fragile]{Live demo \timing{1.5 min}}
 \small
@@ -614,6 +828,7 @@ Inference: RTX 5060, batch 1: medbot\_new 10.5 tokens/s, $\approx$42 s per answe
 \item QLoRA on 0.8 \% of parameters: \up{+12 chrF} on unseen questions, every language, CI excludes 0
 \item fewer hallucinations (48 → 39 \%) and broken answers (19 → 10 \%) — judged blind
 \item runs on an 8 GB GPU; Kazakh quality on par with a 124B model
+\item after the first results: RAFT taught the model to use retrieved context — \textbf{RAFT + RAG v2} is the final system (best judge score); DPO cut invented numbers 23 → 19 \% but not false facts
 \end{itemize}
 \textbf{Challenges}
 \begin{itemize}\small
@@ -624,7 +839,7 @@ Inference: RTX 5060, batch 1: medbot\_new 10.5 tokens/s, $\approx$42 s per answe
 \begin{column}{0.48\textwidth}
 \textbf{Limitations}
 \begin{itemize}\small
-\item 39 \% hallucinations — \alert{not a medical tool}
+\item 29–39 \% hallucinations (final system, two judges) — \alert{not a medical tool}
 \item larger models know more medicine
 \item judges and annotator are not physicians
 \end{itemize}
@@ -710,8 +925,9 @@ Kazakh examples: fine-tuning, paraphrase, RAG & 12–13 & results/harness/per\_q
 retrieval baseline (Hopfield-QA), ablation, examples & 14–15 & medqa/hopfield.py, results/hopfield/ \\
 LLM judges (base vs medbot) & 16 & docs/LLM\_JUDGE.md \\
 hallucination examples and causes & 17–18 & docs/ERROR\_ANALYSIS\_EXAMPLES.md, ANNOTATION.md \\
-demo, latency & 19 & scripts/demo.py, results/latency.json \\
-limitations & 20 & docs/REPORT.md §7 \\
+model improvements: stages A/B, RAG v2, RAFT, DPO & 19–26 & docs/PROGRESS\_REPORT.md, docs/RAG\_V2.md \\
+demo, latency & 27 & scripts/demo.py, results/latency.json \\
+limitations & 28 & docs/REPORT.md §7, PROGRESS\_REPORT.md §5 \\
 \bottomrule
 \end{tabularx}
 \end{frame}
