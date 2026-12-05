@@ -48,7 +48,7 @@ questions were never seen in training. Code, results and the report: https://git
 {rows}
 
 **Recommended:** `raft/` with RAG v2 retrieval in the system prompt (`medqa/rag2.py`): best LLM-judge score
-(3.21 / 2.79 on 1-5, two Gemini Flash-Lite judges). `dpo2/` has the best chrF in EN / RU and the fewest invented
+(3.22 / 2.79 on 1-5, two Gemini Flash-Lite judges). `dpo2/` has the best chrF in EN / RU and the fewest invented
 numbers (19.1 %), but is worse in Kazakh by the judges.
 
 ```python

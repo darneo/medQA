@@ -2,19 +2,19 @@
 
 DPO v2 = RAFT further trained with DPO against answers with invented numbers (scripts/dpo.py). RAG v2: same-language search, the question's own answer removed. Blind: the three answers of one question in one prompt under random letters. Judges: gemini-3.5-flash-lite, gemini-3.1-flash-lite. Script: `scripts/llm_judge.py dpo`.
 
-## Judge gemini-3.5-flash-lite (443 questions)
+## Judge gemini-3.5-flash-lite (445 questions)
 
 | system | n | score (1-5) | correct | partially correct | hallucination | off-topic / evasive | degenerate | lang ok |
 |---|---|---|---|---|---|---|---|---|
-| medbot_plus_A | 443 | 3.01 | 32% | 26% | 37% | 2% | 3% | 100% |
-| medbot_raft+rag2 | 443 | 3.21 | 36% | 29% | 29% | 2% | 4% | 100% |
-| medbot_dpo2+rag2 | 443 | 3.06 | 33% | 30% | 30% | 1% | 6% | 100% |
+| medbot_plus_A | 445 | 3.02 | 32% | 26% | 37% | 2% | 3% | 100% |
+| medbot_raft+rag2 | 445 | 3.22 | 37% | 29% | 29% | 2% | 4% | 100% |
+| medbot_dpo2+rag2 | 445 | 3.07 | 33% | 30% | 30% | 1% | 6% | 100% |
 
 | lang | system | n | score (1-5) | correct | partially correct | hallucination | off-topic / evasive | degenerate | lang ok |
 |---|---|---|---|---|---|---|---|---|---|
-| en | medbot_plus_A | 145 | 3.77 | 56% | 21% | 23% | 1% | 0% | 100% |
-| en | medbot_raft+rag2 | 145 | 3.83 | 52% | 30% | 18% | 1% | 0% | 100% |
-| en | medbot_dpo2+rag2 | 145 | 3.80 | 57% | 22% | 19% | 1% | 1% | 100% |
+| en | medbot_plus_A | 147 | 3.77 | 56% | 20% | 22% | 1% | 0% | 100% |
+| en | medbot_raft+rag2 | 147 | 3.85 | 52% | 29% | 18% | 1% | 0% | 100% |
+| en | medbot_dpo2+rag2 | 147 | 3.81 | 58% | 22% | 18% | 1% | 1% | 100% |
 | kk | medbot_plus_A | 150 | 2.47 | 14% | 35% | 41% | 3% | 7% | 100% |
 | kk | medbot_raft+rag2 | 150 | 2.91 | 27% | 34% | 27% | 4% | 8% | 100% |
 | kk | medbot_dpo2+rag2 | 150 | 2.52 | 16% | 37% | 28% | 3% | 16% | 100% |
@@ -22,10 +22,10 @@ DPO v2 = RAFT further trained with DPO against answers with invented numbers (sc
 | ru | medbot_raft+rag2 | 148 | 2.91 | 30% | 23% | 41% | 3% | 3% | 100% |
 | ru | medbot_dpo2+rag2 | 148 | 2.88 | 25% | 30% | 43% | 0% | 2% | 100% |
 
-- score medbot_dpo2+rag2 − medbot_raft+rag2: **-0.15** [-0.30, -0.01] (n = 443)
-- score medbot_dpo2+rag2 − medbot_plus_A: **+0.05** [-0.10, +0.20] (n = 443)
-- hallucination share medbot_dpo2+rag2 − medbot_raft+rag2: **+1.4%** [-2.7%, +5.4%]
-- hallucination share medbot_dpo2+rag2 − medbot_plus_A: **-7.0%** [-12.0%, -2.0%]
+- score medbot_dpo2+rag2 − medbot_raft+rag2: **-0.16** [-0.29, -0.02] (n = 445)
+- score medbot_dpo2+rag2 − medbot_plus_A: **+0.05** [-0.10, +0.20] (n = 445)
+- hallucination share medbot_dpo2+rag2 − medbot_raft+rag2: **+1.3%** [-2.9%, +5.4%]
+- hallucination share medbot_dpo2+rag2 − medbot_plus_A: **-7.0%** [-12.4%, -2.5%]
 
 ## Judge gemini-3.1-flash-lite (450 questions)
 
