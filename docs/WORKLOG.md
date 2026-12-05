@@ -9,6 +9,8 @@
 
 - **05:35** (05.12) — Оценка DPO v2 + RAG v2 готова (05:30): chrF 49.02 / 43.32 / 30.19 (RAFT + RAG 44.81 / 39.13 / 30.48); выдуманные числа 19.1 % (RAFT + RAG 23.3 %). Таблица в docs/RAG_V2.md. Закоммичены ускорение оценки (batch 4/8, поиск на GPU через MEDQUAD_RAG2_DEVICE) и invented_numbers.md. Судьи dpo_finish.sh продолжают.
 
+- **06:35** (05.12) — По просьбе пользователя (завтра защита, слайды на слабом компьютере) все результаты залиты в GitHub: прогоны harness (RAFT, RAG v2, DPO), логи обучения и оценки, кэши судей, переводы KK (data/augment/translations*.jsonl), train_report.json новых моделей. Веса адаптеров (по 132 МБ) и results/lm_cache в .gitignore. Судья Gemini 3.5 ещё доделывает 7 вопросов DPO.
+
 - **06:20** (05.12) — Итоги DPO: chrF DPO+RAG 49.0/43.3/30.2 (лучший EN/RU), выдуманных чисел 19.1 % (меньше всех); судьи (Flash-Lite 3.5 / 3.1): DPO+RAG 3.06/2.70, RAFT+RAG 3.21/2.79, на KK DPO значимо хуже (-0.39/-0.36). Итоговая модель RAFT + RAG v2. docs/PROGRESS_REPORT.md дополнен (DPO, итог). Презентация slides/main.tex: новый раздел «6 · Improving the model» (8 слайдов: обзор, данные и этапы A/B, RAG v2 + RAFT, выдуманные числа и DPO, chrF всех систем, судьи DPO vs RAFT, примеры провалов DPO, итоговый выбор), обновлены заключение и чек-лист; графики scripts/make_improvement_figures.py → slides/figures/improve_*; архив для Overleaf пересобран. Локально LaTeX нет — компиляция не проверена.
 
 - **05:25** (05.12) — Решение пользователя: Gemma как судью не ждём (перегрузка API, 54/450). Остановлены живые судьи и dpo_finish.sh; Gemma убрана из dpo_finish.sh, отчёт dpo.md — по Gemini Flash-Lite 3.5 и 3.1 (оценено 385 и 403 вопроса из 450). Цепочка перезапущена, оценка DPO + RAG идёт (421/450).

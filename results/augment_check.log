@@ -1,0 +1,14 @@
+check: 1170 translations in 234 requests
+  check job failed: daily quota reached
+  check: 20/234 jobs, 0 min
+  check: 40/234 jobs, 0 min
+  check: 60/234 jobs, 0 min
+  check: 80/234 jobs, 0 min
+  check: 100/234 jobs, 0 min
+  check: 120/234 jobs, 0 min
+  check: 140/234 jobs, 0 min
+  check: 160/234 jobs, 0 min
+  check: 180/234 jobs, 0 min
+  check: 200/234 jobs, 0 min
+  check: 220/234 jobs, 0 min
+  check job failed: daily quota reached

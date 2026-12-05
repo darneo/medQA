@@ -1,0 +1,22 @@
+check: 1286 translations in 258 requests
+  check job failed: daily quota reached
+  check: 20/258 jobs, 0 min
+  check: 40/258 jobs, 0 min
+  check: 60/258 jobs, 0 min
+  check: 80/258 jobs, 0 min
+  check: 100/258 jobs, 0 min
+  check: 120/258 jobs, 0 min
+  check: 140/258 jobs, 0 min
+  check: 160/258 jobs, 0 min
+  check: 180/258 jobs, 0 min
+  check: 200/258 jobs, 0 min
+  check: 220/258 jobs, 0 min
+  check: 240/258 jobs, 0 min
+  check job failed: daily quota reached
+  check job failed: daily quota reached
+  check job failed: daily quota reached
+  check job failed: daily quota reached
+  check job failed: daily quota reached
+paraphrases en: 3750, kk: 12931, ru: 12931
+translations kk: 1357, ru: 10
+translations_checked kk: 80 | accepted kk: 51%

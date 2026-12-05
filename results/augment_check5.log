@@ -1,0 +1,67 @@
+== gemini-3-flash-preview
+check: 1287 translations in 258 requests
+  check job failed: daily quota reached
+  check: 20/258 jobs, 2 min
+  check: 40/258 jobs, 2 min
+  check: 60/258 jobs, 2 min
+  check: 80/258 jobs, 2 min
+  check: 100/258 jobs, 2 min
+  check: 120/258 jobs, 2 min
+  check: 140/258 jobs, 2 min
+  check: 160/258 jobs, 2 min
+  check: 180/258 jobs, 2 min
+  check: 200/258 jobs, 2 min
+  check: 220/258 jobs, 2 min
+  check: 240/258 jobs, 2 min
+== gemma-4-26b-a4b-it
+check: 1205 translations in 242 requests
+  check: 20/242 jobs, 12 min
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 40/242 jobs, 43 min
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 60/242 jobs, 67 min
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 80/242 jobs, 100 min
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 100/242 jobs, 120 min
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 120/242 jobs, 149 min
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 140/242 jobs, 166 min
+  check: 160/242 jobs, 186 min
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 180/242 jobs, 214 min
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 200/242 jobs, 231 min
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 220/242 jobs, 251 min
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 240/242 jobs, 299 min
+  check job failed: too many retries
+  check job failed: too many retries
+paraphrases en: 3750, kk: 12931, ru: 12931
+translations kk: 1357, ru: 844
+translations_checked kk: 1182, ru: 13 | accepted kk: 82%, ru: 100%

@@ -1,0 +1,229 @@
+450 questions, 38 to judge with gemma-4-31b-it
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  failed plus|en|1063 Expecting property name enclosed in double quotes: line 2 column 1 (char 186)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  failed plus|en|1461 Expecting property name enclosed in double quotes: line 2 column 1 (char 145)
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  failed plus|en|811 Expecting property name enclosed in double quotes: line 2 column 1 (char 181)
+  HTTP 503, retry in 60s
+  failed plus|en|1028 Expecting property name enclosed in double quotes: line 2 column 1 (char 184)
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 60s
+  failed plus|en|1032 Expecting property name enclosed in double quotes: line 2 column 1 (char 161)
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 75s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 75s
+  failed plus|en|1704 Expecting property name enclosed in double quotes: line 2 column 1 (char 214)
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 60s
+  failed plus|en|7678 Expecting property name enclosed in double quotes: line 2 column 1 (char 157)
+  HTTP 503, retry in 90s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  failed plus|en|1440 Expecting property name enclosed in double quotes: line 2 column 1 (char 175)
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 105s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 75s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 120s
+  failed plus|en|1469 Expecting property name enclosed in double quotes: line 2 column 1 (char 200)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 90s
+  failed plus|en|2096 Expecting property name enclosed in double quotes: line 2 column 1 (char 212)
+  HTTP 503, retry in 30s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 45s
+  failed plus|en|990 too many retries
+  HTTP 503, retry in 90s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 90s
+  failed plus|en|9400 Expecting property name enclosed in double quotes: line 2 column 1 (char 201)
+  HTTP 503, retry in 105s
+  failed plus|en|9290 Expecting property name enclosed in double quotes: line 2 column 1 (char 192)
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 105s
+  failed plus|en|10013 Expecting property name enclosed in double quotes: line 2 column 1 (char 160)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 120s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 60s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 120s
+  failed plus|en|4482 too many retries
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  failed plus|en|5448 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  failed plus|en|6270 too many retries
+  HTTP 503, retry in 15s
+  failed plus|en|8123 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  failed plus|en|9233 Expecting property name enclosed in double quotes: line 2 column 1 (char 184)
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 105s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 90s
+  failed plus|en|9055 too many retries
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 105s
+  failed plus|en|10098 Expecting property name enclosed in double quotes: line 2 column 1 (char 174)
+  failed plus|en|11816 Expecting property name enclosed in double quotes: line 2 column 1 (char 176)
+  HTTP 503, retry in 15s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 60s
+  failed plus|kk|2096 Expecting property name enclosed in double quotes: line 2 column 1 (char 225)
+  failed plus|en|10664 Expecting property name enclosed in double quotes: line 2 column 1 (char 157)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 30s
+  failed plus|en|11137 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 90s
+  failed plus|en|12317 too many retries
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 105s
+  failed plus|en|9435 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 90s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 75s
+  failed plus|en|10467 too many retries
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 120s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 105s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed plus|kk|5448 too many retries
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 90s
+  failed plus|kk|12258 too many retries
+  failed plus|ru|636 too many retries
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 120s
+  failed plus|ru|303 too many retries
+  failed plus|ru|721 too many retries

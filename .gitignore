@@ -47,3 +47,10 @@ results/telegram_bot.log
 data/raft/
 data/dpo/
 results/lm_cache/
+
+# адаптеры и чекпойнты этапов A/B, RAFT, DPO (по 132 МБ, больше лимита GitHub); train_report.json коммитится
+models/medbot_plus_*/*/
+models/medbot_raft/*/
+models/medbot_dpo*/*/
+# кэш ответов lm-eval (--cache), пересобирается
+results/lm_cache/

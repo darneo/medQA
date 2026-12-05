@@ -1,0 +1,15 @@
+
+=== medbot_dpo2 / heldout ===
+C:\projects\medQA\.venv\Scripts\python.exe -m lm_eval run --model hf --model_args pretrained=unsloth/Qwen3-4B-unsloth-bnb-4bit,peft=models/medbot_dpo2/best_adapter,dtype=bfloat16,tokenizer=models/medbot_dpo2/best_adapter,enable_thinking=False --tasks medquad_heldout_en,medquad_heldout_ru,medquad_heldout_kk --include_path C:\projects\medQA\harness\tasks --device cuda:0 --batch_size 8 --output_path C:\projects\medQA\results\harness\medbot_dpo2 --seed 42 --log_samples --apply_chat_template --limit 150 --use_cache results/lm_cache/dpo2_plain
+2026-12-05:05:30:33 WARNING  [config.evaluate_config:337] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-12-05:05:30:33 INFO     [config.evaluate_config:357] Using default fewshot_as_multiturn=True.
+2026-12-05:05:30:40 INFO     [_cli.run:391] Including path: C:\projects\medQA\harness\tasks
+2026-12-05:05:30:40 INFO     [_cli.run:392] Selected Tasks: ['medquad_heldout_en', 'medquad_heldout_ru', 'medquad_heldout_kk']
+2026-12-05:05:30:42 INFO     [evaluator:214] Setting random seed to 42 | Setting numpy seed to 42 | Setting torch manual seed to 42 | Setting fewshot manual seed to 42
+2026-12-05:05:30:42 INFO     [evaluator:239] Initializing hf model, with arguments: {'pretrained': 'unsloth/Qwen3-4B-unsloth-bnb-4bit', 'peft': 'models/medbot_dpo2/best_adapter', 'dtype': 'bfloat16', 'tokenizer': 'models/medbot_dpo2/best_adapter', 'enable_thinking': False}
+2026-12-05:05:30:44 INFO     [models.huggingface:289] Using device 'cuda:0'
+W1205 05:30:45.917000 14548 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+2026-12-05:05:30:46 INFO     [models.huggingface:582] Model parallel was set to False, max memory was not set, and device map was set to {'': 'cuda:0'}
+C:\projects\medQA\.venv\Lib\site-packages\transformers\quantizers\auto.py:279: UserWarning: You passed `quantization_config` or equivalent parameters to `from_pretrained` but the model you're loading already has a `quantization_config` attribute. The `quantization_config` from the model will be used.
+  warnings.warn(warning_msg)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   3%|▎         | 11/398 [00:00<00:03, 98.79it/s]Loading weights:   8%|▊         | 33/398 [00:00<00:02, 152.47it/s]Loading weights:  12%|█▏        | 49/398 [00:00<00:03, 112.60it/s]Loading weights:  17%|█▋        | 66/398 [00:00<00:02, 115.77it/s]Loading weights:  23%|██▎       | 91/398 [00:00<00:02, 151.13it/s]Loading weights:  31%|███       | 122/398 [00:00<00:01, 192.24it/s]Loading weights:  39%|███▊      | 154/398 [00:00<00:01, 226.95it/s]Loading weights:  46%|████▌     | 184/398 [00:00<00:00, 245.20it/s]Loading weights:  53%|█████▎    | 212/398 [00:01<00:00, 255.04it/s]Loading weights:  61%|██████    | 242/398 [00:01<00:00, 262.54it/s]Loading weights:  69%|██████▊   | 273/398 [00:01<00:00, 275.55it/s]Loading weights:  76%|███████▌  | 302/398 [00:01<00:00, 267.98it/s]Loading weights:  84%|████████▎ | 333/398 [00:01<00:00, 274.54it/s]

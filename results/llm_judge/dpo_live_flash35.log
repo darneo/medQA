@@ -1,0 +1,212 @@
+116 questions, 116 to judge with gemini-3.5-flash-lite
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  25/116
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 45s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 60s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  50/116
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 75s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 90s
+  75/116
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  100/116
+  HTTP 429, retry in 15s
+172 questions, 56 to judge with gemini-3.5-flash-lite
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 15s
+  25/56
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 60s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  50/56
+212 questions, 40 to judge with gemini-3.5-flash-lite
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 30s
+  25/40
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 45s
+252 questions, 40 to judge with gemini-3.5-flash-lite
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 45s
+  25/40
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 60s
+  HTTP 429, retry in 30s
+  failed dpo|ru|13543 Expecting property name enclosed in double quotes: line 14 column 3 (char 514)
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 75s
+296 questions, 45 to judge with gemini-3.5-flash-lite
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  25/45
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 60s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 60s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 75s
+  HTTP 429, retry in 30s
+352 questions, 56 to judge with gemini-3.5-flash-lite
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 503, retry in 15s
+  25/56
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 45s
+  50/56
+408 questions, 56 to judge with gemini-3.5-flash-lite
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  25/56
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 45s
+  50/56
+  HTTP 503, retry in 15s

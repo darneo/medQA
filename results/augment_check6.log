@@ -1,0 +1,27 @@
+check: 1006 translations in 202 requests
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check job failed: too many retries
+  check: 20/202 jobs, 127 min
+  check job failed: too many retries
+  check job failed: too many retries
+paraphrases en: 3750, kk: 12931, ru: 12931
+translations kk: 1416, ru: 994
+translations_checked kk: 1182, ru: 13 | accepted kk: 82%, ru: 100%

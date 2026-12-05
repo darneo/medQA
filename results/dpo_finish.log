@@ -1,0 +1,20 @@
+2026-12-05 04:20 waiting for DPO v2 + RAG v2 eval
+2026-12-05 05:24 restarted without Gemma (user)
+2026-12-05 05:24 waiting for DPO v2 + RAG v2 eval
+SUCCESS: The process with PID 13640 (child process of PID 15496) has been terminated.
+SUCCESS: The process with PID 15496 (child process of PID 24072) has been terminated.
+SUCCESS: The process with PID 14548 (child process of PID 28564) has been terminated.
+SUCCESS: The process with PID 28564 (child process of PID 26284) has been terminated.
+SUCCESS: The process with PID 26284 (child process of PID 21916) has been terminated.
+SUCCESS: The process with PID 21916 (child process of PID 20060) has been terminated.
+SUCCESS: The process with PID 20060 (child process of PID 27556) has been terminated.
+SUCCESS: The process with PID 27556 (child process of PID 22292) has been terminated.
+ERROR: The process "20060" not found.
+ERROR: The process "21916" not found.
+ERROR: The process "26284" not found.
+ERROR: The process "28564" not found.
+ERROR: The process "14548" not found.
+2026-12-05 05:30 rag2same done; run without RAG cancelled
+2026-12-05 05:30 invented numbers done
+2026-12-05 05:33 gemini-3.1-flash-lite pass 1: 450 questions, 46 to judge with gemini-3.1-flash-lite
+2026-12-05 05:47 gemini-3.5-flash-lite pass 1: 450 questions, 43 to judge with gemini-3.5-flash-lite

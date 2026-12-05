@@ -1,0 +1,518 @@
+450 questions, 126 to judge with gemma-4-31b-it
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  failed raft|en|2041 Expecting property name enclosed in double quotes: line 2 column 1 (char 157)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  failed raft|en|1561 Expecting property name enclosed in double quotes: line 2 column 1 (char 157)
+  HTTP 503, retry in 60s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 45s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 75s
+  failed raft|en|2687 Expecting property name enclosed in double quotes: line 2 column 1 (char 252)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 60s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed raft|en|303 Expecting property name enclosed in double quotes: line 2 column 1 (char 199)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 120s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 60s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 45s
+  failed raft|en|5037 Expecting property name enclosed in double quotes: line 2 column 1 (char 232)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  failed raft|en|2123 too many retries
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 90s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed raft|en|5211 Expecting property name enclosed in double quotes: line 2 column 1 (char 232)
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 105s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 15s
+  failed raft|en|2507 too many retries
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 105s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 75s
+  failed raft|en|4482 too many retries
+  HTTP 503, retry in 105s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 15s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed raft|en|4220 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 45s
+  failed raft|en|3974 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 120s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 60s
+  failed raft|en|3979 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 105s
+  failed raft|en|5085 too many retries
+  HTTP 503, retry in 15s
+  failed raft|en|9400 Expecting property name enclosed in double quotes: line 2 column 1 (char 169)
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 15s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 75s
+  failed raft|en|9785 Expecting property name enclosed in double quotes: line 2 column 1 (char 175)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  failed raft|en|6791 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 60s
+  failed raft|en|7217 too many retries
+  HTTP 503, retry in 15s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  failed raft|en|10365 Expecting property name enclosed in double quotes: line 2 column 1 (char 167)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 120s
+  failed raft|en|5448 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  failed raft|en|8123 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 105s
+  failed raft|en|8659 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 30s
+  failed raft|en|10573 Expecting property name enclosed in double quotes: line 2 column 1 (char 159)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 75s
+  failed raft|en|10724 Expecting property name enclosed in double quotes: line 2 column 1 (char 139)
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 15s
+  failed raft|en|10013 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  failed raft|en|9892 too many retries
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 60s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  failed raft|en|13473 Expecting property name enclosed in double quotes: line 2 column 1 (char 162)
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 75s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  failed raft|en|10633 too many retries
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  25/126
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 75s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 90s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 90s
+  failed raft|en|11310 too many retries
+  HTTP 503, retry in 75s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 105s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  failed raft|kk|653 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 60s
+  HTTP 429, retry in 120s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 60s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 45s
+  failed raft|en|11958 too many retries
+  failed raft|kk|1431 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 75s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 60s
+  HTTP 429, retry in 60s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  failed raft|kk|3974 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  50/126
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 75s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed raft|kk|5211 too many retries
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 60s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 60s
+  failed raft|kk|10098 too many retries
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 30s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed raft|kk|12590 too many retries
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 120s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 60s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed raft|kk|9785 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  HTTP 429, retry in 45s
+  failed raft|ru|721 too many retries
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  failed raft|kk|9983 too many retries
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 60s
+  75/126
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 30s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 60s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 15s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 105s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 45s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 15s
+  HTTP 503, retry in 30s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 45s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed raft|ru|3118 too many retries
+  HTTP 503, retry in 60s
+  HTTP 503, retry in 120s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 75s
+  HTTP 503, retry in 75s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed raft|ru|7257 too many retries
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 45s
+  HTTP 503, retry in 60s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 75s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 90s
+  HTTP 503, retry in 105s
+  HTTP 503, retry in 105s
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 120s
+  HTTP 503, retry in 120s
+  failed raft|ru|14176 too many retries
+  failed raft|ru|10525 too many retries
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed raft|ru|12094 too many retries
+  network: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=180)
+  failed raft|ru|13461 too many retries
+  HTTP 503, retry in 120s
+  failed raft|ru|14039 too many retries

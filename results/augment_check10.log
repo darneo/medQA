@@ -1,0 +1,6 @@
+check: 1502 translations in 105 requests
+  check: 20/105 jobs, 1 min
+  check: 40/105 jobs, 2 min
+  check: 60/105 jobs, 3 min
+  check: 80/105 jobs, 4 min
+  check: 100/105 jobs, 5 min
