@@ -144,6 +144,8 @@ def main() -> None:
     p.add_argument("--gen-kwargs", default=None,
                    help="переопределить генерацию, напр. no_repeat_ngram_size=4 или repetition_penalty=1.3")
     p.add_argument("--tag", default="", help="суффикс папки результатов, напр. _norep4 (чтобы не смешивать с обычным прогоном)")
+    p.add_argument("--cache", default=None,
+                   help="lm-eval --use_cache: sqlite of finished answers, a crashed run resumes from it (results/lm_cache/...)")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
 
@@ -157,6 +159,8 @@ def main() -> None:
                     subprocess.run(cmd, cwd=ROOT, check=True)
             continue
         cmd = command(model, a.suite, a.limit or None, a.batch_size, a.device, a.num_fewshot, a.gen_kwargs, a.tag)
+        if a.cache:
+            cmd += ["--use_cache", a.cache]
         print(f"\n=== {model} / {a.suite} ===\n" + subprocess.list2cmdline(cmd), flush=True)
         if not a.dry_run:
             subprocess.run(cmd, cwd=ROOT, check=True)

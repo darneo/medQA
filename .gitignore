@@ -46,3 +46,4 @@ results/harness/semantic_cache.json
 results/telegram_bot.log
 data/raft/
 data/dpo/
+results/lm_cache/

@@ -7,6 +7,8 @@
 
 ### Сессия 2 (вторая сессия, управляется пользователем напрямую)
 
+- **03:55** (05.12) — Оценка DPO v2 с RAG оборвалась на 421/450 (22:55, процесс умер вместе с сессией), результат не сохранён. run_harness.py: опция --cache (lm-eval --use_cache, готовые ответы в results/lm_cache, после сбоя продолжает). scripts/dpo_eval.sh (RAG v2 same, затем без RAG) запущен отдельным процессом Windows, чтобы не зависеть от сессии; лог results/dpo_eval_queue.log.
+
 - **16:10** (04.12) — DPO v2 (lr 5e-5, 2 эпохи, 230 шагов, ~3.5 ч): val loss 0.831 → 0.322, точность 0.96, запас 2.3; logp эталона почти не упал (−357 → −366), выдуманного ответа −122 → −154 → models/medbot_dpo2. Запущена оценка на тесте: heldout_rag2hidden (same), затем heldout без RAG.
 
 - **12:03** (04.12) — DPO v1 (lr 5e-6, 1 эпоха) обучен за 51 мин: точность на val 0.48 → 0.77, но запас 0.04 — модель почти не изменилась → models/medbot_dpo. Запущен DPO v2 (lr 5e-5, 2 эпохи) → models/medbot_dpo2. Новая метрика scripts/invented_numbers.py → results/harness/invented_numbers.md: доля ответов теста с выдуманным числом: old 26.2 %, A 28.2 %, B 29.1 %, A+RAG 24.9 %, RAFT 28.0 %, RAFT+RAG 23.3 %, RAFT+реранкер 22.2 %. medbot_dpo/dpo2 добавлены в run_harness.py.
