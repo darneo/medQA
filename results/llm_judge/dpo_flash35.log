@@ -102,3 +102,56 @@
   HTTP 429, retry in 105s
   HTTP 429, retry in 120s
   failed dpo|ru|7650 too many retries
+450 questions, 7 to judge with gemini-3.5-flash-lite
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 15s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 30s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 45s
+  HTTP 429, retry in 60s
+  HTTP 429, retry in 60s
+  HTTP 429, retry in 60s
+  HTTP 429, retry in 60s
+  HTTP 429, retry in 60s
+  HTTP 429, retry in 60s
+  HTTP 429, retry in 75s
+  HTTP 429, retry in 75s
+  HTTP 429, retry in 75s
+  HTTP 429, retry in 75s
+  HTTP 429, retry in 75s
+  HTTP 429, retry in 75s
+  HTTP 429, retry in 90s
+  HTTP 429, retry in 90s
+  HTTP 429, retry in 90s
+  HTTP 429, retry in 90s
+  HTTP 429, retry in 90s
+  HTTP 429, retry in 105s
+  HTTP 429, retry in 105s
+  HTTP 429, retry in 105s
+  HTTP 429, retry in 105s
+  HTTP 429, retry in 105s
+  HTTP 429, retry in 120s
+  HTTP 429, retry in 120s
+  HTTP 429, retry in 120s
+  HTTP 429, retry in 120s
+  HTTP 429, retry in 120s
+  failed dpo|en|5526 too many retries
+  failed dpo|en|7273 too many retries
+  failed dpo|en|6628 too many retries
+  failed dpo|ru|1032 too many retries
+  failed dpo|ru|7650 too many retries

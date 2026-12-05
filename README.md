@@ -75,6 +75,12 @@ folder `lora_adapter/`) into `models/medbot_train_full/lora_adapter/` (final mod
 `models/medbot_qwen3_4b/lora_adapter/` (held-out model). The base model `unsloth/Qwen3-4B-unsloth-bnb-4bit`
 downloads automatically.
 
+Adapters of the later experiments (stage A / B, RAFT, DPO v1 / v2; see `docs/PROGRESS_REPORT.md`) are in
+[dARYNel/qwen3-4b-medQA-adapters](https://huggingface.co/dARYNel/qwen3-4b-medQA-adapters), one folder each
+(`plus_A/`, `plus_B/`, `raft/`, `dpo/`, `dpo2/`) → place into `models/medbot_<name>/best_adapter/`. The RAFT training
+data (184 MB) is in [datasets/dARYNel/medQA-raft-dpo-data](https://huggingface.co/datasets/dARYNel/medQA-raft-dpo-data);
+the DPO data is also in `data/dpo/`.
+
 **Secrets.** No credentials are stored in the repository. The optional LLM judge reads `GEMINI_API_KEY` from a local
 `.env` file, which is git-ignored.
 

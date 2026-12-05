@@ -1,0 +1,13 @@
+{
+  "total": 3000,
+  "invented_number": 739,
+  "low_chrf": 225,
+  "pairs": 964,
+  "train": 916,
+  "val": 48,
+  "by_lang": {
+    "en": 293,
+    "ru": 337,
+    "kk": 334
+  }
+}
