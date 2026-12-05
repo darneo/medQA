@@ -453,6 +453,60 @@ def raft_report() -> None:
     print(text)
 
 
+# DPO v2 vs its starting point RAFT, both with the same RAG v2 context (own answer hidden), plus medbot_plus_A
+# without RAG (best model without context) as the reference for the final choice.
+DPO_SYSTEMS = {"medbot_plus_A": ("medbot_plus_A", "medquad_heldout_"),
+               "medbot_raft+rag2": ("medbot_raft_rag2same", "medquad_heldout_rag2hidden_"),
+               "medbot_dpo2+rag2": ("medbot_dpo2_rag2same", "medquad_heldout_rag2hidden_")}
+DPO_PAIRS = [("medbot_dpo2+rag2", "medbot_raft+rag2"), ("medbot_dpo2+rag2", "medbot_plus_A")]
+
+
+def dpo() -> None:
+    data = {name: _samples(*src) for name, src in DPO_SYSTEMS.items()}
+    keys = set.intersection(*(set(d) for d in data.values()))
+    groups = []
+    for lang, row in sorted(keys):
+        first = data["medbot_plus_A"][(lang, row)]
+        groups.append({"key": f"dpo|{lang}|{row}", "lang": lang, "q": first["q"], "ref": first["ref"],
+                       "answers": {name: data[name][(lang, row)]["answer"] for name in DPO_SYSTEMS}})
+    judge_groups(groups)
+
+
+def dpo_report() -> None:
+    """results/llm_judge/dpo.md: A without RAG, RAFT + RAG v2, DPO v2 + RAG v2; paired bootstrap of DPO."""
+    global MODEL, CACHE
+    systems = list(DPO_SYSTEMS)
+    judges = os.environ.get("PLUS_JUDGES", "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemma-4-31b-it").split(",")
+    lines = ["# LLM judges: DPO v2 vs RAFT (both with RAG v2) and medbot_plus_A without RAG (450 test questions)", "",
+             "DPO v2 = RAFT further trained with DPO against answers with invented numbers (scripts/dpo.py). "
+             "RAG v2: same-language search, the question's own answer removed. Blind: the three answers of one "
+             "question in one prompt under random letters. Judges: " + ", ".join(judges)
+             + ". Script: `scripts/llm_judge.py dpo`.", ""]
+    for j in judges:
+        MODEL, CACHE = j, OUT / f"cache_{j}.jsonl"
+        f = flatten("dpo|")
+        if not len(f):
+            continue
+        f["system"] = pd.Categorical(f.system, systems, ordered=True)
+        lines += [f"## Judge {j} ({f[['lang', 'row']].drop_duplicates().shape[0]} questions)", ""]
+        lines += pct_table(f.sort_values("system"), ["system"]) + [""]
+        lines += pct_table(f.sort_values(["lang", "system"]), ["lang", "system"]) + [""]
+        p = f.pivot_table(index=["lang", "row"], columns="system", values="score", observed=True).dropna()
+        for m, base in DPO_PAIRS:
+            mean, lo, hi = bootstrap_diff(p[m].values, p[base].values)
+            lines.append(f"- score {m} − {base}: **{mean:+.2f}** [{lo:+.2f}, {hi:+.2f}] (n = {len(p)})")
+        for m, base in DPO_PAIRS:
+            h = f.assign(h=(f.label == "hallucination").astype(float)).pivot_table(
+                index=["lang", "row"], columns="system", values="h", observed=True).dropna()
+            mean, lo, hi = bootstrap_diff(h[m].values, h[base].values)
+            lines.append(f"- hallucination share {m} − {base}: **{mean:+.1%}** [{lo:+.1%}, {hi:+.1%}]")
+        lines.append("")
+    text = "\n".join(lines) + "\n"
+    (OUT / "dpo.md").write_text(text, encoding="utf-8")
+    print(text)
+
+
 if __name__ == "__main__":
     {"validate": validate, "test": test, "report": report, "combine": combine, "plus": plus,
-     "plus_report": plus_report, "raft": raft, "raft_report": raft_report}[sys.argv[1]]()
+     "plus_report": plus_report, "raft": raft, "raft_report": raft_report,
+     "dpo": dpo, "dpo_report": dpo_report}[sys.argv[1]]()
