@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# After scripts/dpo_eval.sh: invented-number metric for DPO v2 and three LLM judges (DPO v2 + RAG v2 vs RAFT + RAG v2 and
+# After scripts/dpo_eval.sh: invented-number metric for DPO v2 and two LLM judges, Gemini Flash-Lite 3.5 / 3.1 (Gemma dropped by the user; DPO v2 + RAG v2 vs RAFT + RAG v2 and
 # plus_A without RAG). Each judge gets up to 6 passes (the API drops requests on overload; the cache keeps finished ones).
 cd "$(dirname "$0")/.."
 export PYTHONIOENCODING=utf-8
@@ -30,7 +30,6 @@ judge() {  # model key logname
 }
 judge gemini-3.5-flash-lite "$KEY1" dpo_flash35 &
 judge gemini-3.1-flash-lite "$KEY2" dpo_flash31 &
-judge gemma-4-31b-it "$KEY1" dpo_gemma &
 wait
-$PY scripts/llm_judge.py dpo_report > /dev/null 2>&1
+PLUS_JUDGES=gemini-3.5-flash-lite,gemini-3.1-flash-lite $PY scripts/llm_judge.py dpo_report > /dev/null 2>&1
 echo "$(date '+%F %H:%M') judges done, report results/llm_judge/dpo.md" >> $LOG
