@@ -118,7 +118,7 @@ def _with_rag2(dataset, lang: str, heldout: bool = False):
     dataset = _process(dataset, lang, heldout)
     dataset = dataset.select(range(min(RAG_ROWS, len(dataset))))
     if _RAG2 is None:
-        _RAG2 = RAG2Index(device="cpu", reranker=os.environ.get("MEDQUAD_RAG2_RERANK", "0") == "1")
+        _RAG2 = RAG2Index(device=os.environ.get("MEDQUAD_RAG2_DEVICE", "cpu"), reranker=os.environ.get("MEDQUAD_RAG2_RERANK", "0") == "1")
     langs = os.environ.get("MEDQUAD_RAG2_LANGS", "same")
     thr = os.environ.get("MEDQUAD_RAG2_THRESHOLD", "")
     hits = _RAG2.search_many([(q, lang) for q in dataset["q"]], k=RAG_K,
