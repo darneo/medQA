@@ -472,6 +472,47 @@ def dpo() -> None:
     judge_groups(groups)
 
 
+def dpo_live() -> None:
+    """Judge DPO v2 + RAG answers while the eval is still running: read them from the lm-eval cache
+    (results/lm_cache/dpo2_rag2same_rank0.db), matching prompts by the cache hash of the RAFT + RAG v2 requests
+    (same questions, same retrieved context). Repeats every 5 min until all 450 are judged; same keys as `dpo`."""
+    import hashlib
+    import pickle
+    import sqlite3
+
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("medquad_utils", ROOT / "harness/tasks/medquad/utils.py")
+    utils = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(utils)
+    base = {n: _samples(*DPO_SYSTEMS[n]) for n in ("medbot_plus_A", "medbot_raft+rag2")}
+    by_hash = {}
+    for lang in ("en", "ru", "kk"):
+        f = sorted((ROOT / "results/harness/medbot_raft_rag2same").glob(f"*/samples_medquad_heldout_rag2hidden_{lang}_*.jsonl"))[-1]
+        for line in f.open(encoding="utf-8"):
+            s = json.loads(line)
+            a = s["arguments"]["gen_args_0"]
+            h = hashlib.sha256(json.dumps(["generate_until", a["arg_0"], a["arg_1"]]).encode("utf-8")).hexdigest()
+            by_hash[h] = (lang, s["doc"].get("row", s["doc_id"]))
+    db = ROOT / "results/lm_cache/dpo2_rag2same_rank0.db"
+    while True:
+        con = sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True)
+        cached = {by_hash[k]: pickle.loads(v) for k, v in con.execute("select key, value from unnamed") if k in by_hash}
+        con.close()
+        groups = []
+        for (lang, row), text in sorted(cached.items()):
+            first = base["medbot_plus_A"][(lang, row)]
+            answers = {n: base[n][(lang, row)]["answer"] for n in base}
+            answers["medbot_dpo2+rag2"] = utils.clean(text, lang)
+            groups.append({"key": f"dpo|{lang}|{row}", "lang": lang, "q": first["q"], "ref": first["ref"],
+                           "answers": answers})
+        judge_groups(groups, workers=4)
+        if len(load_cache().keys() & {g["key"] for g in groups}) >= len(by_hash):
+            print("all judged", flush=True)
+            return
+        time.sleep(300)
+
+
 def dpo_report() -> None:
     """results/llm_judge/dpo.md: A without RAG, RAFT + RAG v2, DPO v2 + RAG v2; paired bootstrap of DPO."""
     global MODEL, CACHE
@@ -509,4 +550,4 @@ def dpo_report() -> None:
 if __name__ == "__main__":
     {"validate": validate, "test": test, "report": report, "combine": combine, "plus": plus,
      "plus_report": plus_report, "raft": raft, "raft_report": raft_report,
-     "dpo": dpo, "dpo_report": dpo_report}[sys.argv[1]]()
+     "dpo": dpo, "dpo_live": dpo_live, "dpo_report": dpo_report}[sys.argv[1]]()
